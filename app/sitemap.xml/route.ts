@@ -8,6 +8,13 @@ interface SitemapPage {
   lastmod?: string;
 }
 
+function toLastmod(value?: string | null): string {
+  if (!value) return new Date().toISOString();
+  const normalized = value.endsWith('Z') || /[+-]\d{2}:\d{2}$/.test(value) ? value : value + 'Z';
+  const d = new Date(normalized);
+  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+}
+
 export async function GET() {
   const baseUrl = 'https://rt18-formula1.meteora-cs.com';
   
@@ -36,7 +43,7 @@ export async function GET() {
         url: `/news/${item.id}`,
         priority: '0.6',
         changefreq: 'weekly',
-        lastmod: item.created_at || new Date().toISOString(),
+        lastmod: toLastmod(item.created_at),
       })),
       
       // Portfolioページ
@@ -44,7 +51,7 @@ export async function GET() {
         url: `/portfolio/${item.id}`,
         priority: '0.6',
         changefreq: 'weekly',
-        lastmod: item.created_at || new Date().toISOString(),
+        lastmod: toLastmod(item.created_at),
       })),
       
       // Albumページ
@@ -52,7 +59,7 @@ export async function GET() {
         url: album.type === 'backnumber' ? `/backnumber/${album.id}` : `/albums/${album.id}`,
         priority: '0.6',
         changefreq: 'monthly',
-        lastmod: album.created_at || new Date().toISOString(),
+        lastmod: toLastmod(album.created_at),
       })),
       
       // Eventページ（もし個別ページがある場合）
@@ -60,7 +67,7 @@ export async function GET() {
         url: `/events/${event.id}`,
         priority: '0.5',
         changefreq: 'weekly',
-        lastmod: event.created_at || new Date().toISOString(),
+        lastmod: toLastmod(event.created_at),
       })),
     ];
 
