@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     'google-site-verification': 'G-7V8FYG7SDB',
     'horie-verify': 'hcp-23e11f966809d84358b8c6cef7e2543a',
   },
-  title: "rt18_formula1",
+  title: "rt18_formula1｜F1ファンアート・イラストと最新ニュース",
   description:
-    "rt18_formula1 Official Website - Exclusive Formula 1 fan art, illustrations, and the latest F1 news. Discover visual content celebrating motorsport.",
+    "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
   keywords: [
     "Formula 1",
     "F1 fan art",
@@ -27,19 +27,19 @@ export const metadata: Metadata = {
     "rt18_formula1",
   ],
   openGraph: {
-    title: "rt18_formula1 - Exclusive Formula1 Fan Art & Illustrations",
+    title: "rt18_formula1｜F1ファンアート・イラストと最新ニュース",
     description:
-      "Discover exclusibe Formula1 fan art, illustrations, and the latest F1 news, rt18_formula1.",
+      "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
     url: "/",
     siteName: "rt18_formula1",
-    locale: "en_US",
+    locale: "ja_JP",
     type: "website",
     images: ["/favicon.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "rt18_formula1 Official Website",
-    description: "F1 illustrations and latest Formula 1 race news by rt18_formula1.",
+    title: "rt18_formula1｜F1ファンアート・イラストと最新ニュース",
+    description: "F1のファンアート・イラストと最新ニュース、カレンダーを発信するrt18_formula1のサイトです。",
     images: ["/favicon.png"],
   },
   appleWebApp: {

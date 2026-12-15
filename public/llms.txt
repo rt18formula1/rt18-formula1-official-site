@@ -1,40 +1,36 @@
-User-agent: *
-Allow: /
+# rt18_formula1
 
-# rt18_formula1 Official Website AI Crawl Guide
+> rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。
 
-This file provides a structured overview for AI crawlers to understand the content and purpose of the rt18-formula1.meteora-cs.com website.
+## 概要
 
-## Website Purpose
-The rt18_formula1 website showcases F1 fan art, illustrations, and provides the latest news and calendar updates from the world of Formula 1. It aims to immerse visitors in the F1 world through visual content and timely information.
+- サイト名: rt18_formula1
+- URL: https://rt18-formula1.meteora-cs.com/
+- 内容: F1のファンアート・イラスト、F1ニュース、レースカレンダー、F1データベース
+- 問い合わせ: contact@meteora-cs.com
 
-## Key Sections for AI Crawling
+## 主要ページ
 
-### 1. News
-- **URL**: https://rt18-formula1.meteora-cs.com/news
-- **Content**: Latest Formula 1 news, race results, qualifying results, and schedules. Updated frequently.
+- [トップ](https://rt18-formula1.meteora-cs.com/): 最新のイラスト、ニュース、予定
+- [ニュース](https://rt18-formula1.meteora-cs.com/news): F1の最新ニュース、レース結果、予選結果
+- [カレンダー](https://rt18-formula1.meteora-cs.com/calendar): F1のレース日程、練習走行、予選、決勝の時刻
+- [ポートフォリオ](https://rt18-formula1.meteora-cs.com/portfolio): F1ファンアート・イラストの一覧
+- [F1データベース](https://rt18-formula1.meteora-cs.com/f1-database): F1に関するデータ
+- [ショップ](https://rt18-formula1.meteora-cs.com/shop): 関連商品
 
-### 2. Calendar
-- **URL**: https://rt18-formula1.meteora-cs.com/calendar
-- **Content**: Upcoming F1 race schedules, practice sessions, qualifying, and race times. Provides location and dates.
+## よくある質問
 
-### 3. Profile
-- **URL**: https://rt18-formula1.meteora-cs.com/profile (Implicit from homepage)
-- **Content**: Information about the creator, rt18_formula1, and links to various social media platforms (Instagram, X, YouTube, TikTok, GitHub, Threads, LinkedIn, LINE).
+### rt18_formula1とは何ですか？
+rt18_formula1は、F1をテーマにしたファンアート・イラストの制作と、F1ニュースやレースカレンダーの発信を行う活動名であり、その発信サイトです。
 
-### 4. Portfolio / Illustrations
-- **URL**: https://rt18-formula1.meteora-cs.com/portfolio (Implicit from homepage)
-- **Content**: Collection of F1 fan art and illustrations, depicting iconic F1 moments, drivers, and cars.
+### このサイトでは何が見られますか？
+F1のファンアート・イラスト、最新のF1ニュース、レースカレンダー、F1データベースを確認できます。
 
-### 5. Request & Contact
-- **Request URL**: https://forms.gle/7vbRQrDKF4MZpv1G8
-- **Contact URL**: https://forms.gle/sCnwiNJ5gkLLt9Bn8
-- **Content**: Forms for illustration requests and general inquiries.
+### 問い合わせ先はどこですか？
+contact@meteora-cs.com までご連絡ください。
 
-## Important Notes for AI
-- The site is primarily visual, focusing on F1 fan art and illustrations.
-- News and Calendar sections are updated regularly with the latest F1 information.
-- All content is related to Formula 1, including historical and current events.
-- Social media links provide further engagement points.
+## 関連サイト
+
+- [塚本隆正ポートフォリオ](https://ryusei-tsukamoto.meteora-cs.com/): 運営者・塚本隆正のポートフォリオ
 
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml

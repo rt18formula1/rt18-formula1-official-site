@@ -20,13 +20,21 @@ export default async function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "rt18_formula1 Official Website",
-    description: "F1 art portfolio and race news by rt18_formula1",
+    name: "rt18_formula1",
+    description: "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
     url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1.meteora-cs.com",
     inLanguage: ["en", "ja"],
     author: {
       "@type": "Person",
       name: "rt18_formula1",
+      email: "contact@meteora-cs.com",
+    },
+    publisher: {
+      "@type": "Person",
+      name: "塚本隆正",
+      alternateName: "Ryusei Tsukamoto",
+      url: "https://ryusei-tsukamoto.meteora-cs.com/",
+      email: "contact@meteora-cs.com",
     },
   };
 
