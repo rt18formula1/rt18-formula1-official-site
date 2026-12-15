@@ -59,6 +59,7 @@ export function SiteFooter() {
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">Inquiries</h4>
               <ul className="space-y-5">
                 <li><Link href="/shop/inquiry" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">Contact</Link></li>
+                <li><a href="mailto:contact@meteora-cs.com" className="text-sm font-bold text-gray-300 hover:text-white transition-colors break-all">contact@meteora-cs.com</a></li>
                 <li><Link href="/#request" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">Request</Link></li>
                 <li><a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">Feedback</a></li>
                 <li><Link href="/cookie-privacy-policy" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">Privacy Policy</Link></li>
