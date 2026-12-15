@@ -77,7 +77,7 @@ export async function POST(request: Request) {
         <p><strong>Shipping Address:</strong></p>
         <p>${addressHtml(order, name)}</p>
         <br>
-        <p>You can check your order status at: <a href="https://rt18-formula1-official-site.vercel.app/shop/mypage">My Page</a></p>
+        <p>You can check your order status at: <a href="https://rt18-formula1.meteora-cs.com/shop/mypage">My Page</a></p>
         <br>
         <p>Thank you for your purchase!</p>
         <p style="color: #666;">rt18_formula1 Shop</p>

@@ -9,7 +9,7 @@ interface SitemapPage {
 }
 
 export async function GET() {
-  const baseUrl = 'https://rt18-formula1-official-site.vercel.app';
+  const baseUrl = 'https://rt18-formula1.meteora-cs.com';
   
   try {
     // データベースから全コンテンツを取得

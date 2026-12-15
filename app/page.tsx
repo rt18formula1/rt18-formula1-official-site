@@ -22,7 +22,7 @@ export default async function Home() {
     "@type": "WebSite",
     name: "rt18_formula1 Official Website",
     description: "F1 art portfolio and race news by rt18_formula1",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1-official-site.vercel.app",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1.meteora-cs.com",
     inLanguage: ["en", "ja"],
     author: {
       "@type": "Person",

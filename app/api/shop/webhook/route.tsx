@@ -198,7 +198,7 @@ export async function POST(request: Request) {
                 <hr style="border: 0; border-top: 1px solid #eee; margin: 24px 0;" />
                 <p style="margin-bottom: 8px;"><strong>Shipping to:</strong></p>
                 <p>${addressHtml(order, customerName)}</p>
-                <p style="margin-top: 24px;">You can check your order here: <a href="https://rt18-formula1-official-site.vercel.app/shop/mypage">My Page</a></p>
+                <p style="margin-top: 24px;">You can check your order here: <a href="https://rt18-formula1.meteora-cs.com/shop/mypage">My Page</a></p>
                 <p>Thank you for your purchase!</p>
                 <p style="color: #666;">rt18_formula1 Shop</p>
               </div>

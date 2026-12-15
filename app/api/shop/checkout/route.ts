@@ -78,7 +78,7 @@ export async function POST(request: Request) {
       }
     }
 
-    const origin = request.headers.get("origin") || "https://rt18-formula1-official-site.vercel.app";
+    const origin = request.headers.get("origin") || "https://rt18-formula1.meteora-cs.com";
 
     const line_items = resolvedItems.map(({ item, product }: any) => ({
       price_data: {

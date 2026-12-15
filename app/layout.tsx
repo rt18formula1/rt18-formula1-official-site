@@ -7,7 +7,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1-official-site.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1.meteora-cs.com"
   ),
   other: {
     'google-site-verification': 'G-7V8FYG7SDB',
@@ -68,6 +68,7 @@ export const viewport: Viewport = {
 
 import { CartProvider } from "@/components/shop/cart-context";
 import { CookieBanner } from "@/components/cookie-banner";
+import { DomainMovedBanner } from "@/components/domain-moved-banner";
 
 export default function RootLayout({
   children,
@@ -77,6 +78,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-black">
+        <DomainMovedBanner />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-7V8FYG7SDB"
           strategy="afterInteractive"
