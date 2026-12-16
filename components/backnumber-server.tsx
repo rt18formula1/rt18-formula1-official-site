@@ -15,6 +15,7 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
   const it = language === "it";
   const pt = language === "pt";
   const nl = language === "nl";
+  const ko = language === "ko";
   const albums = await getAlbumsByType("backnumber");
   const album = albums.find((a) => a.id === album_id);
 
@@ -39,9 +40,9 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
       <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <header className="mb-12 border-b border-black/10 pb-12">
           <nav className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-gray-400 mb-8">
-            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "ニュース" : zh ? "新闻" : es ? "Noticias" : fr ? "Actualités" : de ? "News" : it ? "Notizie" : pt ? "Notícias" : nl ? "Nieuws" : "News"}</Link>
+            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "ニュース" : zh ? "新闻" : es ? "Noticias" : fr ? "Actualités" : de ? "News" : it ? "Notizie" : pt ? "Notícias" : nl ? "Nieuws" : ko ? "뉴스" : "News"}</Link>
             <span className="opacity-30">/</span>
-            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "バックナンバー" : zh ? "往期合集" : es ? "Números anteriores" : fr ? "Archives" : de ? "Archiv" : it ? "Archivio" : pt ? "Arquivo" : nl ? "Archief" : "Backnumbers"}</Link>
+            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "バックナンバー" : zh ? "往期合集" : es ? "Números anteriores" : fr ? "Archives" : de ? "Archiv" : it ? "Archivio" : pt ? "Arquivo" : nl ? "Archief" : ko ? "지난 호 모음" : "Backnumbers"}</Link>
             {breadcrumbs.map((crumb) => (
               <div key={crumb.id} className="flex items-center gap-3">
                 <span className="opacity-30">/</span>
@@ -64,7 +65,7 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
         <div className="space-y-20 mb-20">
           {childAlbums.length > 0 && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "サブコレクション" : zh ? "子合集" : es ? "Subcolecciones" : fr ? "Sous-collections" : de ? "Unterkollektionen" : it ? "Sottocollezioni" : pt ? "Subcoleções" : nl ? "Subcollecties" : "Subcollections"}</h2>
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "サブコレクション" : zh ? "子合集" : es ? "Subcolecciones" : fr ? "Sous-collections" : de ? "Unterkollektionen" : it ? "Sottocollezioni" : pt ? "Subcoleções" : nl ? "Subcollecties" : ko ? "하위 컬렉션" : "Subcollections"}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {childAlbums.map((child) => (
                   <Link
@@ -94,10 +95,10 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
           )}
 
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "記事一覧" : zh ? "文章列表" : es ? "Artículos" : fr ? "Articles" : de ? "Artikel" : it ? "Articoli" : pt ? "Artigos" : nl ? "Artikelen" : "Articles"}</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "記事一覧" : zh ? "文章列表" : es ? "Artículos" : fr ? "Articles" : de ? "Artikel" : it ? "Articoli" : pt ? "Artigos" : nl ? "Artikelen" : ko ? "게시글" : "Articles"}</h2>
             <div className="grid grid-cols-1 gap-8">
               {newsList.length === 0 ? (
-                <p className="text-gray-400 font-bold italic">{ja ? "このコレクションに記事はありません。" : zh ? "该合集中暂无文章。" : es ? "No se han encontrado artículos en esta colección." : fr ? "Aucun article trouvé dans cette collection." : de ? "Keine Artikel in dieser Kollektion gefunden." : it ? "Nessun articolo trovato in questa collezione." : pt ? "Nenhum artigo encontrado nesta coleção." : nl ? "Geen artikelen gevonden in deze collectie." : "No articles found in this collection."}</p>
+                <p className="text-gray-400 font-bold italic">{ja ? "このコレクションに記事はありません。" : zh ? "该合集中暂无文章。" : es ? "No se han encontrado artículos en esta colección." : fr ? "Aucun article trouvé dans cette collection." : de ? "Keine Artikel in dieser Kollektion gefunden." : it ? "Nessun articolo trovato in questa collezione." : pt ? "Nenhum artigo encontrado nesta coleção." : nl ? "Geen artikelen gevonden in deze collectie." : ko ? "이 컬렉션에 게시글이 없습니다." : "No articles found in this collection."}</p>
               ) : (
                 newsList.map((newsItem) => (
                   <Link
@@ -115,7 +116,7 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
                     <div className="flex flex-col justify-center">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">{newsItem.published_at.split("T")[0]}</p>
                       <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{(ja || zh) ? newsItem.title_ja || newsItem.title_en : newsItem.title_en}</h3>
-                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{ja ? "記事を読む →" : zh ? "阅读文章 →" : es ? "Leer el artículo completo →" : fr ? "Lire l’article complet →" : de ? "Ganzen Artikel lesen →" : it ? "Leggi l’articolo completo →" : pt ? "Leia o artigo completo →" : nl ? "Lees het volledige artikel →" : "Read full article →"}</p>
+                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{ja ? "記事を読む →" : zh ? "阅读文章 →" : es ? "Leer el artículo completo →" : fr ? "Lire l’article complet →" : de ? "Ganzen Artikel lesen →" : it ? "Leggi l’articolo completo →" : pt ? "Leia o artigo completo →" : nl ? "Lees het volledige artikel →" : ko ? "전체 글 읽기 →" : "Read full article →"}</p>
                     </div>
                   </Link>
                 ))

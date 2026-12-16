@@ -196,6 +196,27 @@ const t = {
     backToShop: "Terug naar winkel",
     newRequest: "Nog een aanvraag verzenden",
   },
+  ko: {
+    back: "숍으로 돌아가기",
+    title: "일러스트 의뢰",
+    subtitle: "맞춤 오리지널 F1 일러스트",
+    howTitle: "진행 방식",
+    steps: ["신청","검토","예산","승인","계약","제작","확인","결제","전달"],
+    loginPrompt: "일러스트 의뢰를 신청하려면 로그인해 주세요.",
+    loginBtn: "로그인하고 계속하기",
+    detailLabel: "의뢰 상세 내용 *",
+    detailPlaceholder: "드라이버, 레이스, 스타일 등 의뢰 내용을 적어 주세요.",
+    budgetLabel: "예산 (JPY)",
+    budgetNote: "선택 사항",
+    budgetPlaceholder: "예: 5000",
+    submit: "신청 보내기",
+    submitting: "전송 중...",
+    successTitle: "신청이 전송되었습니다!",
+    successBody: "신청해 주셔서 감사합니다. 검토 후 며칠 이내에 연락드리겠습니다.",
+    mypage: "마이페이지 보기",
+    backToShop: "숍으로 돌아가기",
+    newRequest: "새 신청 보내기",
+  },
 };
 
 export default function CommissionPage() {
@@ -224,7 +245,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : lang === "ko" ? "의뢰 내용을 적어 주세요" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

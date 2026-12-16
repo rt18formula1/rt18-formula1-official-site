@@ -25,23 +25,23 @@ const STATUS_COLORS: Record<string, string> = {
   completed: "bg-gray-100 text-gray-600",
 };
 
-const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string }> = {
-  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa", pt: "Pendente", nl: "In behandeling" },
-  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento", pt: "Aguardando pagamento", nl: "Wacht op betaling" },
-  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato", pt: "Pago", nl: "Betaald" },
-  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione", pt: "Em processamento", nl: "In verwerking" },
-  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito", pt: "Enviado", nl: "Verzonden" },
-  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato", pt: "Entregue", nl: "Geleverd" },
-  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato", pt: "Cancelado", nl: "Geannuleerd" },
-  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata", pt: "Solicitação enviada", nl: "Aanvraag verzonden" },
-  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling" },
-  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato", pt: "Orçamento enviado", nl: "Offerte verzonden" },
-  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato", pt: "Aprovado", nl: "Goedgekeurd" },
-  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato", pt: "Acordo enviado", nl: "Overeenkomst verzonden" },
-  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato", pt: "Acordo assinado", nl: "Overeenkomst ondertekend" },
-  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione", pt: "Em produção", nl: "In productie" },
-  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling" },
-  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato", pt: "Concluído", nl: "Voltooid" },
+const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string; ko: string }> = {
+  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa", pt: "Pendente", nl: "In behandeling", ko: "처리 대기" },
+  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento", pt: "Aguardando pagamento", nl: "Wacht op betaling", ko: "결제 대기" },
+  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato", pt: "Pago", nl: "Betaald", ko: "결제 완료" },
+  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione", pt: "Em processamento", nl: "In verwerking", ko: "처리 중" },
+  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito", pt: "Enviado", nl: "Verzonden", ko: "발송 완료" },
+  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato", pt: "Entregue", nl: "Geleverd", ko: "배송 완료" },
+  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato", pt: "Cancelado", nl: "Geannuleerd", ko: "취소됨" },
+  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata", pt: "Solicitação enviada", nl: "Aanvraag verzonden", ko: "신청 완료" },
+  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중" },
+  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato", pt: "Orçamento enviado", nl: "Offerte verzonden", ko: "견적 발송" },
+  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato", pt: "Aprovado", nl: "Goedgekeurd", ko: "승인됨" },
+  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato", pt: "Acordo enviado", nl: "Overeenkomst verzonden", ko: "계약서 발송" },
+  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato", pt: "Acordo assinado", nl: "Overeenkomst ondertekend", ko: "계약 완료" },
+  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione", pt: "Em produção", nl: "In productie", ko: "제작 중" },
+  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중" },
+  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato", pt: "Concluído", nl: "Voltooid", ko: "완료" },
 };
 
 const t = {
@@ -522,6 +522,59 @@ const t = {
       userIdNote: "Gebruikersnaam (zonder @)",
     },
   },
+  ko: {
+    title: "마이페이지",
+    backToShop: "숍으로 돌아가기",
+    loading: "불러오는 중...",
+    tabs: {
+      orders: "주문 내역",
+      commissions: "일러스트 의뢰",
+      profile: "프로필",
+    },
+    orders: {
+      empty: "주문 내역이 없습니다",
+      goShop: "숍 둘러보기",
+      items: "상품",
+      total: "합계",
+      digital: "디지털 상품",
+      code: "코드",
+      copy: "복사",
+      copied: "복사했습니다!",
+      url: "URL 열기",
+    },
+    commissions: {
+      empty: "일러스트 의뢰 내역이 없습니다",
+      request: "일러스트 의뢰하기",
+      detail: "의뢰 내용",
+      budget: "예산",
+      yen: "JPY",
+      noBudget: "미지정",
+      requestedAt: "신청일",
+    },
+    profile: {
+      email: "이메일 주소",
+      displayId: "사용자 ID",
+      displayName: "표시 이름",
+      lastName: "성",
+      firstName: "이름",
+      postalCode: "우편번호",
+      prefecture: "도도부현",
+      city: "시/군/구",
+      address1: "주소 1",
+      address2: "주소 2",
+      country: "국가",
+      edit: "수정",
+      save: "저장",
+      saving: "저장 중...",
+      cancel: "취소",
+      search: "검색",
+      optional: "선택 사항",
+      logout: "로그아웃",
+      loggingOut: "로그아웃 중...",
+      address2Note: "선택 사항",
+      userIdNote: "사용자 이름 (@ 제외)",
+    },
+  },
 };
 
 const countries = ["Japan","United States","United Kingdom","Australia","Canada","France","Germany","Italy","Spain","Netherlands","Belgium","Singapore","China","South Korea","Taiwan","Hong Kong","Other"];
@@ -666,7 +719,7 @@ export default function MyPage() {
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : "en-US")}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : "en-US")}</p>
                   <p className="text-xs text-gray-300 font-mono mt-0.5">{order.id.slice(0, 8)}...</p>
                 </div>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] || "bg-gray-100 text-gray-600"}`}>
@@ -733,7 +786,7 @@ export default function MyPage() {
           ) : commissions.map((comm) => (
             <div key={comm.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : "en-US")}</p>
+                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : "en-US")}</p>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[comm.status] || "bg-gray-100 text-gray-600"}`}>
                   {STATUS_LABELS[comm.status]?.[lang] || comm.status}
                 </span>

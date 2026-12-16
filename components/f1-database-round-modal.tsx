@@ -252,7 +252,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                   </tbody>
                 </table>
               ) : (
-                <div className="py-6 text-center text-sm text-gray-500">{language === "ja" ? "結果なし" : language === "zh" ? "无结果" : language === "es" ? "Sin resultados" : language === "fr" ? "Aucun résultat" : language === "de" ? "Keine Ergebnisse" : language === "it" ? "Nessun risultato" : language === "pt" ? "Nenhum resultado" : language === "nl" ? "Geen resultaten" : "No results"}</div>
+                <div className="py-6 text-center text-sm text-gray-500">{language === "ja" ? "結果なし" : language === "zh" ? "无结果" : language === "es" ? "Sin resultados" : language === "fr" ? "Aucun résultat" : language === "de" ? "Keine Ergebnisse" : language === "it" ? "Nessun risultato" : language === "pt" ? "Nenhum resultado" : language === "nl" ? "Geen resultaten" : language === "ko" ? "결과 없음" : "No results"}</div>
               )}
             </div>
           </section>
@@ -267,7 +267,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                {language === "ja" ? "TEXT コピー" : language === "zh" ? "复制 TEXT" : language === "es" ? "Copiar texto" : language === "fr" ? "Copier le texte" : language === "de" ? "Text kopieren" : language === "it" ? "Copia testo" : language === "pt" ? "Copiar texto" : language === "nl" ? "Tekst kopiëren" : "Copy TEXT"}
+                {language === "ja" ? "TEXT コピー" : language === "zh" ? "复制 TEXT" : language === "es" ? "Copiar texto" : language === "fr" ? "Copier le texte" : language === "de" ? "Text kopieren" : language === "it" ? "Copia testo" : language === "pt" ? "Copiar texto" : language === "nl" ? "Tekst kopiëren" : language === "ko" ? "텍스트 복사" : "Copy TEXT"}
               </button>
               <button
                 onClick={() => {
@@ -276,18 +276,18 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                {language === "ja" ? "HTML コピー" : language === "zh" ? "复制 HTML" : language === "es" ? "Copiar HTML" : language === "fr" ? "Copier le HTML" : language === "de" ? "HTML kopieren" : language === "it" ? "Copia HTML" : language === "pt" ? "Copiar HTML" : language === "nl" ? "HTML kopiëren" : "Copy HTML"}
+                {language === "ja" ? "HTML コピー" : language === "zh" ? "复制 HTML" : language === "es" ? "Copiar HTML" : language === "fr" ? "Copier le HTML" : language === "de" ? "HTML kopieren" : language === "it" ? "Copia HTML" : language === "pt" ? "Copiar HTML" : language === "nl" ? "HTML kopiëren" : language === "ko" ? "HTML 복사" : "Copy HTML"}
               </button>
             </div>
             {copied && <p className="mt-1 text-xs text-gray-500">Copied: {copied}</p>}
           </section>
 
           <section className="pt-2">
-            <h3 className="font-semibold text-sm mb-2">{language === "ja" ? "結果ノート" : language === "zh" ? "结果备注" : language === "es" ? "Notas del resultado" : language === "fr" ? "Notes sur le résultat" : language === "de" ? "Ergebnisnotizen" : language === "it" ? "Note sui risultati" : language === "pt" ? "Notas sobre os resultados" : language === "nl" ? "Notities over resultaten" : "Result notes"}</h3>
+            <h3 className="font-semibold text-sm mb-2">{language === "ja" ? "結果ノート" : language === "zh" ? "结果备注" : language === "es" ? "Notas del resultado" : language === "fr" ? "Notes sur le résultat" : language === "de" ? "Ergebnisnotizen" : language === "it" ? "Note sui risultati" : language === "pt" ? "Notas sobre os resultados" : language === "nl" ? "Notities over resultaten" : language === "ko" ? "결과 메모" : "Result notes"}</h3>
             <ul className="list-disc pl-5 text-sm text-gray-600 space-y-1">
               <li>Source: OpenF1 v1 (no auth)</li>
               <li>{year} Round {round}</li>
-              <li>{language === "ja" ? "将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ" : language === "zh" ? "未来保存 OGP/JPEG 时将以无头方式渲染 htmlPayload。" : language === "es" ? "La futura exportación OGP/JPEG renderizará htmlPayload en modo headless." : language === "fr" ? "La future exportation OGP/JPEG rendra htmlPayload en mode headless." : language === "de" ? "Der künftige OGP/JPEG-Export wird htmlPayload headless rendern." : language === "it" ? "La futura esportazione OGP/JPEG renderizzerà htmlPayload in modalità headless." : language === "pt" ? "A futura exportação OGP/JPEG renderizará htmlPayload em modo headless." : language === "nl" ? "De toekomstige OGP/JPEG-export rendert htmlPayload headless." : "Future OGP/JPEG export will render htmlPayload headlessly."}</li>
+              <li>{language === "ja" ? "将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ" : language === "zh" ? "未来保存 OGP/JPEG 时将以无头方式渲染 htmlPayload。" : language === "es" ? "La futura exportación OGP/JPEG renderizará htmlPayload en modo headless." : language === "fr" ? "La future exportation OGP/JPEG rendra htmlPayload en mode headless." : language === "de" ? "Der künftige OGP/JPEG-Export wird htmlPayload headless rendern." : language === "it" ? "La futura esportazione OGP/JPEG renderizzerà htmlPayload in modalità headless." : language === "pt" ? "A futura exportação OGP/JPEG renderizará htmlPayload em modo headless." : language === "nl" ? "De toekomstige OGP/JPEG-export rendert htmlPayload headless." : language === "ko" ? "향후 OGP/JPEG 내보내기에서는 htmlPayload를 헤드리스로 렌더링합니다." : "Future OGP/JPEG export will render htmlPayload headlessly."}</li>
             </ul>
           </section>
         </div>

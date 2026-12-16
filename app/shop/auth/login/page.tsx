@@ -188,6 +188,26 @@ const t = {
     sending: "Verzenden...",
     errCredentials: "Onjuist e-mailadres of wachtwoord.",
   },
+  ko: {
+    back: "숍으로 돌아가기",
+    title: "로그인",
+    sub: "계정에 로그인",
+    email: "이메일 주소",
+    password: "비밀번호",
+    forgot: "비밀번호를 잊으셨나요?",
+    signIn: "로그인",
+    signingIn: "로그인 중...",
+    noAccount: "아직 계정이 없으신가요?",
+    createOne: "계정 만들기",
+    resetTitle: "비밀번호 재설정",
+    resetSub: "재설정 링크를 받을 이메일 주소를 입력해 주세요",
+    backToLogin: "로그인으로 돌아가기",
+    resetSent: "재설정 링크를 보냈습니다!",
+    checkInbox: "받은편지함을 확인해 주세요.",
+    send: "재설정 링크 보내기",
+    sending: "전송 중...",
+    errCredentials: "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
+  },
 };
 
 function LoginForm() {

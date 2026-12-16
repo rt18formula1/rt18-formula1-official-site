@@ -459,6 +459,56 @@ const t = {
     errDuplicate: "Dit e-mailadres is al geregistreerd. Log in met je account.",
     prefixAt: "@",
   },
+  ko: {
+    alreadyHave: "이미 계정이 있으신가요? 로그인",
+    title: "계정 만들기",
+    steps: {
+      account: "계정 정보",
+      profile: "프로필",
+      address: "주소",
+      agree: "개인정보처리방침",
+    },
+    email: "이메일 주소",
+    password: "비밀번호",
+    passwordNote: "8자 이상",
+    passwordConfirm: "비밀번호 확인",
+    passwordConfirmNote: "비밀번호를 다시 입력해 주세요",
+    next: "다음",
+    back: "뒤로",
+    lastName: "성",
+    firstName: "이름",
+    userId: "사용자 ID",
+    userIdNote: "선택 사항입니다. 비워 두면 익명 ID가 부여되며, 나중에 변경할 수 있습니다.",
+    postalCode: "우편번호",
+    prefecture: "도도부현",
+    city: "시/군/구",
+    address1: "주소 1",
+    address2: "주소 2",
+    address2Note: "선택 사항",
+    country: "국가",
+    search: "검색",
+    skip: "건너뛰기 (디지털 상품만)",
+    privacyTitle: "개인정보처리방침 / 이용약관",
+    privacyBody: [
+      "이 숍은 주문 처리와 상품 전달을 위해 개인정보(이름, 이메일 주소, 주소)를 수집합니다.",
+      "주문 처리에 필요한 경우를 제외하고, 수집한 정보를 제3자에게 제공하지 않습니다.",
+      "정보는 안전하게 보관되며, 문의해 주시면 언제든지 삭제를 요청하실 수 있습니다.",
+      "계정을 만들면 주문 확인 및 배송 안내 이메일을 받는 데 동의하는 것으로 간주합니다.",
+      "상품에 결함이 있거나 설명과 다른 경우를 제외하고, 모든 구매는 확정됩니다.",
+      "디지털 상품은 콘텐츠 전달 후 환불되지 않습니다.",
+      "실물 상품에 문제가 있는 경우 수령 후 7일 이내에 문의해 주세요.",
+    ],
+    agreeCheck: "개인정보처리방침과 이용약관을 읽고 동의합니다.",
+    createAccount: "계정 만들기",
+    creating: "계정 만드는 중...",
+    doneTitle: "이메일을 확인해 주세요",
+    doneBody1: "확인 링크를 다음 주소로 보냈습니다:",
+    backToShop: "숍으로 돌아가기",
+    errMismatch: "비밀번호가 일치하지 않습니다",
+    errShort: "비밀번호는 8자 이상이어야 합니다",
+    errDuplicate: "이미 등록된 이메일 주소입니다. 계정으로 로그인해 주세요.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -534,7 +584,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : lang === "ko" ? <>{c.doneBody1} <strong>{email}</strong>. 계정을 인증하려면 링크를 클릭해 주세요.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -595,16 +645,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : lang === "ko" ? "홍" : "Yamada"} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : lang === "ko" ? "길동" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : lang === "ko" ? "선택 사항" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

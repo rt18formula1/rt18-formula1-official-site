@@ -44,7 +44,7 @@ export function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-8 border-y border-black/5">
-      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "ja" ? "シェア" : language === "zh" ? "分享" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : language === "nl" ? "Delen" : "Share"}</span>
+      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "ja" ? "シェア" : language === "zh" ? "分享" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : language === "nl" ? "Delen" : language === "ko" ? "공유" : "Share"}</span>
       
       {/* X (Twitter) */}
       <a
