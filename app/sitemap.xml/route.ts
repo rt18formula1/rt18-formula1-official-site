@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da alternates. */
   alternateBase?: string;
 }
 
@@ -73,7 +73,11 @@ function swedishPath(path: string): string {
   return path === '/' ? '/sv' : `/sv${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv entries with hreflang alternates. */
+function danishPath(path: string): string {
+  return path === '/' ? '/da' : `/da${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da entries with hreflang alternates. */
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) =>
     page.alternateBase
@@ -93,6 +97,7 @@ function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
           { ...page, url: turkishPath(page.alternateBase) },
           { ...page, url: polishPath(page.alternateBase) },
           { ...page, url: swedishPath(page.alternateBase) },
+          { ...page, url: danishPath(page.alternateBase) },
         ]
       : [page]
   );
@@ -164,7 +169,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -190,6 +195,7 @@ ${allPages
     <xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
@@ -240,6 +246,7 @@ ${fallbackPages
     <xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>

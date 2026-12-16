@@ -7,7 +7,7 @@ export function generateImageAlt(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' = 'ja'
 ): string {
   if (!title) {
     // タイトルがない場合はデフォルトaltを返す
@@ -40,7 +40,7 @@ export function generateImageAlt(
 }
 
 // デフォルトalt属性
-function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' = 'ja'): string {
+function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' = 'ja'): string {
   if (language === 'zh') {
     const defaultsZh = {
       news: 'F1新闻文章 - rt18_formula1',
@@ -171,6 +171,16 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' 
     };
     return defaultsSv[type as keyof typeof defaultsSv] || 'rt18_formula1';
   }
+  if (language === 'da') {
+    const defaultsDa = {
+      news: 'Formel 1-nyhedsartikel - rt18_formula1',
+      portfolio: 'Formel 1-fanart - rt18_formula1',
+      album: 'Formel 1-albumgalleri - rt18_formula1',
+      profile: 'rt18_formula1-profil',
+      sns: 'Link til sociale medier - rt18_formula1'
+    };
+    return defaultsDa[type as keyof typeof defaultsDa] || 'rt18_formula1';
+  }
   if (language === 'en') {
     const defaultsEn = {
       news: 'F1 news article - rt18_formula1',
@@ -192,7 +202,7 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' 
 }
 
 // コンテキスト接頭辞
-function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' = 'ja'): string {
+function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' = 'ja'): string {
   if (language === 'zh') {
     const prefixesZh = {
       news: 'F1新闻：',
@@ -323,6 +333,16 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
     };
     return prefixesSv[type as keyof typeof prefixesSv] || '';
   }
+  if (language === 'da') {
+    const prefixesDa = {
+      news: 'Formel 1-nyheder: ',
+      portfolio: 'Formel 1-fanart: ',
+      album: 'Formel 1-album: ',
+      profile: '',
+      sns: ''
+    };
+    return prefixesDa[type as keyof typeof prefixesDa] || '';
+  }
   if (language === 'en') {
     const prefixesEn = {
       news: 'F1 News: ',
@@ -344,7 +364,7 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
 }
 
 // コンテキスト接尾辞
-function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' = 'ja'): string {
+function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' = 'ja'): string {
   if (language === 'zh') {
     const suffixesZh = {
       news: ' - Formula 1最新新闻',
@@ -475,6 +495,16 @@ function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
     };
     return suffixesSv[type as keyof typeof suffixesSv] || '';
   }
+  if (language === 'da') {
+    const suffixesDa = {
+      news: ' - Seneste Formel 1-nyheder',
+      portfolio: ' - Formel 1-illustration',
+      album: ' - Formel 1-galleri',
+      profile: ' - rt18_formula1',
+      sns: ' - rt18_formula1'
+    };
+    return suffixesDa[type as keyof typeof suffixesDa] || '';
+  }
   if (language === 'en') {
     const suffixesEn = {
       news: ' - Latest Formula 1 News',
@@ -519,7 +549,7 @@ export function generateImageProps(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' = 'ja'
 ) {
   const alt = generateImageAlt(title, type, additionalContext, language);
   

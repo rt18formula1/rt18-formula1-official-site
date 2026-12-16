@@ -308,6 +308,26 @@ const t = {
     sending: "Skickar...",
     errCredentials: "Felaktig e-postadress eller felaktigt lösenord.",
   },
+  da: {
+    back: "Tilbage til butikken",
+    title: "Log ind",
+    sub: "Log ind på din konto",
+    email: "E-mail",
+    password: "Adgangskode",
+    forgot: "Glemt adgangskoden?",
+    signIn: "Log ind",
+    signingIn: "Logger ind...",
+    noAccount: "Har du ikke en konto endnu?",
+    createOne: "Opret konto",
+    resetTitle: "Nulstil adgangskode",
+    resetSub: "Indtast din e-mailadresse for at få et link til nulstilling",
+    backToLogin: "Tilbage til login",
+    resetSent: "Linket til nulstilling er sendt!",
+    checkInbox: "Tjek din indbakke.",
+    send: "Send link til nulstilling",
+    sending: "Sender...",
+    errCredentials: "Forkert e-mailadresse eller adgangskode.",
+  },
 };
 
 function LoginForm() {

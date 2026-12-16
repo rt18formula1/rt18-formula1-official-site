@@ -112,7 +112,7 @@ const en = {
     { id: "s3", title: "3. Cookies", body: [
       "We use cookies and local storage for:",
       "● Google Analytics for access analytics (see Section 4)",
-      "● Saving language preferences (Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish / Swedish)",
+      "● Saving language preferences (Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish / Swedish / Danish)",
       "● Temporarily storing shopping cart contents",
       "● Managing the cookie consent banner",
       'If you decline in the cookie consent banner, analytics cookies will not be set. You can also disable cookies in browser settings, though some features may not function correctly.',
@@ -1186,6 +1186,83 @@ const sv = {
     ]},
   ],
 };
+const da = {
+  lang: "da" as const,
+  title: "Privatlivs- og cookiepolitik",
+  updated: "Senest opdateret: 17. juli 2026",
+  intro: 'rt18_formula1 ("hjemmesiden") værner om dit privatliv. Denne politik forklarer, hvordan vi indsamler, bruger og håndterer oplysninger, når du bruger hjemmesiden.',
+  tocTitle: "Indholdsfortegnelse",
+  switchLabel: "Dansk",
+  backHome: "← Tilbage til forsiden",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Oplysninger, vi indsamler", body: [
+      "Vi kan indsamle følgende oplysninger:",
+      "● Adgangslogs (IP-adresse, browsertype, besøgte sider, henvisende URL, enhedsoplysninger): indsamles anonymt med Google Analytics.",
+      "● Kontakt-/bestillingsformular: navn, e-mailadresse og det indhold, du sender.",
+      "● Køb i butikken: modtagerens navn, adresse, e-mailadresse og bestillingsdetaljer. Betalingsoplysninger håndteres af Stripe og lagres aldrig på vores servere.",
+      "● Cookies og lokal lagring: bruges til at lagre sprogindstillinger, indkøbskurvens indhold og cookiesamtykke.",
+    ]},
+    { id: "s2", title: "2. Hvordan vi bruger dine oplysninger", body: [
+      "De indsamlede oplysninger bruges kun til at:",
+      "● Levere, vedligeholde og forbedre tjenesterne",
+      "● Besvare forespørgsler og ønsker",
+      "● Behandle bestillinger og arrangere levering",
+      "● Analysere hjemmesidetrafik og forbedre indholdet",
+      "● Opfylde juridiske forpligtelser",
+    ]},
+    { id: "s3", title: "3. Cookies", body: [
+      "Vi bruger cookies og lokal lagring til at:",
+      "● Bruge Google Analytics til adgangsanalyse (se afsnit 4)",
+      "● Gemme sprogindstillinger (japansk / engelsk / forenklet kinesisk / spansk / fransk / tysk / italiensk / portugisisk / nederlandsk / koreansk / arabisk / russisk / tyrkisk / polsk / svensk / dansk)",
+      "● Midlertidigt lagre indkøbskurvens indhold",
+      "● Håndtere cookiesamtykkebanneret",
+      'Hvis du afviser cookies i samtykkebanneret, sættes der ingen analysecookies. Du kan også deaktivere cookies i browserens indstillinger, men nogle funktioner virker muligvis ikke korrekt.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Denne hjemmeside bruger Google Analytics fra Google LLC. Det indsamler data anonymt med cookies og identificerer ikke enkeltpersoner.",
+      "Data sendes til Googles servere og håndteres i overensstemmelse med Googles privatlivspolitik.",
+      "For at fravælge: https://tools.google.com/dlpage/gaoptout",
+      "Googles privatlivspolitik: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Deling med tredjeparter", body: [
+      "Vi deler ikke dine personoplysninger, undtagen:",
+      "● Med dit udtrykkelige samtykke",
+      "● Når det kræves i henhold til loven",
+      "● Til tjenesteudbydere, der er nødvendige for hjemmesidens drift (fragtfirmaer, Stripe med flere).",
+      "Vigtigste eksterne tjenester: Supabase (database og godkendelse) / Vercel (hosting) / Stripe (betalinger) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sikkerhed", body: [
+      "Vi træffer passende sikkerhedsforanstaltninger for at beskytte personoplysninger.",
+      "· Al kommunikation sker via HTTPS (TLS-kryptering).",
+      "· Godkendelse håndteres af Supabase Auth.",
+      "· Betalingsoplysninger håndteres af Stripe og lagres aldrig i vores database.",
+      "Vi kan dog ikke garantere fuldstændig sikkerhed på internettet.",
+    ]},
+    { id: "s7", title: "7. Eksterne links", body: [
+      "Denne hjemmeside indeholder links til Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub og Suzuri.",
+      "Vi er ikke ansvarlige for deres privatlivspraksis. Se den pågældende tjenestes privatlivspolitik.",
+    ]},
+    { id: "s8", title: "8. Børns privatliv", body: [
+      "Vi indsamler ikke bevidst personoplysninger fra børn under 13 år. Hvis vi får at vide, at et barn under 13 år har sendt oplysninger via vores formularer, sletter vi dem straks.",
+    ]},
+    { id: "s9", title: "9. Dine rettigheder", body: [
+      "Du kan anmode om:",
+      "● Adgang og bekræftelse",
+      "● Rettelse, supplering eller sletning",
+      "● Ophør af brug eller sletning",
+      "Kontakt os via kontaktformularen. Vi svarer, efter at vi har verificeret din identitet.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "Ved spørgsmål eller forespørgsler om dine personoplysninger skal du bruge kontaktformularen på hjemmesiden.",
+      "Vi svarer, efter at vi har verificeret din identitet, undtagen når loven kræver andet.",
+    ]},
+    { id: "s11", title: "11. Ændringer af denne politik", body: [
+      "Denne politik kan ændres efter behov. Væsentlige ændringer meddeles på denne side.",
+      "Den aktuelle version er altid tilgængelig på denne side.",
+    ]},
+  ],
+};
 
 function PrivacyContent() {
   const searchParams = useSearchParams();
@@ -1221,17 +1298,19 @@ function PrivacyContent() {
                               ? "pl"
                               : pathname === "/sv" || pathname.startsWith("/sv/")
                                 ? "sv"
-                                : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                : pathname === "/da" || pathname.startsWith("/da/")
+                                  ? "da"
+                                  : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -1239,7 +1318,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -1252,7 +1331,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -1269,6 +1348,7 @@ function PrivacyContent() {
             { value: "tr", label: "TR" },
             { value: "pl", label: "PL" },
             { value: "sv", label: "SV" },
+            { value: "da", label: "DA" },
           ] as const).map((option) => (
             <button
               key={option.value}
