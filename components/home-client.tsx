@@ -376,7 +376,7 @@ export default function HomeClient({
         <section id="profile" className="pt-6 md:pt-8 pb-12 md:pb-20 border-b border-black/10 bg-gray-50/30">
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">Profile</h2>
+              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("profileHeading")}</h2>
             </div>
             <div className="max-w-4xl">
               <p className="text-base md:text-xl font-medium mb-8 md:mb-12 leading-relaxed text-gray-700">{profileText}</p>
