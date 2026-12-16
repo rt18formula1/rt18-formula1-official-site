@@ -1,4 +1,4 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru";
+export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr";
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -14,6 +14,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   ko: "/ko",
   ar: "/ar",
   ru: "/ru",
+  tr: "/tr",
 };
 
 /** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
@@ -30,6 +31,7 @@ export const LANGUAGE_TAG: Record<Language, string> = {
   ko: "ko",
   ar: "ar",
   ru: "ru",
+  tr: "tr",
 };
 
 /** Open Graph locale per language. */
@@ -46,6 +48,7 @@ export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
   ko: "ko_KR",
   ar: "ar_AR",
   ru: "ru_RU",
+  tr: "tr_TR",
 };
 
 export const translations = {
@@ -349,11 +352,36 @@ export const translations = {
     calendarSection: "Календарь",
 
   },
+  tr: {
+    navHome: "Ana Sayfa",
+    navProfile: "Profil",
+    navNews: "Haberler",
+    navPortfolio: "Portföy",
+    navRequest: "Sipariş",
+    navContact: "İletişim",
+    navCalendar: "Takvim",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ Daha fazla",
+    portfolioMore: "→ Daha fazla",
+    newsSection: "Haberler",
+    portfolioSection: "Portföy",
+    profileHeading: "Profil",
+    requestHeading: "Sipariş",
+    requestText: "İllüstrasyon siparişlerinizi ve isteklerinizi buradan gönderin.",
+    requestBtn: "Sipariş Ver",
+    contactHeading: "İletişim",
+    contactText: "Sorularınızı ve başvurularınızı buradan gönderin.",
+    contactBtn: "İletişim",
+    readMore: "Devamını oku →",
+    calendarSection: "Takvim",
+
+  },
 } as const;
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar and /ru. */
+/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru and /tr. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
@@ -388,10 +416,11 @@ export function languageFromPathname(pathname: string): Language | null {
   if (pathname === "/ko" || pathname.startsWith("/ko/")) return "ko";
   if (pathname === "/ar" || pathname.startsWith("/ar/")) return "ar";
   if (pathname === "/ru" || pathname.startsWith("/ru/")) return "ru";
+  if (pathname === "/tr" || pathname.startsWith("/tr/")) return "tr";
   return null;
 }
 
-/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar or /ru prefix, returning the Japanese (default) path. */
+/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru or /tr prefix, returning the Japanese (default) path. */
 export function stripLanguagePrefix(pathname: string): string {
   const language = languageFromPathname(pathname);
   if (!language) return pathname;
@@ -441,6 +470,10 @@ export function isArabicPath(pathname: string): boolean {
 
 export function isRussianPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "ru";
+}
+
+export function isTurkishPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "tr";
 }
 
 /** @deprecated Use stripLanguagePrefix. */

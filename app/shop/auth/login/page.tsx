@@ -248,6 +248,26 @@ const t = {
     sending: "Отправка...",
     errCredentials: "Неверный адрес электронной почты или пароль.",
   },
+  tr: {
+    back: "Mağazaya Dön",
+    title: "Giriş Yap",
+    sub: "Hesabınıza giriş yapın",
+    email: "E-posta",
+    password: "Şifre",
+    forgot: "Unuttunuz mu?",
+    signIn: "Giriş Yap",
+    signingIn: "Giriş yapılıyor...",
+    noAccount: "Hesabınız yok mu?",
+    createOne: "Hesap oluşturun",
+    resetTitle: "Şifreyi Sıfırla",
+    resetSub: "Sıfırlama bağlantısı almak için e-postanızı girin",
+    backToLogin: "Girişe Dön",
+    resetSent: "Sıfırlama bağlantısı gönderildi!",
+    checkInbox: "Gelen kutunuzu kontrol edin.",
+    send: "Sıfırlama Bağlantısı Gönder",
+    sending: "Gönderiliyor...",
+    errCredentials: "E-posta veya şifre hatalı.",
+  },
 };
 
 function LoginForm() {
