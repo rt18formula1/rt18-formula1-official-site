@@ -12,6 +12,7 @@ export function SiteFooter() {
   const fr = language === "fr";
   const de = language === "de";
   const it = language === "it";
+  const pt = language === "pt";
   return (
     <footer className="bg-black text-white pt-12 md:pt-24 pb-8 md:pb-12">
       <div className="max-w-6xl mx-auto px-4">
@@ -21,7 +22,7 @@ export function SiteFooter() {
             <div>
               <h3 className="text-3xl font-black tracking-tighter mb-4">rt18_formula1</h3>
               <p className="text-sm text-gray-400 font-medium leading-relaxed">
-                {ja ? "F1ファンアート・イラストと、フォーミュラ1の最新ニュースを発信する公式サイトです。" : zh ? "发布 F1 同人插画与 Formula 1 最新新闻的官方网站。" : es ? "Sitio web oficial con fan art e ilustraciones de F1 y las últimas noticias del mundo de la Fórmula 1." : fr ? "Site officiel de fan art et d’illustrations F1, avec les dernières actualités de l’univers de la Formule 1." : de ? "Offizielle Website für F1-Fanart und Illustrationen, mit den neuesten Nachrichten aus der Welt der Formel 1." : it ? "Sito ufficiale di fan art e illustrazioni di F1, con le ultime notizie dal mondo della Formula 1." : "Official website featuring F1 fan art, illustrations, and the latest news from the world of Formula 1."}
+                {ja ? "F1ファンアート・イラストと、フォーミュラ1の最新ニュースを発信する公式サイトです。" : zh ? "发布 F1 同人插画与 Formula 1 最新新闻的官方网站。" : es ? "Sitio web oficial con fan art e ilustraciones de F1 y las últimas noticias del mundo de la Fórmula 1." : fr ? "Site officiel de fan art et d’illustrations F1, avec les dernières actualités de l’univers de la Formule 1." : de ? "Offizielle Website für F1-Fanart und Illustrationen, mit den neuesten Nachrichten aus der Welt der Formel 1." : it ? "Sito ufficiale di fan art e illustrazioni di F1, con le ultime notizie dal mondo della Formula 1." : pt ? "Site oficial de fan art e ilustrações de F1, com as últimas notícias do mundo da Fórmula 1." : "Official website featuring F1 fan art, illustrations, and the latest news from the world of Formula 1."}
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -44,35 +45,35 @@ export function SiteFooter() {
           {/* Navigation Items */}
           <div className="grid grid-cols-3 gap-8 md:col-span-2">
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "メインメニュー" : zh ? "主菜单" : es ? "Menú principal" : fr ? "Menu principal" : de ? "Hauptmenü" : it ? "Menu principale" : "Main Menu"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "メインメニュー" : zh ? "主菜单" : es ? "Menú principal" : fr ? "Menu principal" : de ? "Hauptmenü" : it ? "Menu principale" : pt ? "Menu principal" : "Main Menu"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/#top")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ホーム" : zh ? "首页" : es ? "Inicio" : fr ? "Accueil" : de ? "Startseite" : it ? "Home" : "Home"}</Link></li>
-                <li><Link href={localize("/#profile")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プロフィール" : zh ? "个人简介" : es ? "Perfil" : fr ? "Profil" : de ? "Profil" : it ? "Profilo" : "Profile"}</Link></li>
-                <li><Link href={localize("/news")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ニュース" : zh ? "新闻" : es ? "Noticias" : fr ? "Actualités" : de ? "News" : it ? "Notizie" : "News"}</Link></li>
-                <li><Link href={localize("/portfolio")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ポートフォリオ" : zh ? "作品集" : es ? "Portafolio" : fr ? "Portfolio" : de ? "Portfolio" : it ? "Portfolio" : "Portfolio"}</Link></li>
-                <li><Link href={localize("/calendar")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "カレンダー" : zh ? "日历" : es ? "Calendario" : fr ? "Calendrier" : de ? "Kalender" : it ? "Calendario" : "Calendar"}</Link></li>
+                <li><Link href={localize("/#top")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ホーム" : zh ? "首页" : es ? "Inicio" : fr ? "Accueil" : de ? "Startseite" : it ? "Home" : pt ? "Início" : "Home"}</Link></li>
+                <li><Link href={localize("/#profile")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プロフィール" : zh ? "个人简介" : es ? "Perfil" : fr ? "Profil" : de ? "Profil" : it ? "Profilo" : pt ? "Perfil" : "Profile"}</Link></li>
+                <li><Link href={localize("/news")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ニュース" : zh ? "新闻" : es ? "Noticias" : fr ? "Actualités" : de ? "News" : it ? "Notizie" : pt ? "Notícias" : "News"}</Link></li>
+                <li><Link href={localize("/portfolio")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ポートフォリオ" : zh ? "作品集" : es ? "Portafolio" : fr ? "Portfolio" : de ? "Portfolio" : it ? "Portfolio" : pt ? "Portfólio" : "Portfolio"}</Link></li>
+                <li><Link href={localize("/calendar")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "カレンダー" : zh ? "日历" : es ? "Calendario" : fr ? "Calendrier" : de ? "Kalender" : it ? "Calendario" : pt ? "Calendário" : "Calendar"}</Link></li>
                 <li><Link href={localize("/f1-database")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">F1 DB</Link></li>
                 <li><Link href={localize("/f1-database?tab=sns-post")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">SNS Post</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "ショップ" : zh ? "商店" : es ? "Tienda" : fr ? "Boutique" : de ? "Shop" : it ? "Negozio" : "Shop"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "ショップ" : zh ? "商店" : es ? "Tienda" : fr ? "Boutique" : de ? "Shop" : it ? "Negozio" : pt ? "Loja" : "Shop"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/shop")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "すべての商品" : zh ? "全部商品" : es ? "Todos los productos" : fr ? "Tous les produits" : de ? "Alle Produkte" : it ? "Tutti i prodotti" : "All Products"}</Link></li>
-                <li><Link href={localize("/shop?type=digital")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "デジタル" : zh ? "数字商品" : es ? "Digital" : fr ? "Numérique" : de ? "Digital" : it ? "Digitale" : "Digital"}</Link></li>
-                <li><Link href={localize("/shop?type=physical")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "グッズ" : zh ? "周边商品" : es ? "Productos" : fr ? "Produits" : de ? "Produkte" : it ? "Prodotti" : "Goods"}</Link></li>
-                <li><Link href={localize("/shop/commission")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "コミッション" : zh ? "约稿委托" : es ? "Encargos" : fr ? "Commandes d’illustrations" : de ? "Illustrationsaufträge" : it ? "Illustrazioni su commissione" : "Commission"}</Link></li>
-                <li><Link href={localize("/shop/mypage")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "マイページ" : zh ? "我的页面" : es ? "Mi página" : fr ? "Mon compte" : de ? "Mein Konto" : it ? "Il mio account" : "My Page"}</Link></li>
+                <li><Link href={localize("/shop")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "すべての商品" : zh ? "全部商品" : es ? "Todos los productos" : fr ? "Tous les produits" : de ? "Alle Produkte" : it ? "Tutti i prodotti" : pt ? "Todos os produtos" : "All Products"}</Link></li>
+                <li><Link href={localize("/shop?type=digital")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "デジタル" : zh ? "数字商品" : es ? "Digital" : fr ? "Numérique" : de ? "Digital" : it ? "Digitale" : pt ? "Digital" : "Digital"}</Link></li>
+                <li><Link href={localize("/shop?type=physical")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "グッズ" : zh ? "周边商品" : es ? "Productos" : fr ? "Produits" : de ? "Produkte" : it ? "Prodotti" : pt ? "Produtos" : "Goods"}</Link></li>
+                <li><Link href={localize("/shop/commission")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "コミッション" : zh ? "约稿委托" : es ? "Encargos" : fr ? "Commandes d’illustrations" : de ? "Illustrationsaufträge" : it ? "Illustrazioni su commissione" : pt ? "Ilustrações sob encomenda" : "Commission"}</Link></li>
+                <li><Link href={localize("/shop/mypage")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "マイページ" : zh ? "我的页面" : es ? "Mi página" : fr ? "Mon compte" : de ? "Mein Konto" : it ? "Il mio account" : pt ? "Minha conta" : "My Page"}</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Consultas" : fr ? "Demandes" : de ? "Anfragen" : it ? "Richieste" : "Inquiries"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Consultas" : fr ? "Demandes" : de ? "Anfragen" : it ? "Richieste" : pt ? "Solicitações" : "Inquiries"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/shop/inquiry")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Contacto" : fr ? "Contact" : de ? "Kontakt" : it ? "Contatti" : "Contact"}</Link></li>
+                <li><Link href={localize("/shop/inquiry")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Contacto" : fr ? "Contact" : de ? "Kontakt" : it ? "Contatti" : pt ? "Contato" : "Contact"}</Link></li>
                 <li><a href="mailto:contact@meteora-cs.com" className="text-sm font-bold text-gray-300 hover:text-white transition-colors break-all">contact@meteora-cs.com</a></li>
-                <li><Link href={localize("/#request")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "リクエスト" : zh ? "约稿" : es ? "Encargos" : fr ? "Commandes d’illustrations" : de ? "Illustrationsaufträge" : it ? "Illustrazioni su commissione" : "Request"}</Link></li>
-                <li><a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "フィードバック" : zh ? "反馈" : es ? "Comentarios" : fr ? "Commentaires" : de ? "Feedback" : it ? "Feedback" : "Feedback"}</a></li>
-                <li><Link href={localize("/cookie-privacy-policy")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : "Privacy Policy"}</Link></li>
+                <li><Link href={localize("/#request")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "リクエスト" : zh ? "约稿" : es ? "Encargos" : fr ? "Commandes d’illustrations" : de ? "Illustrationsaufträge" : it ? "Illustrazioni su commissione" : pt ? "Ilustrações sob encomenda" : "Request"}</Link></li>
+                <li><a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "フィードバック" : zh ? "反馈" : es ? "Comentarios" : fr ? "Commentaires" : de ? "Feedback" : it ? "Feedback" : pt ? "Feedback" : "Feedback"}</a></li>
+                <li><Link href={localize("/cookie-privacy-policy")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : pt ? "Política de privacidade" : "Privacy Policy"}</Link></li>
               </ul>
             </div>
           </div>
@@ -94,11 +95,11 @@ export function SiteFooter() {
               &copy; {new Date().getFullYear()} rt18_formula1. All rights reserved.
             </p>
             <div className="flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
-              <Link href={localize("/cookie-privacy-policy")} className="hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : "Privacy Policy"}</Link>
+              <Link href={localize("/cookie-privacy-policy")} className="hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : pt ? "Política de privacidade" : "Privacy Policy"}</Link>
               <span className="opacity-20">|</span>
-              <Link href={localize("/admin")} className="hover:text-white transition-colors">{ja ? "管理者アクセス" : zh ? "管理员入口" : es ? "Acceso de administrador" : fr ? "Accès administrateur" : de ? "Admin-Zugang" : it ? "Accesso amministratore" : "Admin Access"}</Link>
+              <Link href={localize("/admin")} className="hover:text-white transition-colors">{ja ? "管理者アクセス" : zh ? "管理员入口" : es ? "Acceso de administrador" : fr ? "Accès administrateur" : de ? "Admin-Zugang" : it ? "Accesso amministratore" : pt ? "Acesso do administrador" : "Admin Access"}</Link>
               <span className="opacity-20">|</span>
-              <span>{ja ? "日本拠点" : zh ? "位于日本" : es ? "Con sede en Japón" : fr ? "Basé au Japon" : de ? "Mit Sitz in Japan" : it ? "Con sede in Giappone" : "Based in Japan"}</span>
+              <span>{ja ? "日本拠点" : zh ? "位于日本" : es ? "Con sede en Japón" : fr ? "Basé au Japon" : de ? "Mit Sitz in Japan" : it ? "Con sede in Giappone" : pt ? "Com sede no Japão" : "Based in Japan"}</span>
             </div>
           </div>
         </div>

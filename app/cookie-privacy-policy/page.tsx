@@ -33,7 +33,7 @@ const ja = {
     { id: "s3", title: "3. Cookie について", body: [
       "当サイトでは、以下の目的で Cookie およびローカルストレージを使用しています。",
       "● Google Analytics によるアクセス解析（詳細は第4条参照）",
-      "● 言語設定（日本語 / 英語 / 簡体字中国語 / スペイン語 / フランス語 / ドイツ語 / イタリア語）の保持",
+      "● 言語設定（日本語 / 英語 / 簡体字中国語 / スペイン語 / フランス語 / ドイツ語 / イタリア語 / ポルトガル語）の保持",
       "● ショッピングカート情報の一時保存",
       "● Cookie 同意バナーの表示管理",
       "初回アクセス時に表示される Cookie 同意バナーで「拒否」を選択された場合、解析系の Cookie は設定されません。ブラウザの設定から Cookie を無効にすることもできますが、一部機能が正常に動作しなくなる場合があります。",
@@ -112,7 +112,7 @@ const en = {
     { id: "s3", title: "3. Cookies", body: [
       "We use cookies and local storage for:",
       "● Google Analytics for access analytics (see Section 4)",
-      "● Saving language preferences (Japanese / English / Simplified Chinese / Spanish / French / German / Italian)",
+      "● Saving language preferences (Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese)",
       "● Temporarily storing shopping cart contents",
       "● Managing the cookie consent banner",
       'If you decline in the cookie consent banner, analytics cookies will not be set. You can also disable cookies in browser settings, though some features may not function correctly.',
@@ -190,7 +190,7 @@ const zh = {
     { id: "s3", title: "3. 关于 Cookie", body: [
       "本站出于以下目的使用 Cookie 与本地存储：",
       "● 通过 Google Analytics 进行访问分析（详见第 4 条）",
-      "● 保存语言设置（日语／英语／简体中文／西班牙语／法语／德语／意大利语）",
+      "● 保存语言设置（日语／英语／简体中文／西班牙语／法语／德语／意大利语／葡萄牙语）",
       "● 临时保存购物车信息",
       "● 管理 Cookie 同意横幅的显示",
       "如在首次访问时出现的 Cookie 同意横幅中选择“拒绝”，将不会设置分析类 Cookie。您也可以在浏览器设置中禁用 Cookie，但部分功能可能无法正常使用。",
@@ -269,7 +269,7 @@ const es = {
     { id: "s3", title: "3. Sobre las cookies", body: [
       "El Sitio utiliza cookies y almacenamiento local con los siguientes fines:",
       "● Análisis de acceso mediante Google Analytics (véase la sección 4)",
-      "● Guardar la configuración de idioma (japonés / inglés / chino simplificado / español / francés / alemán / italiano)",
+      "● Guardar la configuración de idioma (japonés / inglés / chino simplificado / español / francés / alemán / italiano / portugués)",
       "● Almacenamiento temporal de la información del carrito de compra",
       "● Gestión de la visualización del banner de consentimiento de cookies",
       "Si seleccionas «Rechazar» en el banner de consentimiento de cookies que aparece en tu primera visita, no se instalarán cookies de análisis. También puedes desactivar las cookies en la configuración de tu navegador, aunque algunas funciones podrían no funcionar correctamente.",
@@ -348,7 +348,7 @@ const fr = {
     { id: "s3", title: "3. À propos des cookies", body: [
       "Le Site utilise des cookies et le stockage local aux fins suivantes :",
       "● Analyse d’audience via Google Analytics (voir la section 4)",
-      "● Conservation des préférences de langue (japonais / anglais / chinois simplifié / espagnol / français / allemand / italien)",
+      "● Conservation des préférences de langue (japonais / anglais / chinois simplifié / espagnol / français / allemand / italien / portugais)",
       "● Stockage temporaire des informations du panier",
       "● Gestion de l’affichage de la bannière de consentement aux cookies",
       "Si vous sélectionnez « Refuser » dans la bannière de consentement aux cookies qui s’affiche lors de votre première visite, aucun cookie d’analyse ne sera installé. Vous pouvez également désactiver les cookies dans les paramètres de votre navigateur, mais certaines fonctionnalités risquent alors de ne pas fonctionner correctement.",
@@ -427,7 +427,7 @@ const de = {
     { id: "s3", title: "3. Über Cookies", body: [
       "Die Website verwendet Cookies und lokalen Speicher für die folgenden Zwecke:",
       "● Zugriffsanalyse über Google Analytics (siehe Abschnitt 4)",
-      "● Speicherung der Spracheinstellungen (Japanisch / Englisch / vereinfachtes Chinesisch / Spanisch / Französisch / Deutsch / Italienisch)",
+      "● Speicherung der Spracheinstellungen (Japanisch / Englisch / vereinfachtes Chinesisch / Spanisch / Französisch / Deutsch / Italienisch / Portugiesisch)",
       "● Vorübergehende Speicherung der Warenkorb-Informationen",
       "● Steuerung der Anzeige des Cookie-Einwilligungsbanners",
       "Wenn Sie im Cookie-Einwilligungsbanner, das bei Ihrem ersten Besuch angezeigt wird, „Ablehnen“ auswählen, werden keine Analyse-Cookies gesetzt. Sie können Cookies auch in den Einstellungen Ihres Browsers deaktivieren, dann funktionieren einige Funktionen möglicherweise nicht ordnungsgemäß.",
@@ -506,7 +506,7 @@ const it = {
     { id: "s3", title: "3. Informazioni sui cookie", body: [
       "Il Sito utilizza cookie e archiviazione locale per le seguenti finalità:",
       "● Analisi degli accessi tramite Google Analytics (vedi sezione 4)",
-      "● Salvataggio delle preferenze di lingua (giapponese / inglese / cinese semplificato / spagnolo / francese / tedesco / italiano)",
+      "● Salvataggio delle preferenze di lingua (giapponese / inglese / cinese semplificato / spagnolo / francese / tedesco / italiano / portoghese)",
       "● Salvataggio temporaneo delle informazioni del carrello",
       "● Controllo della visualizzazione del banner di consenso ai cookie",
       "Se nel banner di consenso ai cookie mostrato alla prima visita selezioni «Rifiuta», non verranno impostati cookie di analisi. Puoi anche disattivare i cookie nelle impostazioni del browser, ma in tal caso alcune funzioni potrebbero non funzionare correttamente.",
@@ -557,6 +557,85 @@ const it = {
   ],
 };
 
+const pt = {
+  lang: "pt" as const,
+  title: "Política de privacidade / Política de cookies",
+  updated: "Última atualização: 17 de julho de 2026",
+  intro: "rt18_formula1 (doravante «o Site») respeita a privacidade dos usuários e se compromete a gerenciar adequadamente os dados pessoais. Esta política explica como o Site coleta, utiliza e gerencia as informações.",
+  tocTitle: "Índice",
+  switchLabel: "Português",
+  backHome: "← Voltar ao início",
+  contact: "Contato →",
+  sections: [
+    { id: "s1", title: "1. Informações que coletamos", body: [
+      "O Site pode coletar as seguintes informações:",
+      "● Registros de acesso (endereço IP, tipo de navegador, páginas visitadas, URL de origem e informações do dispositivo): coletados de forma anônima por meio do Google Analytics. Não contêm informações que identifiquem uma pessoa.",
+      "● Formulários de contato e de encomenda: nome, endereço de e-mail e conteúdo inserido no formulário.",
+      "● No caso de uso da loja: nome e endereço para entrega, endereço de e-mail e detalhes do pedido. As informações de pagamento (como o número do cartão de crédito) são processadas com segurança pela Stripe e não são armazenadas nos servidores do Site.",
+      "● Cookies e armazenamento local: utilizados, entre outras coisas, para salvar as preferências de idioma, o conteúdo do carrinho e o status do consentimento de cookies.",
+    ]},
+    { id: "s2", title: "2. Finalidade do uso das informações", body: [
+      "As informações coletadas são utilizadas exclusivamente para as seguintes finalidades:",
+      "● Fornecimento, melhoria e personalização dos serviços",
+      "● Resposta a solicitações e encomendas de ilustrações",
+      "● Processamento de pedidos e organização da entrega",
+      "● Análise do tráfego do site e melhoria do conteúdo",
+      "● Cumprimento de obrigações legais",
+    ]},
+    { id: "s3", title: "3. Informações sobre cookies", body: [
+      "O Site utiliza cookies e armazenamento local para as seguintes finalidades:",
+      "● Análise de acessos por meio do Google Analytics (veja a seção 4)",
+      "● Salvamento das preferências de idioma (japonês / inglês / chinês simplificado / espanhol / francês / alemão / italiano / português)",
+      "● Salvamento temporário das informações do carrinho",
+      "● Controle da exibição do banner de consentimento de cookies",
+      "Se no banner de consentimento de cookies exibido na primeira visita você selecionar «Recusar», nenhum cookie de análise será definido. Você também pode desativar os cookies nas configurações do navegador, mas nesse caso algumas funções podem não funcionar corretamente.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "O Site utiliza o Google Analytics, fornecido pela Google LLC. O Google Analytics utiliza cookies para coletar dados de acesso, mas não coleta informações que identifiquem uma pessoa.",
+      "Os dados coletados são enviados aos servidores do Google, onde são armazenados e gerenciados de acordo com a política de privacidade do Google.",
+      "Para recusar a coleta de dados, utilize o complemento do navegador para desativar o Google Analytics (https://tools.google.com/dlpage/gaoptout).",
+      "Política de privacidade do Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Compartilhamento de informações com terceiros", body: [
+      "Exceto nos casos a seguir, o Site não compartilha os dados pessoais dos usuários com terceiros:",
+      "● Quando há o consentimento do usuário em questão",
+      "● Quando a divulgação é exigida por lei",
+      "● Compartilhamento com prestadores de serviços necessários para a prestação do serviço (empresas de envio, serviços de pagamento como Stripe, etc.). Essas empresas não podem utilizar os dados pessoais do Site para finalidades diferentes das previstas.",
+      "Principais serviços de terceiros atualmente utilizados pelo Site:",
+      "  ・Supabase (banco de dados e autenticação) / Vercel (hospedagem) / Stripe (pagamentos) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Segurança", body: [
+      "O Site adota medidas de segurança técnicas e organizacionais adequadas para prevenir acesso não autorizado, perda, destruição, alteração e vazamento de dados pessoais.",
+      "・Todas as comunicações são protegidas por HTTPS (criptografia TLS).",
+      "・A autenticação é gerenciada pelo Supabase Auth.",
+      "・As informações de pagamento são processadas pela Stripe e nunca são armazenadas no banco de dados do Site.",
+      "No entanto, não podemos garantir a segurança completa da transmissão de informações pela Internet.",
+    ]},
+    { id: "s7", title: "7. Links externos", body: [
+      "O Site contém links para serviços externos como Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub e Suzuri.",
+      "O Site não é responsável pelo tratamento de dados pessoais por esses serviços. Leia a política de privacidade de cada serviço.",
+    ]},
+    { id: "s8", title: "8. Privacidade de menores", body: [
+      "O Site não coleta conscientemente dados pessoais de menores de 13 anos. Se um menor de 13 anos enviar dados pessoais pelo formulário de contato, eles serão excluídos prontamente após a verificação.",
+    ]},
+    { id: "s9", title: "9. Direitos dos usuários", body: [
+      "Você pode exercer os seguintes direitos em relação aos dados pessoais fornecidos ao Site:",
+      "● Solicitação de divulgação e confirmação",
+      "● Solicitação de correção, complementação ou exclusão",
+      "● Solicitação de suspensão do uso ou de exclusão",
+      "Envie sua solicitação pelo formulário de contato do site. Após a verificação da sua identidade, responderemos dentro dos limites previstos em lei.",
+    ]},
+    { id: "s10", title: "10. Contato", body: [
+      "Para dúvidas sobre esta política ou solicitações de divulgação, correção ou exclusão de dados pessoais, entre em contato pelo formulário de contato do site.",
+      "Exceto nos casos exigidos por obrigações legais, responderemos após a verificação da sua identidade.",
+    ]},
+    { id: "s11", title: "11. Alterações nesta política", body: [
+      "Esta política pode ser revisada quando necessário. Alterações importantes serão anunciadas nesta página.",
+      "A versão mais recente da política de privacidade estará sempre publicada nesta página.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -575,17 +654,19 @@ function PrivacyContent() {
               ? "de"
               : pathname === "/it" || pathname.startsWith("/it/")
                 ? "it"
-                : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" ? paramLang : pathLang
+                : pathname === "/pt" || pathname.startsWith("/pt/")
+                  ? "pt"
+                  : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -593,7 +674,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -606,7 +687,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tighter leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -615,6 +696,7 @@ function PrivacyContent() {
             { value: "fr", label: "FR" },
             { value: "de", label: "DE" },
             { value: "it", label: "IT" },
+            { value: "pt", label: "PT" },
           ] as const).map((option) => (
             <button
               key={option.value}

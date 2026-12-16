@@ -154,6 +154,27 @@ const t = {
     backToShop: "Torna al negozio",
     newRequest: "Invia un’altra richiesta",
   },
+  pt: {
+    back: "Voltar à loja",
+    title: "Ilustração sob encomenda",
+    subtitle: "Ilustrações de F1 originais sob medida",
+    howTitle: "Como funciona",
+    steps: ["Solicitação","Revisão","Orçamento","Aprovação","Acordo","Produção","Revisão","Pagamento","Entrega"],
+    loginPrompt: "Entre para enviar uma solicitação de ilustração sob encomenda.",
+    loginBtn: "Entrar e continuar",
+    detailLabel: "Detalhes da encomenda *",
+    detailPlaceholder: "Descreva sua encomenda: piloto, corrida, estilo, etc.",
+    budgetLabel: "Orçamento (JPY)",
+    budgetNote: "opcional",
+    budgetPlaceholder: "ex.: 5000",
+    submit: "Enviar a solicitação",
+    submitting: "Enviando...",
+    successTitle: "Solicitação enviada!",
+    successBody: "Obrigado pela sua solicitação. Vamos analisá-la e entraremos em contato em poucos dias.",
+    mypage: "Ver minha conta",
+    backToShop: "Voltar à loja",
+    newRequest: "Enviar outra solicitação",
+  },
 };
 
 export default function CommissionPage() {
@@ -182,7 +203,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

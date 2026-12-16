@@ -59,7 +59,7 @@ export default function F1JolpicaClient() {
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : 'en-US', {
+      return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -73,13 +73,13 @@ export default function F1JolpicaClient() {
   const getRaceStatus = (race: F1OfficialRace) => {
     if (race.results && race.results.length > 0) {
       return {
-        status: language === 'ja' ? '完了' : language === "zh" ? '已完成' : language === "es" ? "Completado" : language === "fr" ? "Terminée" : language === "de" ? "Abgeschlossen" : language === "it" ? "Completato" : 'Completed',
+        status: language === 'ja' ? '完了' : language === "zh" ? '已完成' : language === "es" ? "Completado" : language === "fr" ? "Terminée" : language === "de" ? "Abgeschlossen" : language === "it" ? "Completato" : language === "pt" ? "Concluído" : 'Completed',
         color: 'text-green-600',
         icon: '✓'
       };
     } else {
       return {
-        status: language === 'ja' ? '予定' : language === "zh" ? '已排定' : language === "es" ? "Programado" : language === "fr" ? "Programmé" : language === "de" ? "Geplant" : language === "it" ? "Programmata" : 'Scheduled',
+        status: language === 'ja' ? '予定' : language === "zh" ? '已排定' : language === "es" ? "Programado" : language === "fr" ? "Programmé" : language === "de" ? "Geplant" : language === "it" ? "Programmata" : language === "pt" ? "Programada" : 'Scheduled',
         color: 'text-blue-600',
         icon: '○'
       };
@@ -226,7 +226,7 @@ export default function F1JolpicaClient() {
       setSelectedSnsRound(race.round);
     } catch (err) {
       console.error('Error generating SNS post:', err);
-      alert(language === 'ja' ? 'データの取得に失敗しました。' : language === "zh" ? '获取数据失败。' : language === "es" ? "Error al obtener los datos de la sesión." : language === "fr" ? "Erreur lors de la récupération des données de la session." : language === "de" ? "Fehler beim Laden der Sessiondaten." : language === "it" ? "Errore durante il caricamento dei dati della sessione." : 'Failed to fetch session data.');
+      alert(language === 'ja' ? 'データの取得に失敗しました。' : language === "zh" ? '获取数据失败。' : language === "es" ? "Error al obtener los datos de la sesión." : language === "fr" ? "Erreur lors de la récupération des données de la session." : language === "de" ? "Fehler beim Laden der Sessiondaten." : language === "it" ? "Errore durante il caricamento dei dati della sessione." : language === "pt" ? "Erro ao carregar os dados da sessão." : 'Failed to fetch session data.');
     } finally {
       setLoadingSnsTrigger(null);
     }
@@ -318,7 +318,7 @@ export default function F1JolpicaClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
             <p className="mt-4 text-gray-600">
-              {language === 'ja' ? 'Jolpica APIからデータを読み込み中...' : language === "zh" ? '正在从 Jolpica API 加载数据...' : language === "es" ? "Cargando datos de la API de Jolpica..." : language === "fr" ? "Chargement des données de l’API Jolpica..." : language === "de" ? "Daten der Jolpica-API werden geladen..." : language === "it" ? "Caricamento dei dati dell’API Jolpica..." : 'Loading data from Jolpica API...'}
+              {language === 'ja' ? 'Jolpica APIからデータを読み込み中...' : language === "zh" ? '正在从 Jolpica API 加载数据...' : language === "es" ? "Cargando datos de la API de Jolpica..." : language === "fr" ? "Chargement des données de l’API Jolpica..." : language === "de" ? "Daten der Jolpica-API werden geladen..." : language === "it" ? "Caricamento dei dati dell’API Jolpica..." : language === "pt" ? "Carregando dados da API Jolpica..." : 'Loading data from Jolpica API...'}
             </p>
           </div>
         </main>
@@ -334,14 +334,14 @@ export default function F1JolpicaClient() {
         <main className="max-w-7xl mx-auto px-4 py-8">
           <div className="bg-red-50 border border-red-200 rounded-lg p-6">
             <h2 className="text-red-800 font-bold text-lg mb-2">
-              {language === 'ja' ? 'データ取得エラー' : language === "zh" ? '数据获取错误' : language === "es" ? "Error al obtener los datos" : language === "fr" ? "Erreur lors de la récupération des données" : language === "de" ? "Fehler beim Laden der Daten" : language === "it" ? "Errore durante il caricamento dei dati" : 'Data Fetch Error'}
+              {language === 'ja' ? 'データ取得エラー' : language === "zh" ? '数据获取错误' : language === "es" ? "Error al obtener los datos" : language === "fr" ? "Erreur lors de la récupération des données" : language === "de" ? "Fehler beim Laden der Daten" : language === "it" ? "Errore durante il caricamento dei dati" : language === "pt" ? "Erro ao carregar os dados" : 'Data Fetch Error'}
             </h2>
             <p className="text-red-600 mb-4">{error}</p>
             <button
               onClick={() => window.location.reload()}
               className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
             >
-              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : language === "it" ? "Ricarica" : 'Reload'}
+              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : language === "it" ? "Ricarica" : language === "pt" ? "Recarregar" : 'Reload'}
             </button>
           </div>
         </main>
@@ -357,7 +357,7 @@ export default function F1JolpicaClient() {
         {/* 年選択 */}
         <div className="mb-6">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            {language === 'ja' ? 'シーズン選択:' : language === "zh" ? '选择赛季：' : language === "es" ? "Seleccionar temporada:" : language === "fr" ? "Sélectionner la saison :" : language === "de" ? "Saison auswählen:" : language === "it" ? "Seleziona la stagione:" : 'Select Season:'}
+            {language === 'ja' ? 'シーズン選択:' : language === "zh" ? '选择赛季：' : language === "es" ? "Seleccionar temporada:" : language === "fr" ? "Sélectionner la saison :" : language === "de" ? "Saison auswählen:" : language === "it" ? "Seleziona la stagione:" : language === "pt" ? "Selecione a temporada:" : 'Select Season:'}
           </label>
           <select
             value={selectedYear}
@@ -366,7 +366,7 @@ export default function F1JolpicaClient() {
           >
             {availableYears.map(year => (
               <option key={year} value={year}>
-                {year} {language === 'ja' ? '年' : language === "zh" ? '赛季' : language === "es" ? "Temporada" : language === "fr" ? "Saison" : language === "de" ? "Saison" : language === "it" ? "Stagione" : 'Season'}
+                {year} {language === 'ja' ? '年' : language === "zh" ? '赛季' : language === "es" ? "Temporada" : language === "fr" ? "Saison" : language === "de" ? "Saison" : language === "it" ? "Stagione" : language === "pt" ? "Temporada" : 'Season'}
               </option>
             ))}
           </select>
@@ -376,12 +376,12 @@ export default function F1JolpicaClient() {
         <div className="border-b border-gray-200 mb-6">
           <nav className="-mb-px flex space-x-8 overflow-x-auto">
             {([
-              { id: 'schedule', en: 'Schedule', ja: 'スケジュール', zh: '赛程', es: 'Calendario', fr: "Calendrier", de: "Kalender", it: "Calendario" },
-              { id: 'races',    en: 'Races',    ja: 'レース結果', zh: '比赛结果', es: 'Resultados', fr: "Résultats", de: "Ergebnisse", it: "Risultati" },
-              { id: 'drivers',  en: 'Drivers',  ja: 'ドライバー', zh: '车手', es: 'Pilotos', fr: "Pilotes", de: "Fahrer", it: "Pilota" },
-              { id: 'teams',    en: 'Teams',    ja: 'チーム', zh: '车队', es: 'Equipos', fr: "Écuries", de: "Teams", it: "Team" },
-              { id: 'sns',      en: 'SNS Post', ja: 'SNS投稿', zh: 'SNS 帖文', es: 'Publicación SNS', fr: "Publication sur les réseaux sociaux", de: "Social-Media-Beitrag", it: "Post sui social media" },
-            ] as { id: 'schedule'|'races'|'drivers'|'teams'|'sns'; en: string; ja: string; zh: string; es: string; fr: string; de: string; it: string }[]).map(tab => (
+              { id: 'schedule', en: 'Schedule', ja: 'スケジュール', zh: '赛程', es: 'Calendario', fr: "Calendrier", de: "Kalender", it: "Calendario", pt: "Calendário" },
+              { id: 'races',    en: 'Races',    ja: 'レース結果', zh: '比赛结果', es: 'Resultados', fr: "Résultats", de: "Ergebnisse", it: "Risultati", pt: "Resultados" },
+              { id: 'drivers',  en: 'Drivers',  ja: 'ドライバー', zh: '车手', es: 'Pilotos', fr: "Pilotes", de: "Fahrer", it: "Pilota", pt: "Piloto" },
+              { id: 'teams',    en: 'Teams',    ja: 'チーム', zh: '车队', es: 'Equipos', fr: "Écuries", de: "Teams", it: "Team", pt: "Equipe" },
+              { id: 'sns',      en: 'SNS Post', ja: 'SNS投稿', zh: 'SNS 帖文', es: 'Publicación SNS', fr: "Publication sur les réseaux sociaux", de: "Social-Media-Beitrag", it: "Post sui social media", pt: "Post nas redes sociais" },
+            ] as { id: 'schedule'|'races'|'drivers'|'teams'|'sns'; en: string; ja: string; zh: string; es: string; fr: string; de: string; it: string; pt: string }[]).map(tab => (
               <button
                 key={tab.id}
                 onClick={() => { setActiveTab(tab.id as any); setSelectedRace(null); setScrapeData(null); }}
@@ -391,7 +391,7 @@ export default function F1JolpicaClient() {
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 }`}
               >
-                {language === 'ja' ? tab.ja : language === 'zh' ? tab.zh : language === 'es' ? tab.es : language === 'fr' ? tab.fr : language === 'de' ? tab.de : language === 'it' ? tab.it : tab.en}
+                {language === 'ja' ? tab.ja : language === 'zh' ? tab.zh : language === 'es' ? tab.es : language === 'fr' ? tab.fr : language === 'de' ? tab.de : language === 'it' ? tab.it : language === 'pt' ? tab.pt : tab.en}
               </button>
             ))}
           </nav>
@@ -422,7 +422,7 @@ export default function F1JolpicaClient() {
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-gray-100">
               <h2 className="text-2xl font-black text-gray-900">
-                {language === 'ja' ? 'インスタ投稿定型文出力' : language === "zh" ? 'Instagram 帖文模板生成' : language === "es" ? "Automatizador de publicaciones de F1 en redes sociales" : language === "fr" ? "Automatisation des publications F1 sur les réseaux sociaux" : language === "de" ? "Automatisierung von F1-Posts in sozialen Netzwerken" : language === "it" ? "Automazione dei post F1 sui social network" : 'F1 SNS Post Automator'}
+                {language === 'ja' ? 'インスタ投稿定型文出力' : language === "zh" ? 'Instagram 帖文模板生成' : language === "es" ? "Automatizador de publicaciones de F1 en redes sociales" : language === "fr" ? "Automatisation des publications F1 sur les réseaux sociaux" : language === "de" ? "Automatisierung von F1-Posts in sozialen Netzwerken" : language === "it" ? "Automazione dei post F1 sui social network" : language === "pt" ? "Automação de posts de F1 nas redes sociais" : 'F1 SNS Post Automator'}
               </h2>
               <span className="text-xs text-gray-400 font-mono">Powered by F1 Official Scraper</span>
             </div>
@@ -450,7 +450,7 @@ export default function F1JolpicaClient() {
                         {race.country}
                       </span>
                       {race.cancelled && (
-                        <span className="ml-2 text-xs text-red-500 font-normal">{language === "ja" ? "中止 (Cancelled)" : language === "zh" ? "已取消 (Cancelled)" : language === "es" ? "Cancelado" : language === "fr" ? "Annulée" : language === "de" ? "Abgesagt" : language === "it" ? "Annullata" : "Cancelled"}</span>
+                        <span className="ml-2 text-xs text-red-500 font-normal">{language === "ja" ? "中止 (Cancelled)" : language === "zh" ? "已取消 (Cancelled)" : language === "es" ? "Cancelado" : language === "fr" ? "Annulée" : language === "de" ? "Abgesagt" : language === "it" ? "Annullata" : language === "pt" ? "Cancelada" : "Cancelled"}</span>
                       )}
                     </span>
                     {!race.cancelled && (

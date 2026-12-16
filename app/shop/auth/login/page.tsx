@@ -148,6 +148,26 @@ const t = {
     sending: "Invio in corso...",
     errCredentials: "Indirizzo e-mail o password errati.",
   },
+  pt: {
+    back: "Voltar à loja",
+    title: "Entrar",
+    sub: "Entre na sua conta",
+    email: "Endereço de e-mail",
+    password: "Senha",
+    forgot: "Esqueceu a senha?",
+    signIn: "Entrar",
+    signingIn: "Entrando...",
+    noAccount: "Ainda não tem uma conta?",
+    createOne: "Criar uma conta",
+    resetTitle: "Redefinir a senha",
+    resetSub: "Insira seu endereço de e-mail para receber um link de redefinição",
+    backToLogin: "Voltar ao login",
+    resetSent: "Link de redefinição enviado!",
+    checkInbox: "Verifique sua caixa de entrada.",
+    send: "Enviar link de redefinição",
+    sending: "Enviando...",
+    errCredentials: "Endereço de e-mail ou senha incorretos.",
+  },
 };
 
 function LoginForm() {

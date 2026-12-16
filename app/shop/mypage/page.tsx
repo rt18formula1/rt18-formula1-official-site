@@ -25,23 +25,23 @@ const STATUS_COLORS: Record<string, string> = {
   completed: "bg-gray-100 text-gray-600",
 };
 
-const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string }> = {
-  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa" },
-  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento" },
-  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato" },
-  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione" },
-  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito" },
-  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato" },
-  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato" },
-  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata" },
-  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione" },
-  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato" },
-  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato" },
-  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato" },
-  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato" },
-  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione" },
-  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione" },
-  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato" },
+const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string; pt: string }> = {
+  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa", pt: "Pendente" },
+  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento", pt: "Aguardando pagamento" },
+  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato", pt: "Pago" },
+  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione", pt: "Em processamento" },
+  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito", pt: "Enviado" },
+  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato", pt: "Entregue" },
+  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato", pt: "Cancelado" },
+  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata", pt: "Solicitação enviada" },
+  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão" },
+  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato", pt: "Orçamento enviado" },
+  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato", pt: "Aprovado" },
+  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato", pt: "Acordo enviado" },
+  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato", pt: "Acordo assinado" },
+  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione", pt: "Em produção" },
+  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão" },
+  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato", pt: "Concluído" },
 };
 
 const t = {
@@ -416,6 +416,59 @@ const t = {
       userIdNote: "Nome utente (senza @)",
     },
   },
+  pt: {
+    title: "Minha conta",
+    backToShop: "Voltar à loja",
+    loading: "Carregando...",
+    tabs: {
+      orders: "Histórico de pedidos",
+      commissions: "Ilustrações sob encomenda",
+      profile: "Perfil",
+    },
+    orders: {
+      empty: "Nenhum histórico de pedidos",
+      goShop: "Explorar a loja",
+      items: "Artigos",
+      total: "Total",
+      digital: "Produto digital",
+      code: "Código",
+      copy: "Copiar",
+      copied: "Copiado!",
+      url: "Abrir URL",
+    },
+    commissions: {
+      empty: "Nenhuma ilustração sob encomenda",
+      request: "Encomendar uma ilustração",
+      detail: "Detalhes da encomenda",
+      budget: "Orçamento",
+      yen: "JPY",
+      noBudget: "Não especificado",
+      requestedAt: "Data da solicitação",
+    },
+    profile: {
+      email: "Endereço de e-mail",
+      displayId: "ID do usuário",
+      displayName: "Nome de exibição",
+      lastName: "Sobrenome",
+      firstName: "Nome",
+      postalCode: "Código postal",
+      prefecture: "Província",
+      city: "Cidade / Município",
+      address1: "Endereço (linha 1)",
+      address2: "Endereço (linha 2)",
+      country: "País",
+      edit: "Editar",
+      save: "Salvar",
+      saving: "Salvando...",
+      cancel: "Cancelar",
+      search: "Buscar",
+      optional: "opcional",
+      logout: "Sair",
+      loggingOut: "Saindo...",
+      address2Note: "opcional",
+      userIdNote: "Nome de usuário (sem @)",
+    },
+  },
 };
 
 const countries = ["Japan","United States","United Kingdom","Australia","Canada","France","Germany","Italy","Spain","Netherlands","Belgium","Singapore","China","South Korea","Taiwan","Hong Kong","Other"];
@@ -560,7 +613,7 @@ export default function MyPage() {
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : "en-US")}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en-US")}</p>
                   <p className="text-xs text-gray-300 font-mono mt-0.5">{order.id.slice(0, 8)}...</p>
                 </div>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] || "bg-gray-100 text-gray-600"}`}>
@@ -627,7 +680,7 @@ export default function MyPage() {
           ) : commissions.map((comm) => (
             <div key={comm.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : "en-US")}</p>
+                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en-US")}</p>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[comm.status] || "bg-gray-100 text-gray-600"}`}>
                   {STATUS_LABELS[comm.status]?.[lang] || comm.status}
                 </span>

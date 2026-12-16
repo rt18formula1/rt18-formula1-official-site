@@ -1,4 +1,4 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it";
+export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt";
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -9,6 +9,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   fr: "/fr",
   de: "/de",
   it: "/it",
+  pt: "/pt",
 };
 
 /** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
@@ -20,6 +21,7 @@ export const LANGUAGE_TAG: Record<Language, string> = {
   fr: "fr",
   de: "de",
   it: "it",
+  pt: "pt",
 };
 
 /** Open Graph locale per language. */
@@ -31,6 +33,7 @@ export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
   fr: "fr_FR",
   de: "de_DE",
   it: "it_IT",
+  pt: "pt_BR",
 };
 
 export const translations = {
@@ -209,11 +212,36 @@ export const translations = {
     calendarSection: "Calendario",
 
   },
+  pt: {
+    navHome: "Início",
+    navProfile: "Perfil",
+    navNews: "Notícias",
+    navPortfolio: "Portfólio",
+    navRequest: "Encomendas",
+    navContact: "Contato",
+    navCalendar: "Calendário",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ Ver mais",
+    portfolioMore: "→ Ver mais",
+    newsSection: "Notícias",
+    portfolioSection: "Portfólio",
+    profileHeading: "Perfil",
+    requestHeading: "Ilustrações sob encomenda",
+    requestText: "Envie suas encomendas e solicitações de ilustrações por esta página.",
+    requestBtn: "Encomendar",
+    contactHeading: "Contato",
+    contactText: "Envie suas dúvidas e solicitações por esta página.",
+    contactBtn: "Contato",
+    readMore: "Continuar lendo →",
+    calendarSection: "Calendário",
+
+  },
 } as const;
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de and /it. */
+/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it and /pt. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
@@ -243,10 +271,11 @@ export function languageFromPathname(pathname: string): Language | null {
   if (pathname === "/fr" || pathname.startsWith("/fr/")) return "fr";
   if (pathname === "/de" || pathname.startsWith("/de/")) return "de";
   if (pathname === "/it" || pathname.startsWith("/it/")) return "it";
+  if (pathname === "/pt" || pathname.startsWith("/pt/")) return "pt";
   return null;
 }
 
-/** Strip a leading /en, /zh, /es, /fr, /de or /it prefix, returning the Japanese (default) path. */
+/** Strip a leading /en, /zh, /es, /fr, /de, /it or /pt prefix, returning the Japanese (default) path. */
 export function stripLanguagePrefix(pathname: string): string {
   const language = languageFromPathname(pathname);
   if (!language) return pathname;
@@ -276,6 +305,10 @@ export function isGermanPath(pathname: string): boolean {
 
 export function isItalianPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "it";
+}
+
+export function isPortuguesePath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "pt";
 }
 
 /** @deprecated Use stripLanguagePrefix. */

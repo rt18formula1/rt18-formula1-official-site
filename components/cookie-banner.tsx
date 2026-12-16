@@ -15,6 +15,7 @@ export function CookieBanner() {
   const fr = language === "fr";
   const de = language === "de";
   const it = language === "it";
+  const pt = language === "pt";
   const [consent, setConsent] = useState<ConsentState>(null);
   const [showDetail, setShowDetail] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -46,11 +47,11 @@ export function CookieBanner() {
             <div className="flex items-start gap-3 mb-5">
               <span className="text-2xl">🍪</span>
               <div>
-                <h3 className="font-black text-base mb-1">{ja ? "Cookie について" : zh ? "关于 Cookie" : es ? "Sobre las cookies" : fr ? "À propos des cookies" : de ? "Über Cookies" : it ? "Informazioni sui cookie" : "About Cookies"}</h3>
+                <h3 className="font-black text-base mb-1">{ja ? "Cookie について" : zh ? "关于 Cookie" : es ? "Sobre las cookies" : fr ? "À propos des cookies" : de ? "Über Cookies" : it ? "Informazioni sui cookie" : pt ? "Informações sobre cookies" : "About Cookies"}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed">
                   {ja
                     ? "このサイトはGoogle Analytics などの Cookie を使用してアクセス解析・利便性向上を行っています。同意することで最適なエクスペリエンスを提供できます。" : zh ? "本站使用 Google Analytics 等 Cookie 进行访问分析并提升便利性。同意后可获得更佳体验。"
-                    : es ? "Este sitio utiliza cookies, incluido Google Analytics, para analizar el tráfico y mejorar tu experiencia. Al aceptarlas, nos ayudas a ofrecerte la mejor experiencia posible." : fr ? "Ce site utilise des cookies, y compris Google Analytics, pour analyser le trafic et améliorer votre expérience. En les acceptant, vous nous aidez à vous offrir la meilleure expérience possible." : de ? "Diese Website verwendet Cookies, einschließlich Google Analytics, um den Datenverkehr zu analysieren und Ihr Erlebnis zu verbessern. Mit Ihrer Zustimmung helfen Sie uns, Ihnen das bestmögliche Erlebnis zu bieten." : it ? "Questo sito utilizza cookie, incluso Google Analytics, per analizzare il traffico e migliorare la tua esperienza. Accettandoli, ci aiuti a offrirti la migliore esperienza possibile." : "This site uses cookies, including Google Analytics, to analyse traffic and improve your experience. By accepting, you help us provide the best possible experience."}
+                    : es ? "Este sitio utiliza cookies, incluido Google Analytics, para analizar el tráfico y mejorar tu experiencia. Al aceptarlas, nos ayudas a ofrecerte la mejor experiencia posible." : fr ? "Ce site utilise des cookies, y compris Google Analytics, pour analyser le trafic et améliorer votre expérience. En les acceptant, vous nous aidez à vous offrir la meilleure expérience possible." : de ? "Diese Website verwendet Cookies, einschließlich Google Analytics, um den Datenverkehr zu analysieren und Ihr Erlebnis zu verbessern. Mit Ihrer Zustimmung helfen Sie uns, Ihnen das bestmögliche Erlebnis zu bieten." : it ? "Questo sito utilizza cookie, incluso Google Analytics, per analizzare il traffico e migliorare la tua esperienza. Accettandoli, ci aiuti a offrirti la migliore esperienza possibile." : pt ? "Este site utiliza cookies, incluindo o Google Analytics, para analisar o tráfego e melhorar sua experiência. Ao aceitá-los, você nos ajuda a oferecer a melhor experiência possível." : "This site uses cookies, including Google Analytics, to analyse traffic and improve your experience. By accepting, you help us provide the best possible experience."}
                 </p>
               </div>
             </div>
@@ -59,19 +60,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors active:scale-[0.98]"
               >
-                {ja ? "すべて同意" : zh ? "全部同意" : es ? "Aceptar todo" : fr ? "Tout accepter" : de ? "Alle akzeptieren" : it ? "Accetta tutto" : "Accept All"}
+                {ja ? "すべて同意" : zh ? "全部同意" : es ? "Aceptar todo" : fr ? "Tout accepter" : de ? "Alle akzeptieren" : it ? "Accetta tutto" : pt ? "Aceitar tudo" : "Accept All"}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors active:scale-[0.98]"
               >
-                {ja ? "同意しない" : zh ? "不同意" : es ? "Rechazar" : fr ? "Refuser" : de ? "Ablehnen" : it ? "Rifiuta" : "Decline"}
+                {ja ? "同意しない" : zh ? "不同意" : es ? "Rechazar" : fr ? "Refuser" : de ? "Ablehnen" : it ? "Rifiuta" : pt ? "Recusar" : "Decline"}
               </button>
               <button
                 onClick={() => setShowDetail(true)}
                 className="sm:w-auto px-4 py-3 text-sm font-bold text-gray-400 hover:text-black transition-colors"
               >
-                {ja ? "詳細 →" : zh ? "详情 →" : es ? "Detalles →" : fr ? "Détails →" : de ? "Details →" : it ? "Dettagli →" : "Details →"}
+                {ja ? "詳細 →" : zh ? "详情 →" : es ? "Detalles →" : fr ? "Détails →" : de ? "Details →" : it ? "Dettagli →" : pt ? "Detalhes →" : "Details →"}
               </button>
             </div>
           </div>
@@ -79,28 +80,28 @@ export function CookieBanner() {
           // Detail view
           <div className="p-6">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-black text-base">{ja ? "Cookie の詳細設定" : zh ? "Cookie 详细设置" : es ? "Configuración de cookies" : fr ? "Paramètres des cookies" : de ? "Cookie-Einstellungen" : it ? "Impostazioni dei cookie" : "Cookie Settings"}</h3>
+              <h3 className="font-black text-base">{ja ? "Cookie の詳細設定" : zh ? "Cookie 详细设置" : es ? "Configuración de cookies" : fr ? "Paramètres des cookies" : de ? "Cookie-Einstellungen" : it ? "Impostazioni dei cookie" : pt ? "Configurações de cookies" : "Cookie Settings"}</h3>
               <button
                 onClick={() => setShowDetail(false)}
                 className="text-gray-400 hover:text-black transition-colors text-sm font-bold"
               >
-                {ja ? "← 戻る" : zh ? "← 返回" : es ? "← Volver" : fr ? "← Retour" : de ? "← Zurück" : it ? "← Indietro" : "← Back"}
+                {ja ? "← 戻る" : zh ? "← 返回" : es ? "← Volver" : fr ? "← Retour" : de ? "← Zurück" : it ? "← Indietro" : pt ? "← Voltar" : "← Back"}
               </button>
             </div>
             <div className="space-y-4 mb-6">
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">{ja ? "必須 Cookie" : zh ? "必需 Cookie" : es ? "Cookies esenciales" : fr ? "Cookies essentiels" : de ? "Notwendige Cookies" : it ? "Cookie essenziali" : "Essential Cookies"}</span>
-                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">{ja ? "常に有効" : zh ? "始终启用" : es ? "Siempre activas" : fr ? "Toujours actifs" : de ? "Immer aktiv" : it ? "Sempre attivi" : "Always on"}</span>
+                  <span className="text-sm font-black">{ja ? "必須 Cookie" : zh ? "必需 Cookie" : es ? "Cookies esenciales" : fr ? "Cookies essentiels" : de ? "Notwendige Cookies" : it ? "Cookie essenziali" : pt ? "Cookies essenciais" : "Essential Cookies"}</span>
+                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">{ja ? "常に有効" : zh ? "始终启用" : es ? "Siempre activas" : fr ? "Toujours actifs" : de ? "Immer aktiv" : it ? "Sempre attivi" : pt ? "Sempre ativos" : "Always on"}</span>
                 </div>
-                <p className="text-xs text-gray-500">{ja ? "サイトの基本機能（ログイン状態の保持など）に必要です。" : zh ? "网站基本功能（如保持登录状态）所必需。" : es ? "Necesarias para funciones básicas del sitio, como mantener tu sesión iniciada." : fr ? "Nécessaires aux fonctions de base du site, comme le maintien de votre session." : de ? "Für grundlegende Funktionen der Website erforderlich, z. B. um Sie angemeldet zu halten." : it ? "Necessari per le funzioni di base del sito, ad esempio per mantenere l’accesso." : "Required for basic site functions, such as keeping you signed in."}</p>
+                <p className="text-xs text-gray-500">{ja ? "サイトの基本機能（ログイン状態の保持など）に必要です。" : zh ? "网站基本功能（如保持登录状态）所必需。" : es ? "Necesarias para funciones básicas del sitio, como mantener tu sesión iniciada." : fr ? "Nécessaires aux fonctions de base du site, comme le maintien de votre session." : de ? "Für grundlegende Funktionen der Website erforderlich, z. B. um Sie angemeldet zu halten." : it ? "Necessari per le funzioni di base del sito, ad esempio per mantenere l’accesso." : pt ? "Necessários para as funções básicas do site, como manter você conectado." : "Required for basic site functions, such as keeping you signed in."}</p>
               </div>
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">{ja ? "分析 Cookie" : zh ? "分析 Cookie" : es ? "Cookies de análisis" : fr ? "Cookies d’analyse" : de ? "Analyse-Cookies" : it ? "Cookie di analisi" : "Analytics Cookies"}</span>
+                  <span className="text-sm font-black">{ja ? "分析 Cookie" : zh ? "分析 Cookie" : es ? "Cookies de análisis" : fr ? "Cookies d’analyse" : de ? "Analyse-Cookies" : it ? "Cookie di analisi" : pt ? "Cookies de análise" : "Analytics Cookies"}</span>
                   <span className="text-[10px] font-bold text-gray-500">Google Analytics</span>
                 </div>
-                <p className="text-xs text-gray-500">{ja ? "アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。" : zh ? "用于了解访问情况与改进服务，不会收集可识别个人身份的信息。" : es ? "Se utilizan para comprender el tráfico y mejorar el servicio. No se recopila información de identificación personal." : fr ? "Utilisés pour comprendre le trafic et améliorer le service. Aucune information d’identification personnelle n’est collectée." : de ? "Werden verwendet, um den Datenverkehr zu verstehen und den Service zu verbessern. Es werden keine personenbezogenen Daten erfasst." : it ? "Utilizzati per comprendere il traffico e migliorare il servizio. Non vengono raccolti dati personali." : "Used to understand traffic and improve the service. No personally identifying information is collected."}</p>
+                <p className="text-xs text-gray-500">{ja ? "アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。" : zh ? "用于了解访问情况与改进服务，不会收集可识别个人身份的信息。" : es ? "Se utilizan para comprender el tráfico y mejorar el servicio. No se recopila información de identificación personal." : fr ? "Utilisés pour comprendre le trafic et améliorer le service. Aucune information d’identification personnelle n’est collectée." : de ? "Werden verwendet, um den Datenverkehr zu verstehen und den Service zu verbessern. Es werden keine personenbezogenen Daten erfasst." : it ? "Utilizzati per comprendere il traffico e migliorare il servizio. Non vengono raccolti dati personali." : pt ? "Utilizados para entender o tráfego e melhorar o serviço. Nenhum dado pessoal é coletado." : "Used to understand traffic and improve the service. No personally identifying information is collected."}</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -108,19 +109,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors"
               >
-                {ja ? "すべて同意" : zh ? "全部同意" : es ? "Aceptar todo" : fr ? "Tout accepter" : de ? "Alle akzeptieren" : it ? "Accetta tutto" : "Accept All"}
+                {ja ? "すべて同意" : zh ? "全部同意" : es ? "Aceptar todo" : fr ? "Tout accepter" : de ? "Alle akzeptieren" : it ? "Accetta tutto" : pt ? "Aceitar tudo" : "Accept All"}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors"
               >
-                {ja ? "同意しない" : zh ? "不同意" : es ? "Rechazar" : fr ? "Refuser" : de ? "Ablehnen" : it ? "Rifiuta" : "Decline"}
+                {ja ? "同意しない" : zh ? "不同意" : es ? "Rechazar" : fr ? "Refuser" : de ? "Ablehnen" : it ? "Rifiuta" : pt ? "Recusar" : "Decline"}
               </button>
             </div>
             <p className="text-[10px] text-gray-400 mt-4 text-center">
-              {ja ? "設定はいつでも変更できます。詳しくは" : zh ? "您可以随时更改这些设置。详情请见" : es ? "Puedes cambiar esta configuración en cualquier momento. Consulta nuestra" : fr ? "Vous pouvez modifier ces paramètres à tout moment. Consultez notre" : de ? "Sie können diese Einstellungen jederzeit ändern. Siehe unsere" : it ? "Puoi modificare queste impostazioni in qualsiasi momento. Consulta la nostra" : "You can change these settings at any time. See our"}
-              <Link href={localize("/cookie-privacy-policy")} className="underline hover:text-black">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : "Privacy Policy"}</Link>
-              {ja ? "をご確認ください。" : zh ? "。" : es ? "." : fr ? "." : de ? "." : it ? "." : "."}
+              {ja ? "設定はいつでも変更できます。詳しくは" : zh ? "您可以随时更改这些设置。详情请见" : es ? "Puedes cambiar esta configuración en cualquier momento. Consulta nuestra" : fr ? "Vous pouvez modifier ces paramètres à tout moment. Consultez notre" : de ? "Sie können diese Einstellungen jederzeit ändern. Siehe unsere" : it ? "Puoi modificare queste impostazioni in qualsiasi momento. Consulta la nostra" : pt ? "Você pode alterar estas configurações a qualquer momento. Consulte nossa" : "You can change these settings at any time. See our"}
+              <Link href={localize("/cookie-privacy-policy")} className="underline hover:text-black">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : it ? "Informativa sulla privacy" : pt ? "Política de privacidade" : "Privacy Policy"}</Link>
+              {ja ? "をご確認ください。" : zh ? "。" : es ? "." : fr ? "." : de ? "." : it ? "." : pt ? "." : "."}
             </p>
           </div>
         )}

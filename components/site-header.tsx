@@ -21,7 +21,7 @@ export function SiteHeader() {
     { href: localize("/portfolio"),   label: t("navPortfolio") },
     { href: localize("/calendar"),    label: t("navCalendar") },
     { href: localize("/f1-database"), label: "F1 DB" },
-    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : language === "zh" ? "商店" : language === "es" ? "Tienda" : language === "fr" ? "Boutique" : language === "de" ? "Shop" : language === "it" ? "Negozio" : "Shop" },
+    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : language === "zh" ? "商店" : language === "es" ? "Tienda" : language === "fr" ? "Boutique" : language === "de" ? "Shop" : language === "it" ? "Negozio" : language === "pt" ? "Loja" : "Shop" },
     { href: localize("/#profile"),    label: t("navProfile") },
     { href: localize("/#request"),    label: t("navRequest") },
     { href: localize("/#contact"),    label: t("navContact") },

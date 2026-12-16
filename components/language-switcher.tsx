@@ -11,16 +11,17 @@ const OPTIONS: { language: Language; label: string }[] = [
   { language: "fr", label: "FR" },
   { language: "de", label: "DE" },
   { language: "it", label: "IT" },
+  { language: "pt", label: "PT" },
 ];
 
-/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian language switcher. */
+/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese language switcher. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
   return (
     <div
       className={`inline-flex items-center border border-black/15 rounded-full p-0.5 ${className}`}
       role="group"
-      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua"
+      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma"
     >
       {OPTIONS.map((option) => (
         <button
