@@ -408,6 +408,26 @@ const t = {
     sending: "Se trimite...",
     errCredentials: "Adresă de e-mail sau parolă incorectă.",
   },
+  sk: {
+    back: "Späť do obchodu",
+    title: "Prihlásenie",
+    sub: "Prihlás sa do svojho účtu",
+    email: "E-mail",
+    password: "Heslo",
+    forgot: "Zabudol si heslo?",
+    signIn: "Prihlásenie",
+    signingIn: "Prihlasuje sa...",
+    noAccount: "Nemáš účet?",
+    createOne: "Vytvoriť účet",
+    resetTitle: "Obnovenie hesla",
+    resetSub: "Zadaj e-mailovú adresu pre odkaz na obnovenie hesla",
+    backToLogin: "Späť na prihlásenie",
+    resetSent: "Odkaz na obnovenie hesla bol odoslaný!",
+    checkInbox: "Skontroluj si svoju e-mailovú schránku.",
+    send: "Odoslať odkaz na obnovenie hesla",
+    sending: "Odosiela sa...",
+    errCredentials: "Nesprávna e-mailová adresa alebo heslo.",
+  },
 };
 
 function LoginForm() {

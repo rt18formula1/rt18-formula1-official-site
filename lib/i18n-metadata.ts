@@ -15,7 +15,7 @@ type LocalizedMetadataOptions = {
 };
 
 /**
- * Metadata with canonical + hreflang (ja / en / zh-CN / es / fr / de / it / pt / nl / ko / ar / ru / tr / pl / sv / da / fi / no / hu / ro / x-default) alternates,
+ * Metadata with canonical + hreflang (ja / en / zh-CN / es / fr / de / it / pt / nl / ko / ar / ru / tr / pl / sv / da / fi / no / hu / ro / sk / x-default) alternates,
  * localized Open Graph and Twitter cards.
  */
 export function localizedMetadata({
@@ -46,6 +46,7 @@ export function localizedMetadata({
   const noPath = pathInLanguage(path, "no");
   const huPath = pathInLanguage(path, "hu");
   const roPath = pathInLanguage(path, "ro");
+  const skPath = pathInLanguage(path, "sk");
   const canonical = pathInLanguage(path, language);
   const alternateLocales = (Object.keys(LANGUAGE_OG_LOCALE) as Language[])
     .filter((l) => l !== language)
@@ -76,6 +77,7 @@ export function localizedMetadata({
         [LANGUAGE_TAG.no]: noPath,
         [LANGUAGE_TAG.hu]: huPath,
         [LANGUAGE_TAG.ro]: roPath,
+        [LANGUAGE_TAG.sk]: skPath,
         "x-default": jaPath,
       },
     },
