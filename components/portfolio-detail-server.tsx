@@ -12,6 +12,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
   const zh = language === "zh";
   const es = language === "es";
   const fr = language === "fr";
+  const de = language === "de";
   const item = await getPortfolioById(id);
 
   if (!item) {
@@ -26,7 +27,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
         <div className="mb-12">
           <Link href={`${prefix}/portfolio`} className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group">
-            <span className="group-hover:-translate-x-1 transition-transform">←</span> {ja ? "ポートフォリオに戻る" : zh ? "返回作品集" : es ? "Volver al portafolio" : fr ? "Retour au portfolio" : "Back to Portfolio"}
+            <span className="group-hover:-translate-x-1 transition-transform">←</span> {ja ? "ポートフォリオに戻る" : zh ? "返回作品集" : es ? "Volver al portafolio" : fr ? "Retour au portfolio" : de ? "Zurück zum Portfolio" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -60,7 +61,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
             <Link href={`${prefix}/portfolio/${prev.id}`} className="group flex-1 flex items-center gap-4 text-left w-full">
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">←</div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{ja ? "前の作品" : zh ? "上一件作品" : es ? "Anterior" : fr ? "Précédent" : "Previous"}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{ja ? "前の作品" : zh ? "上一件作品" : es ? "Anterior" : fr ? "Précédent" : de ? "Vorheriges" : "Previous"}</p>
                 <p className="font-bold line-clamp-1">{(ja || zh) ? prev.title_ja || prev.title_en : prev.title_en}</p>
               </div>
             </Link>
@@ -69,7 +70,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
           {next ? (
             <Link href={`${prefix}/portfolio/${next.id}`} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{ja ? "次の作品" : zh ? "下一件作品" : es ? "Siguiente" : fr ? "Suivant" : "Next"}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{ja ? "次の作品" : zh ? "下一件作品" : es ? "Siguiente" : fr ? "Suivant" : de ? "Nächstes" : "Next"}</p>
                 <p className="font-bold line-clamp-1">{(ja || zh) ? next.title_ja || next.title_en : next.title_en}</p>
               </div>
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">→</div>

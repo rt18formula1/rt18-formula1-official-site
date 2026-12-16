@@ -259,6 +259,56 @@ const t = {
     errDuplicate: "Cette adresse e-mail est déjà enregistrée. Connectez-vous plutôt.",
     prefixAt: "@",
   },
+  de: {
+    alreadyHave: "Sie haben bereits ein Konto? Anmelden",
+    title: "Konto erstellen",
+    steps: {
+      account: "Kontoinformationen",
+      profile: "Profil",
+      address: "Adresse",
+      agree: "Datenschutzerklärung",
+    },
+    email: "E-Mail-Adresse",
+    password: "Passwort",
+    passwordNote: "Mindestens 8 Zeichen",
+    passwordConfirm: "Passwort bestätigen",
+    passwordConfirmNote: "Passwort bestätigen",
+    next: "Weiter",
+    back: "Zurück",
+    lastName: "Nachname",
+    firstName: "Vorname",
+    userId: "Benutzer-ID",
+    userIdNote: "Optional. Wenn Sie dieses Feld leer lassen, wird Ihnen eine anonyme ID zugewiesen. Sie können sie später ändern.",
+    postalCode: "Postleitzahl",
+    prefecture: "Präfektur",
+    city: "Stadt / Gemeinde",
+    address1: "Adresse (Zeile 1)",
+    address2: "Adresse (Zeile 2)",
+    address2Note: "optional",
+    country: "Land",
+    search: "Suchen",
+    skip: "Überspringen (nur digital)",
+    privacyTitle: "Datenschutzerklärung / Nutzungsbedingungen",
+    privacyBody: [
+      "Dieser Shop erfasst Ihre persönlichen Daten (Name, E-Mail-Adresse und Adresse), um Bestellungen zu bearbeiten und Produkte zu liefern.",
+      "Ihre Daten werden nicht an Dritte weitergegeben, außer soweit dies zur Erfüllung Ihrer Bestellung erforderlich ist.",
+      "Ihre Daten werden sicher gespeichert, und Sie können jederzeit deren Löschung beantragen, indem Sie uns kontaktieren.",
+      "Mit der Erstellung eines Kontos erklären Sie sich damit einverstanden, E-Mails zur Bestellbestätigung und Versandbenachrichtigung zu erhalten.",
+      "Alle Käufe sind endgültig, es sei denn, das Produkt ist fehlerhaft oder entspricht nicht der Beschreibung.",
+      "Bei digitalen Produkten erfolgt nach der Lieferung der Inhalte keine Rückerstattung.",
+      "Bei physischen Produkten kontaktieren Sie uns bitte innerhalb von 7 Tagen nach Erhalt, falls ein Problem auftritt.",
+    ],
+    agreeCheck: "Ich habe die Datenschutzerklärung und die Nutzungsbedingungen gelesen und akzeptiere sie.",
+    createAccount: "Konto erstellen",
+    creating: "Konto wird erstellt...",
+    doneTitle: "Bitte prüfen Sie Ihr E-Mail-Postfach",
+    doneBody1: "Wir haben einen Bestätigungslink gesendet an",
+    backToShop: "Zurück zum Shop",
+    errMismatch: "Die Passwörter stimmen nicht überein",
+    errShort: "Das Passwort muss mindestens 8 Zeichen enthalten",
+    errDuplicate: "Diese E-Mail-Adresse ist bereits registriert. Bitte melden Sie sich stattdessen an.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -334,7 +384,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -395,16 +445,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : "Yamada"} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

@@ -9,7 +9,7 @@ type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: TranslationKey) => string;
-  /** Prefix an internal href with /en, /zh, /es or /fr when that language is active and a localized version exists. */
+  /** Prefix an internal href with /en, /zh, /es, /fr or /de when that language is active and a localized version exists. */
   localize: (href: string) => string;
 };
 
@@ -20,12 +20,12 @@ const STORAGE_KEY = "rt18_language";
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  // /en, /zh, /es and /fr URLs always use that language, including the first paint.
+  // /en, /zh, /es, /fr and /de URLs always use that language, including the first paint.
   const [language, setLanguageState] = useState<Language>(
     () => languageFromPathname(pathname) ?? "ja"
   );
 
-  // Keep the UI language in sync with the URL: /en/*, /zh/*, /es/* and /fr/* force that
+  // Keep the UI language in sync with the URL: /en/*, /zh/*, /es/*, /fr/* and /de/* force that
   // language, other paths fall back to the stored preference (default Japanese).
   useEffect(() => {
     const pathLanguage = languageFromPathname(pathname);
@@ -34,7 +34,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "ja" || stored === "zh" || stored === "es" || stored === "fr") {
+    if (stored === "en" || stored === "ja" || stored === "zh" || stored === "es" || stored === "fr" || stored === "de") {
       setLanguageState(stored);
     }
   }, [pathname]);
