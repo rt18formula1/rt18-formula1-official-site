@@ -23,10 +23,10 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
         <div className="mb-12">
           <Link
             href={localize("/portfolio")}
-            className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
+            className="text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
           >
-            <span className="group-hover:-translate-x-1 transition-transform">←</span>
-            {language === "zh" ? "返回作品集" : language === "es" ? "Volver al portafolio" : language === "fr" ? "Retour au portfolio" : language === "de" ? "Zurück zum Portfolio" : language === "it" ? "Torna al portfolio" : language === "pt" ? "Voltar ao portfólio" : language === "nl" ? "Terug naar portfolio" : language === "ko" ? "포트폴리오로 돌아가기" : "Back to Portfolio"}
+            <span className="inline-block group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:-scale-x-100 transition-transform">←</span>
+            {language === "zh" ? "返回作品集" : language === "es" ? "Volver al portafolio" : language === "fr" ? "Retour au portfolio" : language === "de" ? "Zurück zum Portfolio" : language === "it" ? "Torna al portfolio" : language === "pt" ? "Voltar ao portfólio" : language === "nl" ? "Terug naar portfolio" : language === "ko" ? "포트폴리오로 돌아가기" : language === "ar" ? "العودة إلى معرض الأعمال" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -42,16 +42,16 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-              <span className="bg-white px-6 py-3 rounded-full text-sm font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-                {language === "zh" ? "查看详情" : language === "es" ? "Ver detalles" : language === "fr" ? "Voir les détails" : language === "de" ? "Details ansehen" : language === "it" ? "Vedi i dettagli" : language === "pt" ? "Ver detalhes" : language === "nl" ? "Details bekijken" : language === "ko" ? "자세히 보기" : "View Details"}
+              <span className="bg-white px-6 py-3 rounded-full text-sm font-black uppercase tracking-widest rtl:tracking-normal opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
+                {language === "zh" ? "查看详情" : language === "es" ? "Ver detalles" : language === "fr" ? "Voir les détails" : language === "de" ? "Details ansehen" : language === "it" ? "Vedi i dettagli" : language === "pt" ? "Ver detalhes" : language === "nl" ? "Details bekijken" : language === "ko" ? "자세히 보기" : language === "ar" ? "عرض التفاصيل" : "View Details"}
               </span>
             </div>
           </div>
           <div className="p-8 md:p-12">
-            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gray-400 mb-3">
-              {language === "zh" ? "开发项目" : language === "es" ? "Proyecto de desarrollo" : language === "fr" ? "Projet de développement" : language === "de" ? "Entwicklungsprojekt" : language === "it" ? "Progetto di sviluppo" : language === "pt" ? "Projeto de desenvolvimento" : language === "nl" ? "Ontwikkelproject" : language === "ko" ? "개발 프로젝트" : "Developer Project"}
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] rtl:tracking-normal text-gray-400 mb-3">
+              {language === "zh" ? "开发项目" : language === "es" ? "Proyecto de desarrollo" : language === "fr" ? "Projet de développement" : language === "de" ? "Entwicklungsprojekt" : language === "it" ? "Progetto di sviluppo" : language === "pt" ? "Projeto de desenvolvimento" : language === "nl" ? "Ontwikkelproject" : language === "ko" ? "개발 프로젝트" : language === "ar" ? "مشروع تطويري" : "Developer Project"}
             </p>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight rtl:tracking-normaler mb-4">
               {project.projectName}
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed max-w-2xl">
@@ -68,7 +68,7 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
                 key={i}
                 className="px-4 py-2 border border-black/10 rounded-full text-xs font-bold bg-gray-50"
               >
-                <span className="text-gray-400 mr-2">{item.label}</span>
+                <span className="text-gray-400 me-2">{item.label}</span>
                 {Array.isArray(item.value) ? item.value.join(", ") : String(item.value)}
               </span>
             ))

@@ -24,12 +24,12 @@ export default function HomeClient({
   const heroText =
     language === "ja"
       ? "このアカウントは #rt18_formula1 が制作したF1イラストとニュースを投稿しています。フォロー・いいね・リポスト・シェアしていただけると嬉しいです。" : language === "zh" ? "本账号发布 #rt18_formula1 创作的 F1 插画与新闻。欢迎关注、点赞、转发与分享！"
-      : language === "es" ? "Esta cuenta publica ilustraciones y noticias de F1 creadas por #rt18_formula1. ¡Nos encantaría que nos siguieras y dieras me gusta, republicaras y compartieras!" : language === "fr" ? "Ce compte publie des illustrations et des actualités F1 créées par #rt18_formula1. Nous serions ravis que vous nous suiviez, aimiez, repartagiez et partagiez nos publications !" : language === "de" ? "Dieser Account veröffentlicht F1-Illustrationen und News von #rt18_formula1. Wir würden uns freuen, wenn Sie uns folgen, unsere Beiträge liken, reposten und teilen!" : language === "it" ? "Questo account pubblica illustrazioni e notizie di F1 di #rt18_formula1. Saremmo felici se ci seguissi e mettessi mi piace, ripubblicassi e condividessi i nostri post!" : language === "pt" ? "Esta conta publica ilustrações e notícias de F1 de #rt18_formula1. Ficaríamos felizes se você nos seguisse e curtisse, republicasse e compartilhasse nossos posts!" : language === "nl" ? "Dit account plaatst F1-illustraties en nieuws van #rt18_formula1. We zouden het leuk vinden als je ons volgt en onze posts liket, repost en deelt!" : language === "ko" ? "이 계정에서는 #rt18_formula1이 제작한 F1 일러스트와 뉴스를 게시합니다. 팔로우와 좋아요, 리포스트, 공유해 주시면 감사하겠습니다!" : "This account posts F1 illustrations and news created by #rt18_formula1. We would be happy if you followed, liked, reposted, and shared!";
+      : language === "es" ? "Esta cuenta publica ilustraciones y noticias de F1 creadas por #rt18_formula1. ¡Nos encantaría que nos siguieras y dieras me gusta, republicaras y compartieras!" : language === "fr" ? "Ce compte publie des illustrations et des actualités F1 créées par #rt18_formula1. Nous serions ravis que vous nous suiviez, aimiez, repartagiez et partagiez nos publications !" : language === "de" ? "Dieser Account veröffentlicht F1-Illustrationen und News von #rt18_formula1. Wir würden uns freuen, wenn Sie uns folgen, unsere Beiträge liken, reposten und teilen!" : language === "it" ? "Questo account pubblica illustrazioni e notizie di F1 di #rt18_formula1. Saremmo felici se ci seguissi e mettessi mi piace, ripubblicassi e condividessi i nostri post!" : language === "pt" ? "Esta conta publica ilustrações e notícias de F1 de #rt18_formula1. Ficaríamos felizes se você nos seguisse e curtisse, republicasse e compartilhasse nossos posts!" : language === "nl" ? "Dit account plaatst F1-illustraties en nieuws van #rt18_formula1. We zouden het leuk vinden als je ons volgt en onze posts liket, repost en deelt!" : language === "ko" ? "이 계정에서는 #rt18_formula1이 제작한 F1 일러스트와 뉴스를 게시합니다. 팔로우와 좋아요, 리포스트, 공유해 주시면 감사하겠습니다!" : language === "ar" ? "ينشر هذا الحساب رسومات F1 وأخبارًا من إعداد #rt18_formula1. يسعدنا أن تتابعنا وتعجب بمنشوراتنا وتعيد نشرها وتشاركها!" : "This account posts F1 illustrations and news created by #rt18_formula1. We would be happy if you followed, liked, reposted, and shared!";
 
   const profileText =
     language === "ja"
       ? "F1ファンアート、イラスト、最新のF1ニュースをチェックしてください。rt18_formula1は、象徴的なF1の瞬間、ドライバー、マシンを題材にした作品で、F1の世界観に浸れるビジュアルコンテンツを制作しています。" : language === "zh" ? "欢迎欣赏 F1 同人插画与最新 F1 新闻。rt18_formula1 以 F1 的经典瞬间、车手与赛车为题材创作作品，带您沉浸于 Formula 1 的世界。"
-      : language === "es" ? "Descubre fan art e ilustraciones de F1 y las últimas noticias de la Fórmula 1. rt18_formula1 crea contenido visual para sumergirte en el mundo de la Fórmula 1, con obras de momentos, pilotos y coches icónicos de la F1. Sigue y comparte cada día las últimas noticias, los resultados de las sesiones y las ilustraciones." : language === "fr" ? "Découvrez du fan art et des illustrations F1 ainsi que les dernières actualités de la Formule 1. rt18_formula1 crée du contenu visuel pour vous plonger dans l’univers de la Formule 1, avec des œuvres représentant des moments, des pilotes et des voitures emblématiques de la F1. Suivez et partagez chaque jour les dernières actualités, les résultats des sessions et les illustrations." : language === "de" ? "Entdecken Sie F1-Fanart und Illustrationen sowie die neuesten Nachrichten aus der Formel 1. rt18_formula1 erstellt visuelle Inhalte, die Sie in die Welt der Formel 1 eintauchen lassen – mit Werken zu ikonischen Momenten, Fahrern und Autos der F1. Folgen und teilen Sie jeden Tag die neuesten Nachrichten, Session-Ergebnisse und Illustrationen." : language === "it" ? "Scopri fan art e illustrazioni di F1 e le ultime notizie dal mondo della Formula 1. rt18_formula1 crea contenuti visivi che ti immergono nel mondo della Formula 1, con opere dedicate a momenti iconici, piloti e monoposto della F1. Segui e condividi ogni giorno le ultime notizie, i risultati delle sessioni e le illustrazioni." : language === "pt" ? "Descubra fan art e ilustrações de F1 e as últimas notícias do mundo da Fórmula 1. rt18_formula1 cria conteúdo visual que mergulha você no mundo da Fórmula 1, com obras dedicadas a momentos icônicos, pilotos e carros de F1. Siga e compartilhe todos os dias as últimas notícias, os resultados das sessões e as ilustrações." : language === "nl" ? "Ontdek F1-fanart en illustraties en het laatste nieuws uit de wereld van de Formule 1. rt18_formula1 maakt visuele content die je onderdompelt in de Formule 1, met werken over iconische momenten, coureurs en auto's. Volg en deel elke dag het laatste nieuws, sessieresultaten en illustraties." : language === "ko" ? "F1 팬아트와 일러스트, 최신 F1 뉴스를 만나 보세요. rt18_formula1은 포뮬러 1에 몰입할 수 있는 비주얼 콘텐츠를 만듭니다. 상징적인 F1의 순간과 드라이버, 머신을 담은 작품을 선보이며, 매일 최신 F1 뉴스와 세션 결과, 일러스트를 전해 드립니다." : "Check out F1 fan art, illustrations, and the latest F1 news. rt18_formula1 creates visual content to immerse you in Formula 1. Featuring exquisite artwork of iconic F1 moments, drivers, and cars. Follow and share the latest F1 news, session results, and creative illustrations every day.";
+      : language === "es" ? "Descubre fan art e ilustraciones de F1 y las últimas noticias de la Fórmula 1. rt18_formula1 crea contenido visual para sumergirte en el mundo de la Fórmula 1, con obras de momentos, pilotos y coches icónicos de la F1. Sigue y comparte cada día las últimas noticias, los resultados de las sesiones y las ilustraciones." : language === "fr" ? "Découvrez du fan art et des illustrations F1 ainsi que les dernières actualités de la Formule 1. rt18_formula1 crée du contenu visuel pour vous plonger dans l’univers de la Formule 1, avec des œuvres représentant des moments, des pilotes et des voitures emblématiques de la F1. Suivez et partagez chaque jour les dernières actualités, les résultats des sessions et les illustrations." : language === "de" ? "Entdecken Sie F1-Fanart und Illustrationen sowie die neuesten Nachrichten aus der Formel 1. rt18_formula1 erstellt visuelle Inhalte, die Sie in die Welt der Formel 1 eintauchen lassen – mit Werken zu ikonischen Momenten, Fahrern und Autos der F1. Folgen und teilen Sie jeden Tag die neuesten Nachrichten, Session-Ergebnisse und Illustrationen." : language === "it" ? "Scopri fan art e illustrazioni di F1 e le ultime notizie dal mondo della Formula 1. rt18_formula1 crea contenuti visivi che ti immergono nel mondo della Formula 1, con opere dedicate a momenti iconici, piloti e monoposto della F1. Segui e condividi ogni giorno le ultime notizie, i risultati delle sessioni e le illustrazioni." : language === "pt" ? "Descubra fan art e ilustrações de F1 e as últimas notícias do mundo da Fórmula 1. rt18_formula1 cria conteúdo visual que mergulha você no mundo da Fórmula 1, com obras dedicadas a momentos icônicos, pilotos e carros de F1. Siga e compartilhe todos os dias as últimas notícias, os resultados das sessões e as ilustrações." : language === "nl" ? "Ontdek F1-fanart en illustraties en het laatste nieuws uit de wereld van de Formule 1. rt18_formula1 maakt visuele content die je onderdompelt in de Formule 1, met werken over iconische momenten, coureurs en auto's. Volg en deel elke dag het laatste nieuws, sessieresultaten en illustraties." : language === "ko" ? "F1 팬아트와 일러스트, 최신 F1 뉴스를 만나 보세요. rt18_formula1은 포뮬러 1에 몰입할 수 있는 비주얼 콘텐츠를 만듭니다. 상징적인 F1의 순간과 드라이버, 머신을 담은 작품을 선보이며, 매일 최신 F1 뉴스와 세션 결과, 일러스트를 전해 드립니다." : language === "ar" ? "اكتشف رسومات معجبي F1 والرسومات وأحدث أخبار F1. يبتكر rt18_formula1 محتوى بصريًا يغمرك في عالم الفورمولا 1، مع أعمال رائعة لأبرز لحظات F1 والسائقين والسيارات. تابع وشارك أحدث أخبار F1 ونتائج الحصص والرسومات الإبداعية كل يوم." : "Check out F1 fan art, illustrations, and the latest F1 news. rt18_formula1 creates visual content to immerse you in Formula 1. Featuring exquisite artwork of iconic F1 moments, drivers, and cars. Follow and share the latest F1 news, session results, and creative illustrations every day.";
 
   const homeNews = [...news]
     .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
@@ -75,7 +75,7 @@ export default function HomeClient({
       <SiteHeader />
       <main className="flex-1">
         <section id="top" className="py-12 md:py-24 text-center bg-white">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-4 md:mb-6 tracking-tighter px-4">rt18_formula1</h1>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-4 md:mb-6 tracking-tight rtl:tracking-normaler px-4">rt18_formula1</h1>
           <p className="text-base md:text-lg max-w-2xl mx-auto px-4 mb-6 md:mb-8 text-gray-600 font-medium">{heroText}</p>
         </section>
         
@@ -85,8 +85,8 @@ export default function HomeClient({
         <section id="news" className="pt-6 md:pt-8 pb-12 md:pb-20 border-b border-black/10">
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("newsSection")}</h2>
-              <Link href={localize("/news")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("newsSection")}</h2>
+              <Link href={localize("/news")} className="text-xs md:text-sm font-black uppercase tracking-widest rtl:tracking-normal hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>
@@ -112,7 +112,7 @@ export default function HomeClient({
                     )}
                   </div>
                   <div className="p-4 md:p-6">
-                    <p className="text-xs font-bold mb-2 md:mb-3 text-gray-400 uppercase tracking-widest">{item.published_at.split('T')[0]}</p>
+                    <p className="text-xs font-bold mb-2 md:mb-3 text-gray-400 uppercase tracking-widest rtl:tracking-normal">{item.published_at.split('T')[0]}</p>
                     <h3 className="text-base md:text-xl font-black line-clamp-2 group-hover:text-blue-600 transition-colors">
                       {language !== "en" ? item.title_ja || item.title_en : item.title_en}
                     </h3>
@@ -127,8 +127,8 @@ export default function HomeClient({
         <section id="portfolio" className="pt-6 md:pt-8 pb-12 md:pb-20 border-b border-black/10 bg-gray-50/30">
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("portfolioSection")}</h2>
-              <Link href={localize("/portfolio")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("portfolioSection")}</h2>
+              <Link href={localize("/portfolio")} className="text-xs md:text-sm font-black uppercase tracking-widest rtl:tracking-normal hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>
@@ -158,7 +158,7 @@ export default function HomeClient({
                       </div>
                       <div className="p-4">
                         <h3 className="font-black text-lg line-clamp-2">{item.title}</h3>
-                        {item.sub && <p className="text-xs font-bold text-gray-400 uppercase tracking-tighter mt-1">{item.sub}</p>}
+                        {item.sub && <p className="text-xs font-bold text-gray-400 uppercase tracking-tight rtl:tracking-normaler mt-1">{item.sub}</p>}
                       </div>
                     </Link>
                   ))}
@@ -210,7 +210,7 @@ export default function HomeClient({
                       </div>
                       <div className="p-6">
                         <h3 className="font-black text-lg line-clamp-2">{item.title}</h3>
-                        {item.sub && <p className="text-xs font-bold text-gray-400 uppercase tracking-tighter mt-1">{item.sub}</p>}
+                        {item.sub && <p className="text-xs font-bold text-gray-400 uppercase tracking-tight rtl:tracking-normaler mt-1">{item.sub}</p>}
                       </div>
                     </Link>
                   ))}
@@ -243,8 +243,8 @@ export default function HomeClient({
         <section id="calendar" className="pt-6 md:pt-8 pb-12 md:pb-20 border-b border-black/10">
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("navCalendar")}</h2>
-              <Link href={localize("/calendar")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("navCalendar")}</h2>
+              <Link href={localize("/calendar")} className="text-xs md:text-sm font-black uppercase tracking-widest rtl:tracking-normal hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>
@@ -257,11 +257,11 @@ export default function HomeClient({
                 <button 
                   key={event.id} 
                   onClick={() => setSelectedEvent(event)}
-                  className="w-full group border-b border-black/5 py-4 md:py-6 flex flex-col md:flex-row md:items-center gap-2 md:gap-4 hover:bg-gray-50/50 px-4 -mx-4 rounded-xl transition-all text-left"
+                  className="w-full group border-b border-black/5 py-4 md:py-6 flex flex-col md:flex-row md:items-center gap-2 md:gap-4 hover:bg-gray-50/50 px-4 -mx-4 rounded-xl transition-all text-start"
                 >
                   <div className="md:w-48 shrink-0">
                     <p className="text-xs md:text-sm font-black text-gray-400">
-                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : 'en-US', {
+                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : language === "ar" ? "ar-EG" : 'en-US', {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric'
@@ -273,24 +273,24 @@ export default function HomeClient({
                       {event.title}
                     </h3>
                     {event.location && (
-                      <p className="text-xs font-bold text-gray-400 uppercase tracking-tighter mt-1">
+                      <p className="text-xs font-bold text-gray-400 uppercase tracking-tight rtl:tracking-normaler mt-1">
                         📍 {event.location}
                       </p>
                     )}
                   </div>
                   <div className="md:w-24 shrink-0 flex md:justify-end">
-                    <span className={`text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-widest ${
+                    <span className={`text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-widest rtl:tracking-normal ${
                       event.source === 'google'
                         ? 'bg-blue-50 text-blue-600'
                         : 'bg-black/5 text-gray-500'
                     }`}>
-                      {event.source === 'google' ? (language === "es" ? 'Carrera de F1' : language === "fr" ? "Course de F1" : language === "de" ? "F1-Rennen" : language === "it" ? "Gare di F1" : language === "pt" ? "Corridas de F1" : language === "nl" ? "F1-races" : language === "ko" ? "F1 레이스" : 'F1 Race') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : language === "pt" ? "Evento" : language === "nl" ? "Evenement" : language === "ko" ? "이벤트" : 'Event')}
+                      {event.source === 'google' ? (language === "es" ? 'Carrera de F1' : language === "fr" ? "Course de F1" : language === "de" ? "F1-Rennen" : language === "it" ? "Gare di F1" : language === "pt" ? "Corridas de F1" : language === "nl" ? "F1-races" : language === "ko" ? "F1 레이스" : language === "ar" ? "سباق F1" : 'F1 Race') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : language === "pt" ? "Evento" : language === "nl" ? "Evenement" : language === "ko" ? "이벤트" : language === "ar" ? "الفعاليات" : 'Event')}
                     </span>
                   </div>
                 </button>
               ))}
               {events.length === 0 && (
-                <p className="text-gray-400 font-medium">{language === "es" ? "No hay eventos próximos programados." : language === "fr" ? "Aucun événement à venir n’est programmé." : language === "de" ? "Keine kommenden Veranstaltungen geplant." : language === "it" ? "Nessun evento in programma." : language === "pt" ? "Nenhum evento programado." : language === "nl" ? "Geen aankomende evenementen gepland." : language === "ko" ? "예정된 일정이 없습니다." : "No upcoming events scheduled."}</p>
+                <p className="text-gray-400 font-medium">{language === "es" ? "No hay eventos próximos programados." : language === "fr" ? "Aucun événement à venir n’est programmé." : language === "de" ? "Keine kommenden Veranstaltungen geplant." : language === "it" ? "Nessun evento in programma." : language === "pt" ? "Nenhum evento programado." : language === "nl" ? "Geen aankomende evenementen gepland." : language === "ko" ? "예정된 일정이 없습니다." : language === "ar" ? "لا توجد فعاليات قادمة مجدولة." : "No upcoming events scheduled."}</p>
               )}
             </div>
           </div>
@@ -311,13 +311,13 @@ export default function HomeClient({
               <div className="overflow-y-auto flex-1 custom-scrollbar">
                 <div className="p-6 md:p-12">
                   <div className="flex justify-between items-start mb-6 md:mb-8">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${selectedEvent.source === 'google' ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
-                      {selectedEvent.source === 'google' ? (language === "es" ? 'Calendario de carreras' : language === "fr" ? "Calendrier des courses" : language === "de" ? "Rennkalender" : language === "it" ? "Calendario delle gare" : language === "pt" ? "Calendário de corridas" : language === "nl" ? "Racekalender" : language === "ko" ? "레이스 일정" : 'Race Schedule') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : language === "pt" ? "Evento" : language === "nl" ? "Evenement" : language === "ko" ? "이벤트" : 'Event')}
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest rtl:tracking-normal ${selectedEvent.source === 'google' ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
+                      {selectedEvent.source === 'google' ? (language === "es" ? 'Calendario de carreras' : language === "fr" ? "Calendrier des courses" : language === "de" ? "Rennkalender" : language === "it" ? "Calendario delle gare" : language === "pt" ? "Calendário de corridas" : language === "nl" ? "Racekalender" : language === "ko" ? "레이스 일정" : language === "ar" ? "جدول السباقات" : 'Race Schedule') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : language === "pt" ? "Evento" : language === "nl" ? "Evenement" : language === "ko" ? "이벤트" : language === "ar" ? "الفعاليات" : 'Event')}
                     </span>
-                    <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -mr-2 -mt-2 transition-colors">✕</button>
+                    <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -me-2 -mt-2 transition-colors">✕</button>
                   </div>
                   
-                  <h3 className="text-2xl md:text-4xl font-black tracking-tighter mb-6 md:mb-8 leading-tight">
+                  <h3 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler mb-6 md:mb-8 leading-tight">
                     {selectedEvent.title}
                   </h3>
                   
@@ -325,9 +325,9 @@ export default function HomeClient({
                     <div className="flex items-start gap-4 md:gap-5">
                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-lg md:text-xl shrink-0">📅</div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Fecha y hora" : language === "fr" ? "Date et heure" : language === "de" ? "Datum und Uhrzeit" : language === "it" ? "Data e ora" : language === "pt" ? "Data e hora" : language === "nl" ? "Datum en tijd" : language === "ko" ? "날짜와 시간" : "Date & Time"}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-1">{language === "es" ? "Fecha y hora" : language === "fr" ? "Date et heure" : language === "de" ? "Datum und Uhrzeit" : language === "it" ? "Data e ora" : language === "pt" ? "Data e hora" : language === "nl" ? "Datum en tijd" : language === "ko" ? "날짜와 시간" : language === "ar" ? "التاريخ والوقت" : "Date & Time"}</p>
                         <p className="font-bold text-base md:text-lg">
-                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : 'en-US', {
+                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : language === "ar" ? "ar-EG" : 'en-US', {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',
@@ -342,7 +342,7 @@ export default function HomeClient({
                       <div className="flex items-start gap-4 md:gap-5">
                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-lg md:text-xl shrink-0">📍</div>
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : language === "pt" ? "Local" : language === "nl" ? "Locatie" : language === "ko" ? "장소" : "Location"}</p>
+                          <p className="text-[10px] font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-1">{language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : language === "pt" ? "Local" : language === "nl" ? "Locatie" : language === "ko" ? "장소" : language === "ar" ? "المكان" : "Location"}</p>
                           <p className="font-bold text-base md:text-lg">{selectedEvent.location}</p>
                         </div>
                       </div>
@@ -350,7 +350,7 @@ export default function HomeClient({
 
                     {selectedEvent.description && (
                       <div className="pt-6 md:pt-8 border-t border-black/5">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{language === "es" ? "Detalles" : language === "fr" ? "Détails" : language === "de" ? "Details" : language === "it" ? "Dettagli" : language === "pt" ? "Detalhes" : language === "nl" ? "Details" : language === "ko" ? "상세 정보" : "Details"}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-4">{language === "es" ? "Detalles" : language === "fr" ? "Détails" : language === "de" ? "Details" : language === "it" ? "Dettagli" : language === "pt" ? "Detalhes" : language === "nl" ? "Details" : language === "ko" ? "상세 정보" : language === "ar" ? "التفاصيل" : "Details"}</p>
                         <div className="text-sm text-gray-600 leading-relaxed font-medium whitespace-pre-wrap break-words">
                           {selectedEvent.description}
                         </div>
@@ -363,9 +363,9 @@ export default function HomeClient({
               <div className="p-4 md:p-8 border-t border-black/5 bg-gray-50/50">
                 <button 
                   onClick={() => setSelectedEvent(null)}
-                  className="w-full py-3 md:py-4 bg-black text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-gray-800 transition-all shadow-xl"
+                  className="w-full py-3 md:py-4 bg-black text-white font-black uppercase tracking-[0.2em] rtl:tracking-normal text-xs rounded-2xl hover:bg-gray-800 transition-all shadow-xl"
                 >
-                  {language === "es" ? "Cerrar" : language === "fr" ? "Fermer" : language === "de" ? "Schließen" : language === "it" ? "Chiudi" : language === "pt" ? "Fechar" : language === "nl" ? "Sluiten" : language === "ko" ? "닫기" : "Close Details"}
+                  {language === "es" ? "Cerrar" : language === "fr" ? "Fermer" : language === "de" ? "Schließen" : language === "it" ? "Chiudi" : language === "pt" ? "Fechar" : language === "nl" ? "Sluiten" : language === "ko" ? "닫기" : language === "ar" ? "إغلاق" : "Close Details"}
                 </button>
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function HomeClient({
         <section id="profile" className="pt-6 md:pt-8 pb-12 md:pb-20 border-b border-black/10 bg-gray-50/30">
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("profileHeading")}</h2>
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("profileHeading")}</h2>
             </div>
             <div className="max-w-4xl">
               <p className="text-base md:text-xl font-medium mb-8 md:mb-12 leading-relaxed text-gray-700">{profileText}</p>
@@ -403,7 +403,7 @@ export default function HomeClient({
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 md:px-6 py-3 md:py-4 bg-gray-50 border border-black/10 rounded-xl text-center hover:bg-black hover:text-white transition-all text-[10px] md:text-xs font-black uppercase tracking-widest shadow-sm"
+                    className="px-4 md:px-6 py-3 md:py-4 bg-gray-50 border border-black/10 rounded-xl text-center hover:bg-black hover:text-white transition-all text-[10px] md:text-xs font-black uppercase tracking-widest rtl:tracking-normal shadow-sm"
                   >
                     {link.title}
                   </a>
@@ -416,30 +416,30 @@ export default function HomeClient({
         {/* Contact/Request */}
         <div className="flex flex-col">
           <section id="request" className="pt-6 md:pt-8 pb-16 md:pb-24 px-4 border-b border-black/10 text-center bg-white">
-            <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black text-left container mx-auto">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("requestHeading")}</h2>
+            <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black text-start container mx-auto">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("requestHeading")}</h2>
             </div>
             <p className="mb-8 md:mb-10 text-gray-500 font-medium text-sm md:text-base">{t("requestText")}</p>
             <a
               href="https://forms.gle/7vbRQrDKF4MZpv1G8"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-8 md:px-10 py-3 md:py-4 bg-black text-white font-black uppercase tracking-widest hover:bg-black/90 transition-all rounded-full text-sm"
+              className="inline-block px-8 md:px-10 py-3 md:py-4 bg-black text-white font-black uppercase tracking-widest rtl:tracking-normal hover:bg-black/90 transition-all rounded-full text-sm"
             >
               {t("requestBtn")}
             </a>
           </section>
 
           <section id="contact" className="pt-6 md:pt-8 pb-12 md:pb-20 px-4 text-center bg-gray-50/30">
-            <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black text-left container mx-auto">
-              <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("contactHeading")}</h2>
+            <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black text-start container mx-auto">
+              <h2 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler">{t("contactHeading")}</h2>
             </div>
             <p className="mb-8 md:mb-10 text-gray-500 font-medium text-sm md:text-base">{t("contactText")}</p>
             <a
               href="https://forms.gle/sCnwiNJ5gkLLt9Bn8"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-8 md:px-10 py-3 md:py-4 bg-black text-white font-black uppercase tracking-widest hover:bg-black/90 transition-all rounded-full text-sm"
+              className="inline-block px-8 md:px-10 py-3 md:py-4 bg-black text-white font-black uppercase tracking-widest rtl:tracking-normal hover:bg-black/90 transition-all rounded-full text-sm"
             >
               {t("contactBtn")}
             </a>

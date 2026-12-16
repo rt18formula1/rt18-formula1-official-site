@@ -17,9 +17,9 @@ export async function CalendarWithLanguage({ language }: { language: Language })
   return (
     <div>
       <CalendarPageClient initialEvents={allEvents} />
-      <div className="max-w-6xl mx-auto px-4 pb-8 text-right">
+      <div className="max-w-6xl mx-auto px-4 pb-8 text-end">
         <Link href={`${language === "ja" ? "" : `/${language}`}/f1-database?tab=schedule`} className="text-xs font-bold text-blue-500 hover:underline">
-          {language === "ja" ? "→ F1 DB で詳細スケジュールを見る" : language === "zh" ? "→ 在 F1 DB 查看详细赛程" : language === "es" ? "→ Ver el calendario detallado en F1 DB" : language === "fr" ? "→ Voir le calendrier détaillé dans F1 DB" : language === "de" ? "→ Detaillierten Kalender in der F1 DB ansehen" : language === "it" ? "→ Vedi il calendario dettagliato nel database F1" : language === "pt" ? "→ Ver o calendário detalhado no banco de dados F1" : language === "nl" ? "→ Bekijk de gedetailleerde kalender in de F1-database" : language === "ko" ? "→ F1 DB에서 상세 일정 보기" : "→ View detailed schedule in F1 DB"}
+          {language === "ja" ? "→ F1 DB で詳細スケジュールを見る" : language === "zh" ? "→ 在 F1 DB 查看详细赛程" : language === "es" ? "→ Ver el calendario detallado en F1 DB" : language === "fr" ? "→ Voir le calendrier détaillé dans F1 DB" : language === "de" ? "→ Detaillierten Kalender in der F1 DB ansehen" : language === "it" ? "→ Vedi il calendario dettagliato nel database F1" : language === "pt" ? "→ Ver o calendário detalhado no banco de dados F1" : language === "nl" ? "→ Bekijk de gedetailleerde kalender in de F1-database" : language === "ko" ? "→ F1 DB에서 상세 일정 보기" : language === "ar" ? "عرض الجدول التفصيلي في F1 DB ←" : "→ View detailed schedule in F1 DB"}
         </Link>
       </div>
     </div>

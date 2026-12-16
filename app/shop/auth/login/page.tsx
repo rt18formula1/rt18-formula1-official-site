@@ -208,6 +208,26 @@ const t = {
     sending: "전송 중...",
     errCredentials: "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
   },
+  ar: {
+    back: "العودة إلى المتجر",
+    title: "تسجيل الدخول",
+    sub: "تسجيل الدخول إلى حسابك",
+    email: "عنوان البريد الإلكتروني",
+    password: "كلمة المرور",
+    forgot: "هل نسيت كلمة المرور؟",
+    signIn: "تسجيل الدخول",
+    signingIn: "جارٍ تسجيل الدخول...",
+    noAccount: "ليس لديك حساب بعد؟",
+    createOne: "إنشاء حساب",
+    resetTitle: "إعادة تعيين كلمة المرور",
+    resetSub: "أدخل عنوان بريدك الإلكتروني لتلقي رابط إعادة التعيين",
+    backToLogin: "العودة إلى تسجيل الدخول",
+    resetSent: "تم إرسال رابط إعادة التعيين!",
+    checkInbox: "يرجى التحقق من بريدك الوارد.",
+    send: "إرسال رابط إعادة التعيين",
+    sending: "جارٍ الإرسال...",
+    errCredentials: "عنوان البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  },
 };
 
 function LoginForm() {
@@ -257,11 +277,11 @@ function LoginForm() {
         <div className="flex items-center justify-between mb-6">
           <button onClick={() => { setShowReset(false); setResetSent(false); }}
             className="text-sm text-gray-400 hover:text-black transition-colors">
-            ← {c.backToLogin}
+            <span className="inline-block rtl:-scale-x-100">←</span> {c.backToLogin}
           </button>
           <LangToggle />
         </div>
-        <h1 className="text-3xl font-black tracking-tighter">{c.resetTitle}</h1>
+        <h1 className="text-3xl font-black tracking-tight rtl:tracking-normaler">{c.resetTitle}</h1>
         <p className="text-gray-500 text-sm mt-2">{c.resetSub}</p>
       </div>
       {resetSent ? (
@@ -273,7 +293,7 @@ function LoginForm() {
       ) : (
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">{c.email}</label>
+            <label className="block text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-2">{c.email}</label>
             <input type="email" value={resetEmail} onChange={e => setResetEmail(e.target.value)}
               onKeyDown={e => e.key === "Enter" && handleReset()}
               className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black"
@@ -293,25 +313,25 @@ function LoginForm() {
       <div className="mb-10 text-center">
         <div className="flex items-center justify-between mb-6">
           <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors">
-            ← {c.back}
+            <span className="inline-block rtl:-scale-x-100">←</span> {c.back}
           </Link>
           <LangToggle />
         </div>
-        <h1 className="text-3xl font-black tracking-tighter">{c.title}</h1>
+        <h1 className="text-3xl font-black tracking-tight rtl:tracking-normaler">{c.title}</h1>
         <p className="text-gray-500 text-sm mt-2">{c.sub}</p>
       </div>
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">{c.email}</label>
+          <label className="block text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-2">{c.email}</label>
           <input type="email" value={email} onChange={e => setEmail(e.target.value)}
             className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black transition-colors"
             placeholder="your@email.com" autoComplete="email" />
         </div>
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="block text-xs font-black uppercase tracking-widest text-gray-400">{c.password}</label>
+            <label className="block text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400">{c.password}</label>
             <button onClick={() => { setShowReset(true); setResetEmail(email); }}
-              className="text-[10px] font-bold text-gray-400 hover:text-black transition-colors uppercase tracking-widest">
+              className="text-[10px] font-bold text-gray-400 hover:text-black transition-colors uppercase tracking-widest rtl:tracking-normal">
               {c.forgot}
             </button>
           </div>

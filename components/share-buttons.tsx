@@ -44,14 +44,14 @@ export function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-8 border-y border-black/5">
-      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "ja" ? "シェア" : language === "zh" ? "分享" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : language === "nl" ? "Delen" : language === "ko" ? "공유" : "Share"}</span>
+      <span className="text-[10px] font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 me-2">{language === "ja" ? "シェア" : language === "zh" ? "分享" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : language === "nl" ? "Delen" : language === "ko" ? "공유" : language === "ar" ? "مشاركة" : "Share"}</span>
       
       {/* X (Twitter) */}
       <a
         href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(currentUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 px-5 py-2.5 bg-black text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-all"
+        className="flex items-center gap-2 px-5 py-2.5 bg-black text-white rounded-full text-xs font-black uppercase tracking-widest rtl:tracking-normal hover:scale-105 transition-all"
       >
         <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         X
@@ -60,7 +60,7 @@ export function ShareButtons({ title }: { title: string }) {
       {/* Copy Link */}
       <button
         onClick={handleCopyLink}
-        className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
+        className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest rtl:tracking-normal transition-all ${
           copied 
             ? "bg-green-500 text-white scale-105" 
             : "bg-gray-100 text-black hover:bg-gray-200 hover:scale-105"
@@ -83,7 +83,7 @@ export function ShareButtons({ title }: { title: string }) {
       {canShare && (
         <button
           onClick={handleNativeShare}
-          className="flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-black rounded-full text-xs font-black uppercase tracking-widest hover:bg-gray-200 hover:scale-105 transition-all"
+          className="flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-black rounded-full text-xs font-black uppercase tracking-widest rtl:tracking-normal hover:bg-gray-200 hover:scale-105 transition-all"
         >
           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current stroke-2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8m-4-6l-4-4-4 4m4-4v13"/></svg>
           Other

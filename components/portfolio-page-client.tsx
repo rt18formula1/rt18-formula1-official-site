@@ -27,7 +27,7 @@ export default function PortfolioPageClient({
   const [activeTab, setActiveTab] = useState<"collections" | "albums" | "dev_projects">("collections");
   const [selectedDevProject, setSelectedDevProject] = useState<DeveloperProject | null>(null);
   const [breadcrumbs, setBreadcrumbs] = useState<Crumb[]>([
-    { id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : "Home" }
+    { id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : language === "ar" ? "الرئيسية" : "Home" }
   ]);
   
   const currentAlbumId = breadcrumbs[breadcrumbs.length - 1]?.id ?? null;
@@ -53,7 +53,7 @@ export default function PortfolioPageClient({
     return portfolio.filter(p => itemIds.has(p.id));
   }, [portfolio, currentAlbumId, mapping, activeTab]);
 
-  const title = language === "ja" ? "ポートフォリオ" : language === "zh" ? "作品集" : language === "es" ? "Portafolio" : language === "fr" ? "Portfolio" : language === "de" ? "Portfolio" : language === "it" ? "Portfolio" : language === "pt" ? "Portfólio" : language === "nl" ? "Portfolio" : language === "ko" ? "포트폴리오" : "Portfolio";
+  const title = language === "ja" ? "ポートフォリオ" : language === "zh" ? "作品集" : language === "es" ? "Portafolio" : language === "fr" ? "Portfolio" : language === "de" ? "Portfolio" : language === "it" ? "Portfolio" : language === "pt" ? "Portfólio" : language === "nl" ? "Portfolio" : language === "ko" ? "포트폴리오" : language === "ar" ? "معرض الأعمال" : "Portfolio";
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col">
@@ -62,54 +62,54 @@ export default function PortfolioPageClient({
       <div className="flex-1">
         <header className="bg-white border-b border-black/10 py-8 md:py-16 px-4">
           <div className="max-w-6xl mx-auto">
-            <h1 className="text-3xl md:text-6xl font-black mb-4 md:mb-8 tracking-tighter">{title}</h1>
+            <h1 className="text-3xl md:text-6xl font-black mb-4 md:mb-8 tracking-tight rtl:tracking-normaler">{title}</h1>
             
             {/* Tab Navigation */}
             <div className="flex border-b border-black/10 mb-8">
               <button
                 onClick={() => {
                   setActiveTab("collections");
-                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : "Home" }]);
+                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : language === "ar" ? "الرئيسية" : "Home" }]);
                 }}
-                className={`px-6 py-3 text-sm font-black uppercase tracking-widest transition-colors border-b-2 ${
+                className={`px-6 py-3 text-sm font-black uppercase tracking-widest rtl:tracking-normal transition-colors border-b-2 ${
                   activeTab === "collections"
                     ? "text-black border-black"
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                {language === "ja" ? "コレクション" : language === "zh" ? "合集" : language === "es" ? "Colecciones" : language === "fr" ? "Collections" : language === "de" ? "Sammlungen" : language === "it" ? "Collezioni" : language === "pt" ? "Coleções" : language === "nl" ? "Collecties" : language === "ko" ? "컬렉션" : "Collections"}
+                {language === "ja" ? "コレクション" : language === "zh" ? "合集" : language === "es" ? "Colecciones" : language === "fr" ? "Collections" : language === "de" ? "Sammlungen" : language === "it" ? "Collezioni" : language === "pt" ? "Coleções" : language === "nl" ? "Collecties" : language === "ko" ? "컬렉션" : language === "ar" ? "المجموعات" : "Collections"}
               </button>
               <button
                 onClick={() => {
                   setActiveTab("albums");
-                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : "Home" }]);
+                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : language === "ar" ? "الرئيسية" : "Home" }]);
                 }}
-                className={`px-6 py-3 text-sm font-black uppercase tracking-widest transition-colors border-b-2 ${
+                className={`px-6 py-3 text-sm font-black uppercase tracking-widest rtl:tracking-normal transition-colors border-b-2 ${
                   activeTab === "albums"
                     ? "text-black border-black"
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                {language === "ja" ? "アルバム" : language === "zh" ? "相册" : language === "es" ? "Álbumes" : language === "fr" ? "Albums" : language === "de" ? "Alben" : language === "it" ? "Album" : language === "pt" ? "Álbum" : language === "nl" ? "Albums" : language === "ko" ? "앨범" : "Albums"}
+                {language === "ja" ? "アルバム" : language === "zh" ? "相册" : language === "es" ? "Álbumes" : language === "fr" ? "Albums" : language === "de" ? "Alben" : language === "it" ? "Album" : language === "pt" ? "Álbum" : language === "nl" ? "Albums" : language === "ko" ? "앨범" : language === "ar" ? "الألبومات" : "Albums"}
               </button>
               <button
                 onClick={() => {
                   setActiveTab("dev_projects");
-                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : "Home" }]);
+                  setBreadcrumbs([{ id: null, title: language === "ja" ? "ホーム" : language === "zh" ? "首页" : language === "es" ? "Inicio" : language === "fr" ? "Accueil" : language === "de" ? "Startseite" : language === "it" ? "Home" : language === "pt" ? "Início" : language === "nl" ? "Home" : language === "ko" ? "홈" : language === "ar" ? "الرئيسية" : "Home" }]);
                 }}
-                className={`px-6 py-3 text-sm font-black uppercase tracking-widest transition-colors border-b-2 ${
+                className={`px-6 py-3 text-sm font-black uppercase tracking-widest rtl:tracking-normal transition-colors border-b-2 ${
                   activeTab === "dev_projects"
                     ? "text-black border-black"
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                {language === "ja" ? "開発プロジェクト" : language === "zh" ? "开发项目" : language === "es" ? "Proyectos de desarrollo" : language === "fr" ? "Projets de développement" : language === "de" ? "Entwicklungsprojekte" : language === "it" ? "Progetti di sviluppo" : language === "pt" ? "Projetos de desenvolvimento" : language === "nl" ? "Ontwikkelprojecten" : language === "ko" ? "개발 프로젝트" : "Dev Projects"}
+                {language === "ja" ? "開発プロジェクト" : language === "zh" ? "开发项目" : language === "es" ? "Proyectos de desarrollo" : language === "fr" ? "Projets de développement" : language === "de" ? "Entwicklungsprojekte" : language === "it" ? "Progetti di sviluppo" : language === "pt" ? "Projetos de desenvolvimento" : language === "nl" ? "Ontwikkelprojecten" : language === "ko" ? "개발 프로젝트" : language === "ar" ? "مشروع تطويري" : "Dev Projects"}
               </button>
             </div>
             
             {/* Breadcrumbs (only show for Albums tab) */}
             {activeTab === "albums" && (
-              <nav className="flex items-center gap-2 md:gap-3 text-xs md:text-sm font-black uppercase tracking-widest text-gray-400 flex-wrap">
+              <nav className="flex items-center gap-2 md:gap-3 text-xs md:text-sm font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 flex-wrap">
                 {breadcrumbs.map((crumb, idx) => (
                   <div key={crumb.id || 'root'} className="flex items-center gap-3">
                     <button 
@@ -130,15 +130,15 @@ export default function PortfolioPageClient({
           {/* Albums section (only show in Albums tab) */}
           {activeTab === "albums" && currentLevelAlbums.length > 0 && (
             <div className="mb-20">
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">
-                {language === "ja" ? "アルバム" : language === "zh" ? "相册" : language === "es" ? "Álbumes" : language === "fr" ? "Albums" : language === "de" ? "Alben" : language === "it" ? "Album" : language === "pt" ? "Álbum" : language === "nl" ? "Albums" : language === "ko" ? "앨범" : "Albums"}
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-10">
+                {language === "ja" ? "アルバム" : language === "zh" ? "相册" : language === "es" ? "Álbumes" : language === "fr" ? "Albums" : language === "de" ? "Alben" : language === "it" ? "Album" : language === "pt" ? "Álbum" : language === "nl" ? "Albums" : language === "ko" ? "앨범" : language === "ar" ? "الألبومات" : "Albums"}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
                 {currentLevelAlbums.map((album) => (
                   <button
                     key={album.id}
                     onClick={() => setBreadcrumbs([...breadcrumbs, { id: album.id, title: (language === "ja" || language === "zh") ? album.name_ja || album.name_en : album.name_en }])}
-                    className="group text-left border border-black/10 rounded-2xl overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+                    className="group text-start border border-black/10 rounded-2xl overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
                   >
                     <div className="aspect-square bg-black/5 relative overflow-hidden">
                       {album.cover_image_url ? (
@@ -151,7 +151,7 @@ export default function PortfolioPageClient({
                         <div className="w-full h-full flex items-center justify-center text-5xl">📁</div>
                       )}
                       <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="bg-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-xl">Explore</span>
+                        <span className="bg-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest rtl:tracking-normal shadow-xl">Explore</span>
                       </div>
                     </div>
                     <div className="p-4 md:p-8">
@@ -168,12 +168,12 @@ export default function PortfolioPageClient({
 
           {/* Works / Dev Projects section */}
           <div>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-10">
               {activeTab === "collections" 
-                ? (language === "ja" ? "全作品" : language === "zh" ? "全部作品" : language === "es" ? "Todas las obras" : language === "fr" ? "Toutes les œuvres" : language === "de" ? "Alle Werke" : language === "it" ? "Tutte le opere" : language === "pt" ? "Todas as obras" : language === "nl" ? "Alle werken" : language === "ko" ? "모든 작품" : "All Works")
+                ? (language === "ja" ? "全作品" : language === "zh" ? "全部作品" : language === "es" ? "Todas las obras" : language === "fr" ? "Toutes les œuvres" : language === "de" ? "Alle Werke" : language === "it" ? "Tutte le opere" : language === "pt" ? "Todas as obras" : language === "nl" ? "Alle werken" : language === "ko" ? "모든 작품" : language === "ar" ? "جميع الأعمال" : "All Works")
                 : activeTab === "dev_projects"
-                  ? (language === "ja" ? "開発プロジェクト" : language === "zh" ? "开发项目" : language === "es" ? "Proyectos de desarrollo" : language === "fr" ? "Projets de développement" : language === "de" ? "Entwicklungsprojekte" : language === "it" ? "Progetti di sviluppo" : language === "pt" ? "Projetos de desenvolvimento" : language === "nl" ? "Ontwikkelprojecten" : language === "ko" ? "개발 프로젝트" : "Developer Projects")
-                  : (currentAlbumId ? (language === "ja" ? "このアルバム内の作品" : language === "zh" ? "该相册中的作品" : language === "es" ? "Obras de este álbum" : language === "fr" ? "Œuvres de cet album" : language === "de" ? "Werke in diesem Album" : language === "it" ? "Opere in questo album" : language === "pt" ? "Obras neste álbum" : language === "nl" ? "Werken in dit album" : language === "ko" ? "이 앨범의 작품" : "Works in this album") : (language === "ja" ? "全作品" : language === "zh" ? "全部作品" : language === "es" ? "Todas las obras" : language === "fr" ? "Toutes les œuvres" : language === "de" ? "Alle Werke" : language === "it" ? "Tutte le opere" : language === "pt" ? "Todas as obras" : language === "nl" ? "Alle werken" : language === "ko" ? "모든 작품" : "All Works"))
+                  ? (language === "ja" ? "開発プロジェクト" : language === "zh" ? "开发项目" : language === "es" ? "Proyectos de desarrollo" : language === "fr" ? "Projets de développement" : language === "de" ? "Entwicklungsprojekte" : language === "it" ? "Progetti di sviluppo" : language === "pt" ? "Projetos de desenvolvimento" : language === "nl" ? "Ontwikkelprojecten" : language === "ko" ? "개발 프로젝트" : language === "ar" ? "مشروع تطويري" : "Developer Projects")
+                  : (currentAlbumId ? (language === "ja" ? "このアルバム内の作品" : language === "zh" ? "该相册中的作品" : language === "es" ? "Obras de este álbum" : language === "fr" ? "Œuvres de cet album" : language === "de" ? "Werke in diesem Album" : language === "it" ? "Opere in questo album" : language === "pt" ? "Obras neste álbum" : language === "nl" ? "Werken in dit album" : language === "ko" ? "이 앨범의 작품" : language === "ar" ? "أعمال هذا الألبوم" : "Works in this album") : (language === "ja" ? "全作品" : language === "zh" ? "全部作品" : language === "es" ? "Todas las obras" : language === "fr" ? "Toutes les œuvres" : language === "de" ? "Alle Werke" : language === "it" ? "Tutte le opere" : language === "pt" ? "Todas as obras" : language === "nl" ? "Alle werken" : language === "ko" ? "모든 작품" : language === "ar" ? "جميع الأعمال" : "All Works"))
               }
             </h2>
             
@@ -191,7 +191,7 @@ export default function PortfolioPageClient({
                         alt="" 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                       />
-                      <div className="absolute top-4 left-4 bg-black text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                      <div className="absolute top-4 start-4 bg-black text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider rtl:tracking-normal shadow-lg">
                         Dev Project
                       </div>
                     </div>
@@ -205,7 +205,7 @@ export default function PortfolioPageClient({
                     </div>
                   </div>
                 )) : (
-                  <p className="text-gray-400 font-bold italic col-span-full">{language === "ja" ? "開発プロジェクトが見つかりません" : language === "zh" ? "未找到开发项目" : language === "es" ? "No se han encontrado proyectos de desarrollo." : language === "fr" ? "Aucun projet de développement trouvé." : language === "de" ? "Keine Entwicklungsprojekte gefunden." : language === "it" ? "Nessun progetto di sviluppo trovato." : language === "pt" ? "Nenhum projeto de desenvolvimento encontrado." : language === "nl" ? "Geen ontwikkelprojecten gevonden." : language === "ko" ? "개발 프로젝트를 찾을 수 없습니다." : "No developer projects found."}</p>
+                  <p className="text-gray-400 font-bold italic col-span-full">{language === "ja" ? "開発プロジェクトが見つかりません" : language === "zh" ? "未找到开发项目" : language === "es" ? "No se han encontrado proyectos de desarrollo." : language === "fr" ? "Aucun projet de développement trouvé." : language === "de" ? "Keine Entwicklungsprojekte gefunden." : language === "it" ? "Nessun progetto di sviluppo trovato." : language === "pt" ? "Nenhum projeto de desenvolvimento encontrado." : language === "nl" ? "Geen ontwikkelprojecten gevonden." : language === "ko" ? "개발 프로젝트를 찾을 수 없습니다." : language === "ar" ? "لم يتم العثور على مشاريع تطويرية." : "No developer projects found."}</p>
                 )}
               </div>
             )}
@@ -248,8 +248,8 @@ export default function PortfolioPageClient({
             ) : (
               <p className="text-gray-400 font-bold italic">
                 {activeTab === "collections" 
-                  ? (language === "ja" ? "作品が見つかりません" : language === "zh" ? "未找到作品" : language === "es" ? "No se han encontrado obras" : language === "fr" ? "Aucune œuvre trouvée" : language === "de" ? "Keine Werke gefunden" : language === "it" ? "Nessuna opera trovata" : language === "pt" ? "Nenhuma obra encontrada" : language === "nl" ? "Geen werken gevonden" : language === "ko" ? "작품을 찾을 수 없습니다" : "No works found")
-                  : (language === "ja" ? "このアルバム内に作品が見つかりません" : language === "zh" ? "该相册中暂无作品" : language === "es" ? "No hay obras en este álbum" : language === "fr" ? "Aucune œuvre dans cet album" : language === "de" ? "Keine Werke in diesem Album" : language === "it" ? "Nessuna opera in questo album" : language === "pt" ? "Nenhuma obra neste álbum" : language === "nl" ? "Geen werken in dit album" : language === "ko" ? "이 앨범에 작품이 없습니다" : "No works found in this album")
+                  ? (language === "ja" ? "作品が見つかりません" : language === "zh" ? "未找到作品" : language === "es" ? "No se han encontrado obras" : language === "fr" ? "Aucune œuvre trouvée" : language === "de" ? "Keine Werke gefunden" : language === "it" ? "Nessuna opera trovata" : language === "pt" ? "Nenhuma obra encontrada" : language === "nl" ? "Geen werken gevonden" : language === "ko" ? "작품을 찾을 수 없습니다" : language === "ar" ? "لم يتم العثور على أعمال" : "No works found")
+                  : (language === "ja" ? "このアルバム内に作品が見つかりません" : language === "zh" ? "该相册中暂无作品" : language === "es" ? "No hay obras en este álbum" : language === "fr" ? "Aucune œuvre dans cet album" : language === "de" ? "Keine Werke in diesem Album" : language === "it" ? "Nessuna opera in questo album" : language === "pt" ? "Nenhuma obra neste álbum" : language === "nl" ? "Geen werken in dit album" : language === "ko" ? "이 앨범에 작품이 없습니다" : language === "ar" ? "لا توجد أعمال في هذا الألبوم" : "No works found in this album")
                 }
               </p>
             )}

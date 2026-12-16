@@ -27,9 +27,9 @@ export default function NewsDetailClient({
         <SiteHeader />
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">{language === "ja" ? "ニュースが見つかりません" : language === "zh" ? "未找到该新闻" : language === "es" ? "Noticia no encontrada" : language === "fr" ? "Actualité introuvable" : language === "de" ? "News nicht gefunden" : language === "it" ? "Notizia non trovata" : language === "pt" ? "Notícia não encontrada" : language === "nl" ? "Nieuws niet gevonden" : language === "ko" ? "뉴스를 찾을 수 없습니다" : "News not found"}</h1>
+            <h1 className="text-2xl font-bold mb-4">{language === "ja" ? "ニュースが見つかりません" : language === "zh" ? "未找到该新闻" : language === "es" ? "Noticia no encontrada" : language === "fr" ? "Actualité introuvable" : language === "de" ? "News nicht gefunden" : language === "it" ? "Notizia non trovata" : language === "pt" ? "Notícia não encontrada" : language === "nl" ? "Nieuws niet gevonden" : language === "ko" ? "뉴스를 찾을 수 없습니다" : language === "ar" ? "لم يتم العثور على الخبر" : "News not found"}</h1>
             <Link href={localize("/news")} className="underline">
-              {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : language === "es" ? "Volver a Noticias" : language === "fr" ? "Retour aux actualités" : language === "de" ? "Zurück zu den News" : language === "it" ? "Torna alle notizie" : language === "pt" ? "Voltar às notícias" : language === "nl" ? "Terug naar nieuws" : language === "ko" ? "뉴스 목록으로 돌아가기" : "Back to News"}
+              {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : language === "es" ? "Volver a Noticias" : language === "fr" ? "Retour aux actualités" : language === "de" ? "Zurück zu den News" : language === "it" ? "Torna alle notizie" : language === "pt" ? "Voltar às notícias" : language === "nl" ? "Terug naar nieuws" : language === "ko" ? "뉴스 목록으로 돌아가기" : language === "ar" ? "العودة إلى الأخبار" : "Back to News"}
             </Link>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function NewsDetailClient({
                 </div>
                 <div className="p-4">
                   <h4 className="font-bold text-sm">{item.title_en}</h4>
-                  <p className="text-xs text-blue-500 mt-2 font-bold">{language === "ja" ? "作品を見る →" : language === "zh" ? "查看作品 →" : language === "es" ? "Ver la obra →" : language === "fr" ? "Voir l’œuvre →" : language === "de" ? "Werk ansehen →" : language === "it" ? "Vedi l’opera →" : language === "pt" ? "Ver a obra →" : language === "nl" ? "Werk bekijken →" : language === "ko" ? "작품 보기 →" : "View Artwork →"}</p>
+                  <p className="text-xs text-blue-500 mt-2 font-bold">{language === "ja" ? "作品を見る →" : language === "zh" ? "查看作品 →" : language === "es" ? "Ver la obra →" : language === "fr" ? "Voir l’œuvre →" : language === "de" ? "Werk ansehen →" : language === "it" ? "Vedi l’opera →" : language === "pt" ? "Ver a obra →" : language === "nl" ? "Werk bekijken →" : language === "ko" ? "작품 보기 →" : language === "ar" ? "عرض العمل ←" : "View Artwork →"}</p>
                 </div>
               </Link>
             </div>
@@ -82,11 +82,11 @@ export default function NewsDetailClient({
       <main className="flex-1">
         <article className="max-w-3xl mx-auto px-4 py-6 md:py-12">
           <header className="mb-12 border-b border-black/10 pb-8">
-            <Link href={localize("/news")} className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
-              <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : language === "es" ? "Volver a Noticias" : language === "fr" ? "Retour aux actualités" : language === "de" ? "Zurück zu den News" : language === "it" ? "Torna alle notizie" : language === "pt" ? "Voltar às notícias" : language === "nl" ? "Terug naar nieuws" : language === "ko" ? "뉴스 목록으로 돌아가기" : "Back to News"}
+            <Link href={localize("/news")} className="text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
+              <span className="inline-block group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:-scale-x-100 transition-transform">←</span> {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : language === "es" ? "Volver a Noticias" : language === "fr" ? "Retour aux actualités" : language === "de" ? "Zurück zu den News" : language === "it" ? "Torna alle notizie" : language === "pt" ? "Voltar às notícias" : language === "nl" ? "Terug naar nieuws" : language === "ko" ? "뉴스 목록으로 돌아가기" : language === "ar" ? "العودة إلى الأخبار" : "Back to News"}
             </Link>
-            <p className="text-sm font-bold text-gray-400 mb-4">{new Date(newsItem.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
-            <h1 className="text-2xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter leading-tight">{title}</h1>
+            <p className="text-sm font-bold text-gray-400 mb-4">{new Date(newsItem.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : language === "ar" ? "ar-EG" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+            <h1 className="text-2xl md:text-5xl font-black mb-6 md:mb-8 tracking-tight rtl:tracking-normaler leading-tight">{title}</h1>
             {newsItem.image_url && (
               <div className="aspect-video relative rounded-2xl md:rounded-3xl overflow-hidden bg-black/5 border border-black/10 shadow-xl">
                 {(() => {
@@ -144,6 +144,11 @@ export default function NewsDetailClient({
               참고: 뉴스 글은 원래 일본어로 게시됩니다. 한국어 버전에서는 원문 그대로 표시됩니다.
             </p>
           )}
+          {language === "ar" && (
+            <p className="mb-8 rounded-2xl border border-black/10 bg-gray-50 px-5 py-4 text-sm font-medium text-gray-600">
+              ملاحظة: تُنشر مقالات الأخبار أصلًا باليابانية. في النسخة العربية تظهر كما هي في لغتها الأصلية.
+            </p>
+          )}
           <div className="prose prose-xl max-w-none text-black leading-relaxed font-medium mb-12">
             {renderBody(body)}
           </div>
@@ -154,22 +159,22 @@ export default function NewsDetailClient({
           {/* Navigation */}
           <div className="border-t border-black/10 pt-12 flex flex-col md:flex-row gap-8 justify-between items-center mb-12">
             {prev ? (
-              <Link href={localize(`/news/${prev.id}`)} className="group flex-1 flex items-center gap-4 text-left w-full">
-                <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">←</div>
+              <Link href={localize(`/news/${prev.id}`)} className="group flex-1 flex items-center gap-4 text-start w-full">
+                <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">←</div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "前の記事" : language === "zh" ? "上一篇" : language === "es" ? "Artículo anterior" : language === "fr" ? "Article précédent" : language === "de" ? "Vorheriger Artikel" : language === "it" ? "Articolo precedente" : language === "pt" ? "Artigo anterior" : language === "nl" ? "Vorig artikel" : language === "ko" ? "이전 글" : "Previous Story"}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{language === "ja" ? "前の記事" : language === "zh" ? "上一篇" : language === "es" ? "Artículo anterior" : language === "fr" ? "Article précédent" : language === "de" ? "Vorheriger Artikel" : language === "it" ? "Articolo precedente" : language === "pt" ? "Artigo anterior" : language === "nl" ? "Vorig artikel" : language === "ko" ? "이전 글" : language === "ar" ? "المقال السابق" : "Previous Story"}</p>
                   <p className="font-bold line-clamp-1">{language !== "en" ? prev.title_ja || prev.title_en : prev.title_en}</p>
                 </div>
               </Link>
             ) : <div className="flex-1" />}
 
             {next ? (
-              <Link href={localize(`/news/${next.id}`)} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
+              <Link href={localize(`/news/${next.id}`)} className="group flex-1 flex items-center gap-4 text-end justify-end w-full">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "次の記事" : language === "zh" ? "下一篇" : language === "es" ? "Artículo siguiente" : language === "fr" ? "Article suivant" : language === "de" ? "Nächster Artikel" : language === "it" ? "Articolo successivo" : language === "pt" ? "Próximo artigo" : language === "nl" ? "Volgend artikel" : language === "ko" ? "다음 글" : "Next Story"}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{language === "ja" ? "次の記事" : language === "zh" ? "下一篇" : language === "es" ? "Artículo siguiente" : language === "fr" ? "Article suivant" : language === "de" ? "Nächster Artikel" : language === "it" ? "Articolo successivo" : language === "pt" ? "Próximo artigo" : language === "nl" ? "Volgend artikel" : language === "ko" ? "다음 글" : language === "ar" ? "المقال التالي" : "Next Story"}</p>
                   <p className="font-bold line-clamp-1">{language !== "en" ? next.title_ja || next.title_en : next.title_en}</p>
                 </div>
-                <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">→</div>
+                <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">→</div>
               </Link>
             ) : <div className="flex-1" />}
           </div>

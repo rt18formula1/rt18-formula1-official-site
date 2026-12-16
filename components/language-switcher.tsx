@@ -14,16 +14,17 @@ const OPTIONS: { language: Language; label: string }[] = [
   { language: "pt", label: "PT" },
   { language: "nl", label: "NL" },
   { language: "ko", label: "KO" },
+  { language: "ar", label: "AR" },
 ];
 
-/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean language switcher. */
+/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic language switcher. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
   return (
     <div
       className={`inline-flex items-center border border-black/15 rounded-full p-0.5 ${className}`}
       role="group"
-      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어"
+      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية"
     >
       {OPTIONS.map((option) => (
         <button
@@ -31,7 +32,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => setLanguage(option.language)}
           aria-pressed={language === option.language}
-          className={`text-[10px] font-black uppercase tracking-widest rounded-full px-2.5 py-1 transition-all ${
+          className={`text-[10px] font-black uppercase tracking-widest rtl:tracking-normal rounded-full px-2.5 py-1 transition-all ${
             language === option.language
               ? "bg-black text-white"
               : "text-gray-500 hover:text-black"

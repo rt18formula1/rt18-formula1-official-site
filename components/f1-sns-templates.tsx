@@ -90,7 +90,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || (language === "ja" ? "データを取得できません" : language === "zh" ? "无法获取数据" : language === "es" ? "Error al obtener los datos" : language === "fr" ? "Erreur lors de la récupération des données" : language === "de" ? "Fehler beim Laden der Daten" : language === "it" ? "Errore durante il caricamento dei dati" : language === "pt" ? "Erro ao carregar os dados" : language === "nl" ? "Fout bij het laden van gegevens" : language === "ko" ? "데이터를 불러오지 못했습니다" : "Failed to fetch"));
+        setError(data.error || (language === "ja" ? "データを取得できません" : language === "zh" ? "无法获取数据" : language === "es" ? "Error al obtener los datos" : language === "fr" ? "Erreur lors de la récupération des données" : language === "de" ? "Fehler beim Laden der Daten" : language === "it" ? "Errore durante il caricamento dei dati" : language === "pt" ? "Erro ao carregar os dados" : language === "nl" ? "Fout bij het laden van gegevens" : language === "ko" ? "데이터를 불러오지 못했습니다" : language === "ar" ? "تعذّر تحميل البيانات" : "Failed to fetch"));
         return;
       }
       const result: SnsTemplateResult = {
@@ -166,7 +166,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
     if (result.templateType === "schedule" && result.data.sessions) {
       return (
         <div>
-          <p className="text-sm font-bold mb-5 tracking-widest">{result.grandPrix}</p>
+          <p className="text-sm font-bold mb-5 tracking-widest rtl:tracking-normal">{result.grandPrix}</p>
           <p className="text-sm font-bold mb-4">{"【Schedule】"}</p>
           {result.data.sessions.map((s, i) => (
             <div key={i} className="mb-5">
@@ -192,7 +192,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
 
     return (
       <div>
-        <p className="text-sm font-bold mb-1 tracking-widest">{result.grandPrix}</p>
+        <p className="text-sm font-bold mb-1 tracking-widest rtl:tracking-normal">{result.grandPrix}</p>
         {result.sessionLabel && <p className="text-sm font-bold mb-5">{result.sessionLabel}</p>}
         <p className="text-sm font-bold mb-4">{"【Result】"}</p>
         {result.data.results?.map((r, i) => (
@@ -215,12 +215,12 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
         <h2 className="text-xl font-bold text-gray-900">
           {language === "ja"
             ? "rt18_formula1 インスタ投稿定型文出力" : language === "zh" ? "rt18_formula1 Instagram 帖文模板生成"
-            : language === "es" ? "Plantillas de publicaciones de Instagram de rt18_formula1" : language === "fr" ? "Modèles de publications Instagram de rt18_formula1" : language === "de" ? "Instagram-Post-Vorlagen von rt18_formula1" : language === "it" ? "Modelli di post Instagram di rt18_formula1" : language === "pt" ? "Modelos de posts do Instagram de rt18_formula1" : language === "nl" ? "Instagram-postsjablonen van rt18_formula1" : language === "ko" ? "rt18_formula1 Instagram 게시물 템플릿" : "rt18_formula1 Instagram Post Templates"}
+            : language === "es" ? "Plantillas de publicaciones de Instagram de rt18_formula1" : language === "fr" ? "Modèles de publications Instagram de rt18_formula1" : language === "de" ? "Instagram-Post-Vorlagen von rt18_formula1" : language === "it" ? "Modelli di post Instagram di rt18_formula1" : language === "pt" ? "Modelos de posts do Instagram de rt18_formula1" : language === "nl" ? "Instagram-postsjablonen van rt18_formula1" : language === "ko" ? "rt18_formula1 Instagram 게시물 템플릿" : language === "ar" ? "قوالب منشورات rt18_formula1 على Instagram" : "rt18_formula1 Instagram Post Templates"}
         </h2>
         <p className="text-sm text-gray-500 mt-1">
           {language === "ja"
             ? "スケジュール: F1 Calendar → OpenRouter。結果: スプリント系=OpenF1、予選・レース=Jolpica→OpenF1、失敗時=OpenRouter無料API。" : language === "zh" ? "赛程：F1 Calendar → OpenRouter。结果：冲刺赛相关＝OpenF1，排位赛／正赛＝Jolpica→OpenF1，失败时使用 OpenRouter 免费 API。"
-            : language === "es" ? "Calendario: F1 Calendar → OpenRouter. Resultados: Sprint=OpenF1, clasificación/carrera=Jolpica→OpenF1, alternativa=OpenRouter gratuito." : language === "fr" ? "Calendrier : F1 Calendar → OpenRouter. Résultats : Sprint=OpenF1, qualifications/course=Jolpica→OpenF1, secours=OpenRouter gratuit." : language === "de" ? "Kalender: F1 Calendar → OpenRouter. Ergebnisse: Sprint=OpenF1, Qualifying/Rennen=Jolpica→OpenF1, Ersatz=OpenRouter kostenlos." : language === "it" ? "Calendario: F1 Calendar → OpenRouter. Risultati: Sprint=OpenF1, Qualifiche/Gara=Jolpica→OpenF1, riserva=OpenRouter gratuito." : language === "pt" ? "Calendário: F1 Calendar → OpenRouter. Resultados: Sprint=OpenF1, Classificação/Corrida=Jolpica→OpenF1, reserva=OpenRouter gratuito." : language === "nl" ? "Kalender: F1 Calendar → OpenRouter. Resultaten: Sprint=OpenF1, Kwalificatie/Race=Jolpica→OpenF1, reserve=gratis OpenRouter." : language === "ko" ? "일정: F1 Calendar → OpenRouter. 결과: 스프린트=OpenF1, 예선/레이스=Jolpica→OpenF1, 대체=OpenRouter 무료." : "Schedule: F1 Calendar → OpenRouter. Results: Sprint=OpenF1, Qualifying/Race=Jolpica→OpenF1, fallback=OpenRouter free."}
+            : language === "es" ? "Calendario: F1 Calendar → OpenRouter. Resultados: Sprint=OpenF1, clasificación/carrera=Jolpica→OpenF1, alternativa=OpenRouter gratuito." : language === "fr" ? "Calendrier : F1 Calendar → OpenRouter. Résultats : Sprint=OpenF1, qualifications/course=Jolpica→OpenF1, secours=OpenRouter gratuit." : language === "de" ? "Kalender: F1 Calendar → OpenRouter. Ergebnisse: Sprint=OpenF1, Qualifying/Rennen=Jolpica→OpenF1, Ersatz=OpenRouter kostenlos." : language === "it" ? "Calendario: F1 Calendar → OpenRouter. Risultati: Sprint=OpenF1, Qualifiche/Gara=Jolpica→OpenF1, riserva=OpenRouter gratuito." : language === "pt" ? "Calendário: F1 Calendar → OpenRouter. Resultados: Sprint=OpenF1, Classificação/Corrida=Jolpica→OpenF1, reserva=OpenRouter gratuito." : language === "nl" ? "Kalender: F1 Calendar → OpenRouter. Resultaten: Sprint=OpenF1, Kwalificatie/Race=Jolpica→OpenF1, reserve=gratis OpenRouter." : language === "ko" ? "일정: F1 Calendar → OpenRouter. 결과: 스프린트=OpenF1, 예선/레이스=Jolpica→OpenF1, 대체=OpenRouter 무료." : language === "ar" ? "الجدول: F1 Calendar ← OpenRouter. النتائج: السبرينت=OpenF1، التصفيات/السباق=Jolpica←OpenF1، البديل=OpenRouter المجاني." : "Schedule: F1 Calendar → OpenRouter. Results: Sprint=OpenF1, Qualifying/Race=Jolpica→OpenF1, fallback=OpenRouter free."}
         </p>
       </div>
 
@@ -245,7 +245,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                   setExpandedRound(next);
                   if (next !== null) loadWeekendStatus(race);
                 }}
-                className={`w-full flex items-center justify-between px-5 py-4 text-left transition-colors ${
+                className={`w-full flex items-center justify-between px-5 py-4 text-start transition-colors ${
                   cancelled
                     ? "text-gray-400 cursor-default"
                     : "hover:bg-gray-50 cursor-pointer"
@@ -254,8 +254,8 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                 <span className={`text-base ${cancelled ? "line-through" : "font-medium"}`}>
                   {getRaceLabel(race)}
                   {cancelled && (
-                    <span className="ml-2 text-sm no-underline">
-                      {language === "ja" ? "中止" : language === "zh" ? "已取消" : language === "es" ? "Cancelado" : language === "fr" ? "Annulée" : language === "de" ? "Abgesagt" : language === "it" ? "Annullata" : language === "pt" ? "Cancelada" : language === "nl" ? "Geannuleerd" : language === "ko" ? "취소됨" : "Cancelled"}
+                    <span className="ms-2 text-sm no-underline">
+                      {language === "ja" ? "中止" : language === "zh" ? "已取消" : language === "es" ? "Cancelado" : language === "fr" ? "Annulée" : language === "de" ? "Abgesagt" : language === "it" ? "Annullata" : language === "pt" ? "Cancelada" : language === "nl" ? "Geannuleerd" : language === "ko" ? "취소됨" : language === "ar" ? "ملغي" : "Cancelled"}
                     </span>
                   )}
                 </span>
@@ -277,7 +277,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     const enabled = isOptionEnabled(race, option.type);
                     const cached = getCached(race.round, option.type);
                     const isLoading = loadingType === `${race.round}-${option.type}`;
-                    const label = language === "ja" ? option.labelJa : language === "zh" ? option.labelZh : language === "es" ? option.labelEs : language === "fr" ? option.labelFr : language === "de" ? option.labelDe : language === "it" ? option.labelIt : language === "pt" ? option.labelPt : language === "nl" ? option.labelNl : language === "ko" ? option.labelKo : option.labelEn;
+                    const label = language === "ja" ? option.labelJa : language === "zh" ? option.labelZh : language === "es" ? option.labelEs : language === "fr" ? option.labelFr : language === "de" ? option.labelDe : language === "it" ? option.labelIt : language === "pt" ? option.labelPt : language === "nl" ? option.labelNl : language === "ko" ? option.labelKo : language === "ar" ? option.labelAr : option.labelEn;
 
                     return (
                       <button
@@ -285,7 +285,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                         type="button"
                         disabled={!enabled || isLoading}
                         onClick={() => fetchTemplate(race, option.type, option.type === "schedule")}
-                        className={`w-full flex items-center justify-between px-6 py-3 text-sm text-left border-b border-gray-100 last:border-b-0 transition-colors ${
+                        className={`w-full flex items-center justify-between px-6 py-3 text-sm text-start border-b border-gray-100 last:border-b-0 transition-colors ${
                           enabled
                             ? "text-gray-800 hover:bg-white cursor-pointer"
                             : "text-gray-400 cursor-not-allowed"
@@ -295,7 +295,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                           <span className={enabled ? "" : "opacity-50"}>{label}</span>
                           {cached && (
                             <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">
-                              {language === "ja" ? "取得済" : language === "zh" ? "已获取" : language === "es" ? "Listo" : language === "fr" ? "Prêt" : language === "de" ? "Bereit" : language === "it" ? "Pronto" : language === "pt" ? "Pronto" : language === "nl" ? "Klaar" : language === "ko" ? "준비 완료" : "Ready"}
+                              {language === "ja" ? "取得済" : language === "zh" ? "已获取" : language === "es" ? "Listo" : language === "fr" ? "Prêt" : language === "de" ? "Bereit" : language === "it" ? "Pronto" : language === "pt" ? "Pronto" : language === "nl" ? "Klaar" : language === "ko" ? "준비 완료" : language === "ar" ? "جاهز" : "Ready"}
                             </span>
                           )}
                         </span>
@@ -340,7 +340,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
               <span className="text-sm font-medium text-gray-700">
-                {language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : language === "es" ? "Resultado" : language === "fr" ? "Résultat" : language === "de" ? "Ergebnis" : language === "it" ? "Risultato" : language === "pt" ? "Resultado" : language === "nl" ? "Resultaat" : language === "ko" ? "결과" : "Output"}
+                {language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : language === "es" ? "Resultado" : language === "fr" ? "Résultat" : language === "de" ? "Ergebnis" : language === "it" ? "Risultato" : language === "pt" ? "Resultado" : language === "nl" ? "Resultaat" : language === "ko" ? "결과" : language === "ar" ? "النتائج" : "Output"}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -351,7 +351,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
                   </svg>
-                  {language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : language === "es" ? "Copiar" : language === "fr" ? "Copier" : language === "de" ? "Kopieren" : language === "it" ? "Copia" : language === "pt" ? "Copiar" : language === "nl" ? "Kopiëren" : language === "ko" ? "복사" : "Copy"}
+                  {language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : language === "es" ? "Copiar" : language === "fr" ? "Copier" : language === "de" ? "Kopieren" : language === "it" ? "Copia" : language === "pt" ? "Copiar" : language === "nl" ? "Kopiëren" : language === "ko" ? "복사" : language === "ar" ? "نسخ" : "Copy"}
                 </button>
                 <button
                   onClick={saveJpeg}
@@ -362,7 +362,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  {language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : language === "es" ? "Guardar JPEG" : language === "fr" ? "Enregistrer en JPEG" : language === "de" ? "Als JPEG speichern" : language === "it" ? "Salva come JPEG" : language === "pt" ? "Salvar como JPEG" : language === "nl" ? "Opslaan als JPEG" : language === "ko" ? "JPEG로 저장" : "Save JPEG"}
+                  {language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : language === "es" ? "Guardar JPEG" : language === "fr" ? "Enregistrer en JPEG" : language === "de" ? "Als JPEG speichern" : language === "it" ? "Salva come JPEG" : language === "pt" ? "Salvar como JPEG" : language === "nl" ? "Opslaan als JPEG" : language === "ko" ? "JPEG로 저장" : language === "ar" ? "حفظ بصيغة JPEG" : "Save JPEG"}
                 </button>
                 <button
                   onClick={() => setModalResult(null)}
@@ -380,7 +380,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                 <div style={{ fontFamily: "monospace" }}>{renderOutput(modalResult.result)}</div>
                 <div className="mt-8 pt-4 border-t border-gray-200 flex items-center gap-2">
                   <span className="text-base">{"🏎"}</span>
-                  <span className="text-sm font-bold tracking-wide">rt18_formula1</span>
+                  <span className="text-sm font-bold tracking-wide rtl:tracking-normal">rt18_formula1</span>
                 </div>
               </div>
             </div>

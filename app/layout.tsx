@@ -91,6 +91,14 @@ const SITE_COPY = {
       "rt18_formula1의 F1 팬아트와 일러스트, 최신 포뮬러 1 뉴스와 레이스 캘린더입니다.",
     locale: "ko_KR",
   },
+  ar: {
+    title: "rt18_formula1 | رسومات معجبي F1 والرسومات وأحدث الأخبار",
+    description:
+      "يقدم rt18_formula1 رسومات معجبي الفورمولا 1 والرسومات وأحدث أخبار F1 وتقويم السباقات.",
+    twitterDescription:
+      "رسومات معجبي F1 والرسومات وأحدث أخبار الفورمولا 1 وتقويم السباقات من rt18_formula1.",
+    locale: "ar_AR",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -118,6 +126,7 @@ export async function generateMetadata(): Promise<Metadata> {
           pt: pathInLanguage(basePath, "pt"),
           nl: pathInLanguage(basePath, "nl"),
           ko: pathInLanguage(basePath, "ko"),
+          ar: pathInLanguage(basePath, "ar"),
           "x-default": basePath,
         },
       }
@@ -165,6 +174,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "F1 팬아트",
       "F1 일러스트",
       "F1 뉴스",
+      "رسومات معجبي F1",
+      "رسومات F1",
+      "أخبار F1",
     ],
     openGraph: {
       title: copy.title,
@@ -172,7 +184,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },
@@ -211,9 +223,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = await currentPathname();
-  const lang = LANGUAGE_TAG[languageFromPathname(pathname) ?? "ja"];
+  const language = languageFromPathname(pathname) ?? "ja";
+  const lang = LANGUAGE_TAG[language];
   return (
-    <html lang={lang} className="h-full antialiased">
+    <html lang={lang} dir={language === "ar" ? "rtl" : "ltr"} className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-black">
         <DomainMovedBanner />
         <Script

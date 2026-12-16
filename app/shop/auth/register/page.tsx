@@ -509,6 +509,56 @@ const t = {
     errDuplicate: "이미 등록된 이메일 주소입니다. 계정으로 로그인해 주세요.",
     prefixAt: "@",
   },
+  ar: {
+    alreadyHave: "لديك حساب بالفعل؟ سجّل الدخول",
+    title: "إنشاء حساب",
+    steps: {
+      account: "معلومات الحساب",
+      profile: "الملف الشخصي",
+      address: "العنوان",
+      agree: "سياسة الخصوصية",
+    },
+    email: "عنوان البريد الإلكتروني",
+    password: "كلمة المرور",
+    passwordNote: "8 أحرف على الأقل",
+    passwordConfirm: "تأكيد كلمة المرور",
+    passwordConfirmNote: "أعد إدخال كلمة المرور",
+    next: "التالي",
+    back: "رجوع",
+    lastName: "اسم العائلة",
+    firstName: "الاسم الأول",
+    userId: "معرّف المستخدم",
+    userIdNote: "اختياري. إذا تركته فارغًا فسيتم تعيين معرّف مجهول، ويمكنك تغييره لاحقًا.",
+    postalCode: "الرمز البريدي",
+    prefecture: "المحافظة",
+    city: "المدينة",
+    address1: "العنوان 1",
+    address2: "العنوان 2",
+    address2Note: "اختياري",
+    country: "الدولة",
+    search: "بحث",
+    skip: "تخطي (للمنتجات الرقمية فقط)",
+    privacyTitle: "سياسة الخصوصية / شروط الاستخدام",
+    privacyBody: [
+      "يجمع هذا المتجر المعلومات الشخصية (الاسم، عنوان البريد الإلكتروني، العنوان) لمعالجة الطلبات وتسليم المنتجات.",
+      "لا نقدم المعلومات المجموعة إلى أطراف ثالثة إلا عند الحاجة لمعالجة الطلب.",
+      "تُحفظ المعلومات بأمان، ويمكنك طلب حذفها في أي وقت عبر التواصل معنا.",
+      "بإنشاء حساب، فإنك توافق على تلقي رسائل تأكيد الطلب وإشعارات الشحن.",
+      "جميع عمليات الشراء نهائية، باستثناء الحالات التي يكون فيها المنتج معيبًا أو مختلفًا عن الوصف.",
+      "المنتجات الرقمية غير قابلة للاسترداد بعد تسليم المحتوى.",
+      "إذا واجهت مشكلة في منتج مادي، يرجى التواصل معنا خلال 7 أيام من الاستلام.",
+    ],
+    agreeCheck: "لقد قرأت سياسة الخصوصية وشروط الاستخدام وأوافق عليهما.",
+    createAccount: "إنشاء حساب",
+    creating: "جارٍ إنشاء الحساب...",
+    doneTitle: "يرجى التحقق من بريدك الإلكتروني",
+    doneBody1: "لقد أرسلنا رابط التأكيد إلى العنوان التالي:",
+    backToShop: "العودة إلى المتجر",
+    errMismatch: "كلمتا المرور غير متطابقتين",
+    errShort: "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+    errDuplicate: "عنوان البريد الإلكتروني هذا مسجل بالفعل. يرجى تسجيل الدخول إلى حسابك.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -584,7 +634,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : lang === "ko" ? <>{c.doneBody1} <strong>{email}</strong>. 계정을 인증하려면 링크를 클릭해 주세요.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : lang === "ko" ? <>{c.doneBody1} <strong>{email}</strong>. 계정을 인증하려면 링크를 클릭해 주세요.</> : lang === "ar" ? <>{c.doneBody1} <strong>{email}</strong>. يرجى النقر على الرابط للتحقق من حسابك.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -602,7 +652,7 @@ export default function RegisterPage() {
             <Link href={localize("/shop/auth/login")} className="text-sm text-gray-400 hover:text-black transition-colors">{c.alreadyHave}</Link>
             <LangToggle />
           </div>
-          <h1 className="text-3xl font-black tracking-tighter">{c.title}</h1>
+          <h1 className="text-3xl font-black tracking-tight rtl:tracking-normaler">{c.title}</h1>
           <div className="flex items-center justify-center gap-2 mt-6">
             {stepList.map((s, i) => (
               <div key={s} className={`h-1.5 rounded-full transition-all ${step === s ? "w-8 bg-black" : stepList.indexOf(step) > i ? "w-4 bg-black/30" : "w-4 bg-black/10"}`} />
@@ -612,19 +662,19 @@ export default function RegisterPage() {
 
         {step === "account" && (
           <div className="space-y-4">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-gray-500">{c.steps.account}</h2>
+            <h2 className="font-bold text-sm uppercase tracking-widest rtl:tracking-normal text-gray-500">{c.steps.account}</h2>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.email} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.email} *</label>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="your@email.com" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.password} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.password} *</label>
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={c.passwordNote} />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.passwordConfirm} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.passwordConfirm} *</label>
               <input type="password" value={passwordConfirm} onChange={(e) => setPasswordConfirm(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={c.passwordConfirmNote} />
             </div>
@@ -640,21 +690,21 @@ export default function RegisterPage() {
 
         {step === "profile" && (
           <div className="space-y-4">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-gray-500">{c.steps.profile}</h2>
+            <h2 className="font-bold text-sm uppercase tracking-widest rtl:tracking-normal text-gray-500">{c.steps.profile}</h2>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
+                <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : lang === "ko" ? "홍" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : lang === "ko" ? "홍" : lang === "ar" ? "حسين" : "Yamada"} />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
+                <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : lang === "ko" ? "길동" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : lang === "ko" ? "길동" : lang === "ar" ? "أحمد" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : lang === "ko" ? "선택 사항" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : lang === "ko" ? "선택 사항" : lang === "ar" ? "اختياري" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}
@@ -672,9 +722,9 @@ export default function RegisterPage() {
 
         {step === "address" && (
           <div className="space-y-4">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-gray-500">{c.steps.address}</h2>
+            <h2 className="font-bold text-sm uppercase tracking-widest rtl:tracking-normal text-gray-500">{c.steps.address}</h2>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.postalCode} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.postalCode} *</label>
               <div className="flex gap-2">
                 <input type="text" value={postalCode} onChange={(e) => setPostalCode(e.target.value.replace(/[^0-9]/g, "").slice(0, 7))}
                   className="flex-1 border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="1234567" maxLength={7} />
@@ -685,27 +735,27 @@ export default function RegisterPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.prefecture} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.prefecture} *</label>
               <input type="text" value={prefecture} onChange={(e) => setPrefecture(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="Tokyo" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.city} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.city} *</label>
               <input type="text" value={city} onChange={(e) => setCity(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="Shibuya-ku" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.address1} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.address1} *</label>
               <input type="text" value={addressLine1} onChange={(e) => setAddressLine1(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="1-2-3 Shinjuku" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.address2} <span className="normal-case font-normal text-gray-400">({c.address2Note})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.address2} <span className="normal-case font-normal text-gray-400">({c.address2Note})</span></label>
               <input type="text" value={addressLine2} onChange={(e) => setAddressLine2(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder="Room 101" />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.country} *</label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.country} *</label>
               <select value={country} onChange={(e) => setCountry(e.target.value)}
                 className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black bg-white">
                 {countries.map((co) => <option key={co} value={co}>{co}</option>)}
@@ -725,7 +775,7 @@ export default function RegisterPage() {
 
         {step === "agree" && (
           <div className="space-y-6">
-            <h2 className="font-bold text-sm uppercase tracking-widest text-gray-500">{c.steps.agree}</h2>
+            <h2 className="font-bold text-sm uppercase tracking-widest rtl:tracking-normal text-gray-500">{c.steps.agree}</h2>
             <div className="border border-black/10 rounded-2xl p-5 h-48 overflow-y-auto text-xs text-gray-600 leading-relaxed space-y-3">
               <p className="font-bold text-black">{c.privacyTitle}</p>
               {c.privacyBody.map((line, i) => <p key={i}>{line}</p>)}

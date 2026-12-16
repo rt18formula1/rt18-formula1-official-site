@@ -34,33 +34,33 @@ export default function NewsPageClient({
       <div className="flex-1">
         <header className="bg-white border-b border-black/10 py-10 md:py-20 px-4">
           <div className="max-w-6xl mx-auto">
-            <h1 className="text-4xl md:text-8xl font-black tracking-tighter mb-4 uppercase">News</h1>
+            <h1 className="text-4xl md:text-8xl font-black tracking-tight rtl:tracking-normaler mb-4 uppercase">News</h1>
             <div className="h-2 w-16 md:w-24 bg-black mb-4 md:mb-8" />
             <p className="text-base md:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed">
-              {language === "ja" ? "F1のセッション結果、レース分析、パドックの最新情報をお届けします。" : language === "zh" ? "为您带来 F1 各环节赛果、赛事分析与围场最新动态。" : language === "es" ? "Mantente al día con los últimos resultados de las sesiones de F1, análisis de carreras e historias del paddock." : language === "fr" ? "Restez informé des derniers résultats des sessions de F1, des analyses de course et des histoires du paddock." : language === "de" ? "Bleiben Sie auf dem Laufenden über die neuesten F1-Session-Ergebnisse, Rennanalysen und Geschichten aus dem Fahrerlager." : language === "it" ? "Resta aggiornato sugli ultimi risultati delle sessioni di F1, sulle analisi delle gare e sulle storie dal paddock." : language === "pt" ? "Fique por dentro dos últimos resultados das sessões de F1, das análises das corridas e das histórias do paddock." : language === "nl" ? "Blijf op de hoogte van de laatste F1-sessieresultaten, raceanalyses en verhalen uit de paddock." : language === "ko" ? "최신 F1 세션 결과와 레이스 분석, 패독 소식을 전해 드립니다." : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
+              {language === "ja" ? "F1のセッション結果、レース分析、パドックの最新情報をお届けします。" : language === "zh" ? "为您带来 F1 各环节赛果、赛事分析与围场最新动态。" : language === "es" ? "Mantente al día con los últimos resultados de las sesiones de F1, análisis de carreras e historias del paddock." : language === "fr" ? "Restez informé des derniers résultats des sessions de F1, des analyses de course et des histoires du paddock." : language === "de" ? "Bleiben Sie auf dem Laufenden über die neuesten F1-Session-Ergebnisse, Rennanalysen und Geschichten aus dem Fahrerlager." : language === "it" ? "Resta aggiornato sugli ultimi risultati delle sessioni di F1, sulle analisi delle gare e sulle storie dal paddock." : language === "pt" ? "Fique por dentro dos últimos resultados das sessões de F1, das análises das corridas e das histórias do paddock." : language === "nl" ? "Blijf op de hoogte van de laatste F1-sessieresultaten, raceanalyses en verhalen uit de paddock." : language === "ko" ? "최신 F1 세션 결과와 레이스 분석, 패독 소식을 전해 드립니다." : language === "ar" ? "ابقَ على اطلاع بأحدث نتائج حصص F1 وتحليلات السباقات وأخبار منطقة الصيانة." : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
             </p>
             
             {/* Tab Navigation */}
             <div className="flex border-b border-black/10 mt-8">
               <button
                 onClick={() => setActiveTab("news")}
-                className={`px-6 py-3 text-sm font-black uppercase tracking-widest transition-colors border-b-2 ${
+                className={`px-6 py-3 text-sm font-black uppercase tracking-widest rtl:tracking-normal transition-colors border-b-2 ${
                   activeTab === "news"
                     ? "text-black border-black"
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : language === "es" ? "Últimas noticias" : language === "fr" ? "Dernières actualités" : language === "de" ? "Neueste News" : language === "it" ? "Ultime notizie" : language === "pt" ? "Últimas notícias" : language === "nl" ? "Laatste nieuws" : language === "ko" ? "최신 뉴스" : "Latest News"}</span>{recentNews.length > 0 && <span className="ml-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
+                <span>{language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : language === "es" ? "Últimas noticias" : language === "fr" ? "Dernières actualités" : language === "de" ? "Neueste News" : language === "it" ? "Ultime notizie" : language === "pt" ? "Últimas notícias" : language === "nl" ? "Laatste nieuws" : language === "ko" ? "최신 뉴스" : language === "ar" ? "أحدث الأخبار" : "Latest News"}</span>{recentNews.length > 0 && <span className="ms-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
               </button>
               <button
                 onClick={() => setActiveTab("backnumbers")}
-                className={`px-6 py-3 text-sm font-black uppercase tracking-widest transition-colors border-b-2 ${
+                className={`px-6 py-3 text-sm font-black uppercase tracking-widest rtl:tracking-normal transition-colors border-b-2 ${
                   activeTab === "backnumbers"
                     ? "text-black border-black"
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : language === "es" ? "Números anteriores" : language === "fr" ? "Archives" : language === "de" ? "Archiv" : language === "it" ? "Archivio" : language === "pt" ? "Arquivo" : language === "nl" ? "Archief" : language === "ko" ? "지난 호 모음" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
+                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : language === "es" ? "Números anteriores" : language === "fr" ? "Archives" : language === "de" ? "Archiv" : language === "it" ? "Archivio" : language === "pt" ? "Arquivo" : language === "nl" ? "Archief" : language === "ko" ? "지난 호 모음" : language === "ar" ? "الأعداد السابقة" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ms-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
               </button>
             </div>
           </div>
@@ -70,8 +70,8 @@ export default function NewsPageClient({
           {/* News Tab Content */}
           {activeTab === "news" && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                {language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : language === "es" ? "Últimas novedades" : language === "fr" ? "Dernières nouvelles" : language === "de" ? "Neueste Meldungen" : language === "it" ? "Ultimi aggiornamenti" : language === "pt" ? "Últimas atualizações" : language === "nl" ? "Laatste updates" : language === "ko" ? "최신 소식" : "Latest Updates"} <div className="h-px flex-1 bg-black/5" />
+              <h2 className="text-xs font-black uppercase tracking-[0.3em] rtl:tracking-normal text-gray-400 mb-12 flex items-center gap-4">
+                {language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : language === "es" ? "Últimas novedades" : language === "fr" ? "Dernières nouvelles" : language === "de" ? "Neueste Meldungen" : language === "it" ? "Ultimi aggiornamenti" : language === "pt" ? "Últimas atualizações" : language === "nl" ? "Laatste updates" : language === "ko" ? "최신 소식" : language === "ar" ? "آخر المستجدات" : "Latest Updates"} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 gap-8">
                 {recentNews.length > 0 ? (
@@ -89,21 +89,21 @@ export default function NewsPageClient({
                         )}
                       </div>
                       <div className="flex flex-col justify-center">
-                        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
-                          {new Date(item.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "short", day: "numeric" })}
+                        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest rtl:tracking-normal mb-4">
+                          {new Date(item.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : language === "ar" ? "ar-EG" : "en-US", { year: "numeric", month: "short", day: "numeric" })}
                         </p>
-                        <h3 className="text-xl md:text-4xl font-black mb-3 md:mb-6 group-hover:text-blue-600 transition-colors leading-tight tracking-tight">
+                        <h3 className="text-xl md:text-4xl font-black mb-3 md:mb-6 group-hover:text-blue-600 transition-colors leading-tight tracking-tight rtl:tracking-normal">
                           {language !== "en" ? item.title_ja || item.title_en : item.title_en}
                         </h3>
-                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest group-hover:translate-x-2 transition-transform">
-                          {language === "ja" ? "記事を読む" : language === "zh" ? "阅读文章" : language === "es" ? "Leer artículo" : language === "fr" ? "Lire l’article" : language === "de" ? "Artikel lesen" : language === "it" ? "Leggi l’articolo" : language === "pt" ? "Leia o artigo" : language === "nl" ? "Artikel lezen" : language === "ko" ? "글 읽기" : "Read Article"} <span>→</span>
+                        <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest rtl:tracking-normal group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform">
+                          {language === "ja" ? "記事を読む" : language === "zh" ? "阅读文章" : language === "es" ? "Leer artículo" : language === "fr" ? "Lire l’article" : language === "de" ? "Artikel lesen" : language === "it" ? "Leggi l’articolo" : language === "pt" ? "Leia o artigo" : language === "nl" ? "Artikel lezen" : language === "ko" ? "글 읽기" : language === "ar" ? "قراءة المقال" : "Read Article"} <span>→</span>
                         </div>
                       </div>
                     </Link>
                   ))
                 ) : (
                   <p className="text-center py-20 text-gray-400 font-bold italic">
-                    {language === "ja" ? "最新ニュースが見つかりません" : language === "zh" ? "未找到最新新闻" : language === "es" ? "No se han encontrado noticias recientes" : language === "fr" ? "Aucune actualité récente trouvée" : language === "de" ? "Keine aktuellen News gefunden" : language === "it" ? "Nessuna notizia recente trovata" : language === "pt" ? "Nenhuma notícia recente encontrada" : language === "nl" ? "Geen recent nieuws gevonden" : language === "ko" ? "최근 뉴스를 찾을 수 없습니다" : "No recent news found"}
+                    {language === "ja" ? "最新ニュースが見つかりません" : language === "zh" ? "未找到最新新闻" : language === "es" ? "No se han encontrado noticias recientes" : language === "fr" ? "Aucune actualité récente trouvée" : language === "de" ? "Keine aktuellen News gefunden" : language === "it" ? "Nessuna notizia recente trovata" : language === "pt" ? "Nenhuma notícia recente encontrada" : language === "nl" ? "Geen recent nieuws gevonden" : language === "ko" ? "최근 뉴스를 찾을 수 없습니다" : language === "ar" ? "لم يتم العثور على أخبار حديثة" : "No recent news found"}
                   </p>
                 )}
               </div>
@@ -113,8 +113,8 @@ export default function NewsPageClient({
           {/* Backnumbers Tab Content */}
           {activeTab === "backnumbers" && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : language === "es" ? "Números anteriores" : language === "fr" ? "Archives" : language === "de" ? "Archiv" : language === "it" ? "Archivio" : language === "pt" ? "Arquivo" : language === "nl" ? "Archief" : language === "ko" ? "지난 호 모음" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
+              <h2 className="text-xs font-black uppercase tracking-[0.3em] rtl:tracking-normal text-gray-400 mb-12 flex items-center gap-4">
+                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : language === "es" ? "Números anteriores" : language === "fr" ? "Archives" : language === "de" ? "Archiv" : language === "it" ? "Archivio" : language === "pt" ? "Arquivo" : language === "nl" ? "Archief" : language === "ko" ? "지난 호 모음" : language === "ar" ? "الأعداد السابقة" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ms-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
                 {rootAlbums.map((album) => (
@@ -147,7 +147,7 @@ export default function NewsPageClient({
               </div>
               {rootAlbums.length === 0 && (
                 <p className="text-center py-20 text-gray-400 font-bold italic">
-                  {language === "ja" ? "バックナンバーが見つかりません" : language === "zh" ? "未找到往期合集" : language === "es" ? "No se han encontrado números anteriores" : language === "fr" ? "Aucune archive trouvée" : language === "de" ? "Kein Archiv gefunden" : language === "it" ? "Nessun archivio trovato" : language === "pt" ? "Nenhum arquivo encontrado" : language === "nl" ? "Geen archief gevonden" : language === "ko" ? "지난 호 모음을 찾을 수 없습니다" : "No backnumbers found"}
+                  {language === "ja" ? "バックナンバーが見つかりません" : language === "zh" ? "未找到往期合集" : language === "es" ? "No se han encontrado números anteriores" : language === "fr" ? "Aucune archive trouvée" : language === "de" ? "Kein Archiv gefunden" : language === "it" ? "Nessun archivio trovato" : language === "pt" ? "Nenhum arquivo encontrado" : language === "nl" ? "Geen archief gevonden" : language === "ko" ? "지난 호 모음을 찾을 수 없습니다" : language === "ar" ? "لم يتم العثور على أعداد سابقة" : "No backnumbers found"}
                 </p>
               )}
             </section>

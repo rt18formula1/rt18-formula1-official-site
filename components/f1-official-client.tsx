@@ -43,7 +43,7 @@ export default function F1OfficialClient() {
       } catch (err) {
         console.error('Error fetching F1 Official race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : language === "zh" ? '获取数据失败：' : language === "es" ? "Error al obtener los datos: " : language === "fr" ? "Erreur lors de la récupération des données : " : language === "de" ? "Fehler beim Laden der Daten: " : language === "it" ? "Errore durante il caricamento dei dati: " : language === "pt" ? "Erro ao carregar os dados: " : language === "nl" ? "Fout bij het laden van gegevens: " : language === "ko" ? "데이터를 불러오지 못했습니다: " : 'Failed to fetch data: '}${errorMessage}`);
+        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : language === "zh" ? '获取数据失败：' : language === "es" ? "Error al obtener los datos: " : language === "fr" ? "Erreur lors de la récupération des données : " : language === "de" ? "Fehler beim Laden der Daten: " : language === "it" ? "Errore durante il caricamento dei dati: " : language === "pt" ? "Erro ao carregar os dados: " : language === "nl" ? "Fout bij het laden van gegevens: " : language === "ko" ? "데이터를 불러오지 못했습니다: " : language === "ar" ? "فشل تحميل البيانات: " : 'Failed to fetch data: '}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -60,7 +60,7 @@ export default function F1OfficialClient() {
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : 'en-US', {
+      return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : language === "pt" ? "pt-BR" : language === "nl" ? "nl-NL" : language === "ko" ? "ko-KR" : language === "ar" ? "ar-EG" : 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -73,13 +73,13 @@ export default function F1OfficialClient() {
   const getRaceStatus = (race: F1OfficialRace) => {
     if (race.results && race.results.length > 0) {
       return {
-        status: language === 'ja' ? '完了' : language === "zh" ? '已完成' : language === "es" ? "Completado" : language === "fr" ? "Terminée" : language === "de" ? "Abgeschlossen" : language === "it" ? "Completato" : language === "pt" ? "Concluído" : language === "nl" ? "Voltooid" : language === "ko" ? "완료" : 'Completed',
+        status: language === 'ja' ? '完了' : language === "zh" ? '已完成' : language === "es" ? "Completado" : language === "fr" ? "Terminée" : language === "de" ? "Abgeschlossen" : language === "it" ? "Completato" : language === "pt" ? "Concluído" : language === "nl" ? "Voltooid" : language === "ko" ? "완료" : language === "ar" ? "مكتمل" : 'Completed',
         color: 'text-green-600',
         icon: '✓'
       };
     } else {
       return {
-        status: language === 'ja' ? '予定' : language === "zh" ? '已排定' : language === "es" ? "Programado" : language === "fr" ? "Programmé" : language === "de" ? "Geplant" : language === "it" ? "Programmata" : language === "pt" ? "Programada" : language === "nl" ? "Gepland" : language === "ko" ? "예정" : 'Scheduled',
+        status: language === 'ja' ? '予定' : language === "zh" ? '已排定' : language === "es" ? "Programado" : language === "fr" ? "Programmé" : language === "de" ? "Geplant" : language === "it" ? "Programmata" : language === "pt" ? "Programada" : language === "nl" ? "Gepland" : language === "ko" ? "예정" : language === "ar" ? "مجدول" : 'Scheduled',
         color: 'text-blue-600',
         icon: '○'
       };
@@ -94,7 +94,7 @@ export default function F1OfficialClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {language === 'ja' ? 'F1公式サイトデータを読み込み中...' : language === "zh" ? '正在加载 F1 官方网站数据...' : language === "es" ? "Cargando datos oficiales de F1..." : language === "fr" ? "Chargement des données officielles de la F1..." : language === "de" ? "Offizielle F1-Daten werden geladen..." : language === "it" ? "Caricamento dei dati ufficiali F1..." : language === "pt" ? "Carregando dados oficiais da F1..." : language === "nl" ? "Officiële F1-gegevens laden..." : language === "ko" ? "F1 공식 데이터를 불러오는 중..." : 'Loading F1 Official data...'}
+              {language === 'ja' ? 'F1公式サイトデータを読み込み中...' : language === "zh" ? '正在加载 F1 官方网站数据...' : language === "es" ? "Cargando datos oficiales de F1..." : language === "fr" ? "Chargement des données officielles de la F1..." : language === "de" ? "Offizielle F1-Daten werden geladen..." : language === "it" ? "Caricamento dei dati ufficiali F1..." : language === "pt" ? "Carregando dados oficiais da F1..." : language === "nl" ? "Officiële F1-gegevens laden..." : language === "ko" ? "F1 공식 데이터를 불러오는 중..." : language === "ar" ? "جارٍ تحميل بيانات F1 الرسمية..." : 'Loading F1 Official data...'}
             </p>
           </div>
         </main>
@@ -113,14 +113,14 @@ export default function F1OfficialClient() {
             <p className="text-sm text-gray-600 mb-4">
               {language === 'ja' 
                 ? 'F1公式サイトデータを表示しています。安定性のため静的データを使用しています。' : language === "zh" ? '正在显示 F1 官方网站数据。为保证稳定性，使用静态数据。'
-                : language === "es" ? "Mostrando datos del sitio web oficial de F1. Se usan datos estáticos para mayor estabilidad." : language === "fr" ? "Affichage des données du site officiel de la F1. Des données statiques sont utilisées pour plus de stabilité." : language === "de" ? "Es werden Daten der offiziellen F1-Website angezeigt. Für mehr Stabilität werden statische Daten verwendet." : language === "it" ? "Vengono mostrati i dati del sito ufficiale della F1. Per maggiore stabilità vengono utilizzati dati statici." : language === "pt" ? "São exibidos os dados do site oficial da F1. Para maior estabilidade, são usados dados estáticos." : language === "nl" ? "Gegevens van de officiële F1-website worden getoond. Voor stabiliteit worden statische gegevens gebruikt." : language === "ko" ? "F1 공식 웹사이트 데이터를 표시하고 있습니다. 안정성을 위해 정적 데이터를 사용합니다." : 'Displaying F1 Official website data. Using static data for stability.'
+                : language === "es" ? "Mostrando datos del sitio web oficial de F1. Se usan datos estáticos para mayor estabilidad." : language === "fr" ? "Affichage des données du site officiel de la F1. Des données statiques sont utilisées pour plus de stabilité." : language === "de" ? "Es werden Daten der offiziellen F1-Website angezeigt. Für mehr Stabilität werden statische Daten verwendet." : language === "it" ? "Vengono mostrati i dati del sito ufficiale della F1. Per maggiore stabilità vengono utilizzati dati statici." : language === "pt" ? "São exibidos os dados do site oficial da F1. Para maior estabilidade, são usados dados estáticos." : language === "nl" ? "Gegevens van de officiële F1-website worden getoond. Voor stabiliteit worden statische gegevens gebruikt." : language === "ko" ? "F1 공식 웹사이트 데이터를 표시하고 있습니다. 안정성을 위해 정적 데이터를 사용합니다." : language === "ar" ? "يتم عرض بيانات موقع F1 الرسمي. تُستخدم بيانات ثابتة لضمان الاستقرار." : 'Displaying F1 Official website data. Using static data for stability.'
               }
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : language === "it" ? "Ricarica" : language === "pt" ? "Recarregar" : language === "nl" ? "Opnieuw laden" : language === "ko" ? "다시 불러오기" : 'Reload'}
+              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : language === "it" ? "Ricarica" : language === "pt" ? "Recarregar" : language === "nl" ? "Opnieuw laden" : language === "ko" ? "다시 불러오기" : language === "ar" ? "إعادة التحميل" : 'Reload'}
             </button>
           </div>
         </main>
@@ -142,7 +142,7 @@ export default function F1OfficialClient() {
             <p className="text-gray-600 text-base md:text-lg">
               {language === 'ja' 
                 ? 'Formula 1公式サイトから取得した最新データ、レース情報、結果' : language === "zh" ? '来自 Formula 1 官方网站的最新数据、赛事信息与结果'
-                : language === "es" ? "Datos recientes de Fórmula 1, información de carreras y resultados del sitio web oficial de F1" : language === "fr" ? "Données récentes de Formule 1, informations sur les courses et résultats du site officiel de la F1" : language === "de" ? "Aktuelle Formel-1-Daten, Renninformationen und Ergebnisse von der offiziellen F1-Website" : language === "it" ? "Dati attuali di Formula 1, informazioni sulle gare e risultati dal sito ufficiale della F1" : language === "pt" ? "Dados atuais de Fórmula 1, informações sobre corridas e resultados do site oficial da F1" : language === "nl" ? "Actuele Formule 1-gegevens, race-informatie en resultaten van de officiële F1-website" : language === "ko" ? "F1 공식 웹사이트의 최신 포뮬러 1 데이터, 레이스 정보와 결과" : 'Latest Formula 1 data, race information, and results from official F1 website'
+                : language === "es" ? "Datos recientes de Fórmula 1, información de carreras y resultados del sitio web oficial de F1" : language === "fr" ? "Données récentes de Formule 1, informations sur les courses et résultats du site officiel de la F1" : language === "de" ? "Aktuelle Formel-1-Daten, Renninformationen und Ergebnisse von der offiziellen F1-Website" : language === "it" ? "Dati attuali di Formula 1, informazioni sulle gare e risultati dal sito ufficiale della F1" : language === "pt" ? "Dados atuais de Fórmula 1, informações sobre corridas e resultados do site oficial da F1" : language === "nl" ? "Actuele Formule 1-gegevens, race-informatie en resultaten van de officiële F1-website" : language === "ko" ? "F1 공식 웹사이트의 최신 포뮬러 1 데이터, 레이스 정보와 결과" : language === "ar" ? "أحدث بيانات الفورمولا 1 ومعلومات السباقات والنتائج من موقع F1 الرسمي" : 'Latest Formula 1 data, race information, and results from official F1 website'
               }
             </p>
           </div>
@@ -162,11 +162,11 @@ export default function F1OfficialClient() {
 
           {/* タブナビゲーション */}
           <div className="border-b border-black/10 mb-6">
-            <div className="flex space-x-8">
+            <div className="flex space-x-8 rtl:space-x-reverse">
               {[
-                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : language === "zh" ? '赛程' : language === "es" ? "Calendario" : language === "fr" ? "Calendrier" : language === "de" ? "Kalender" : language === "it" ? "Calendario" : language === "pt" ? "Calendário" : language === "nl" ? "Kalender" : language === "ko" ? "일정" : 'Schedule' },
-                { id: 'race', label: language === 'ja' ? 'レース詳細' : language === "zh" ? '赛事详情' : language === "es" ? "Detalles de la carrera" : language === "fr" ? "Détails de la course" : language === "de" ? "Renndetails" : language === "it" ? "Dettagli della gara" : language === "pt" ? "Detalhes da corrida" : language === "nl" ? "Racedetails" : language === "ko" ? "레이스 상세" : 'Race Details' },
-                { id: 'results', label: language === 'ja' ? '結果' : language === "zh" ? '结果' : language === "es" ? "Resultados" : language === "fr" ? "Résultats" : language === "de" ? "Ergebnisse" : language === "it" ? "Risultati" : language === "pt" ? "Resultados" : language === "nl" ? "Resultaten" : language === "ko" ? "결과" : 'Results' },
+                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : language === "zh" ? '赛程' : language === "es" ? "Calendario" : language === "fr" ? "Calendrier" : language === "de" ? "Kalender" : language === "it" ? "Calendario" : language === "pt" ? "Calendário" : language === "nl" ? "Kalender" : language === "ko" ? "일정" : language === "ar" ? "الجدول" : 'Schedule' },
+                { id: 'race', label: language === 'ja' ? 'レース詳細' : language === "zh" ? '赛事详情' : language === "es" ? "Detalles de la carrera" : language === "fr" ? "Détails de la course" : language === "de" ? "Renndetails" : language === "it" ? "Dettagli della gara" : language === "pt" ? "Detalhes da corrida" : language === "nl" ? "Racedetails" : language === "ko" ? "레이스 상세" : language === "ar" ? "تفاصيل السباق" : 'Race Details' },
+                { id: 'results', label: language === 'ja' ? '結果' : language === "zh" ? '结果' : language === "es" ? "Resultados" : language === "fr" ? "Résultats" : language === "de" ? "Ergebnisse" : language === "it" ? "Risultati" : language === "pt" ? "Resultados" : language === "nl" ? "Resultaten" : language === "ko" ? "결과" : language === "ar" ? "النتائج" : 'Results' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -188,7 +188,7 @@ export default function F1OfficialClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : language === "zh" ? 'F1 赛季赛程' : language === "es" ? "Calendario de la temporada de F1" : language === "fr" ? "Calendrier de la saison de F1" : language === "de" ? "F1-Saisonkalender" : language === "it" ? "Calendario della stagione di F1" : language === "pt" ? "Calendário da temporada de F1" : language === "nl" ? "F1-seizoenskalender" : language === "ko" ? "F1 시즌 일정" : 'F1 Season Schedule'}
+                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : language === "zh" ? 'F1 赛季赛程' : language === "es" ? "Calendario de la temporada de F1" : language === "fr" ? "Calendrier de la saison de F1" : language === "de" ? "F1-Saisonkalender" : language === "it" ? "Calendario della stagione di F1" : language === "pt" ? "Calendário da temporada de F1" : language === "nl" ? "F1-seizoenskalender" : language === "ko" ? "F1 시즌 일정" : language === "ar" ? "جدول موسم F1" : 'F1 Season Schedule'}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => {
@@ -201,7 +201,7 @@ export default function F1OfficialClient() {
                     >
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                         <div className="flex-1">
-                          <div className="flex items-center space-x-3 mb-2">
+                          <div className="flex items-center space-x-3 rtl:space-x-reverse mb-2">
                             <span className={`text-lg font-black ${raceStatus.color}`}>
                               {raceStatus.icon}
                             </span>
@@ -215,12 +215,12 @@ export default function F1OfficialClient() {
                           </p>
                           {race.results && race.results.length > 0 && (
                             <p className="text-sm text-gray-500">
-                              {language === 'ja' ? '優勝: ' : language === "zh" ? '冠军：' : language === "es" ? "Ganador: " : language === "fr" ? "Vainqueur : " : language === "de" ? "Sieger: " : language === "it" ? "Vincitore: " : language === "pt" ? "Vencedor: " : language === "nl" ? "Winnaar: " : language === "ko" ? "우승자: " : 'Winner: '}
+                              {language === 'ja' ? '優勝: ' : language === "zh" ? '冠军：' : language === "es" ? "Ganador: " : language === "fr" ? "Vainqueur : " : language === "de" ? "Sieger: " : language === "it" ? "Vincitore: " : language === "pt" ? "Vencedor: " : language === "nl" ? "Winnaar: " : language === "ko" ? "우승자: " : language === "ar" ? "الفائز: " : 'Winner: '}
                               {race.results[0].name} ({race.results[0].code})
                             </p>
                           )}
                         </div>
-                        <div className="mt-2 md:mt-0 text-right">
+                        <div className="mt-2 md:mt-0 text-end">
                           <p className="text-sm text-gray-500">
                             Round {race.round}
                           </p>
@@ -254,30 +254,30 @@ export default function F1OfficialClient() {
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 text-sm underline"
                   >
-                    {language === 'ja' ? '公式サイトで見る' : language === "zh" ? '在官方网站查看' : language === "es" ? "Ver en el sitio oficial" : language === "fr" ? "Voir sur le site officiel" : language === "de" ? "Auf der offiziellen Website ansehen" : language === "it" ? "Vedi sul sito ufficiale" : language === "pt" ? "Ver no site oficial" : language === "nl" ? "Bekijken op officiële site" : language === "ko" ? "공식 사이트에서 보기" : 'View on Official Site'}
+                    {language === 'ja' ? '公式サイトで見る' : language === "zh" ? '在官方网站查看' : language === "es" ? "Ver en el sitio oficial" : language === "fr" ? "Voir sur le site officiel" : language === "de" ? "Auf der offiziellen Website ansehen" : language === "it" ? "Vedi sul sito ufficiale" : language === "pt" ? "Ver no site oficial" : language === "nl" ? "Bekijken op officiële site" : language === "ko" ? "공식 사이트에서 보기" : language === "ar" ? "عرض في الموقع الرسمي" : 'View on Official Site'}
                   </a>
                 </div>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {language === 'ja' ? 'レース情報' : language === "zh" ? '赛事信息' : language === "es" ? "Información de la carrera" : language === "fr" ? "Informations sur la course" : language === "de" ? "Renninformationen" : language === "it" ? "Informazioni sulla gara" : language === "pt" ? "Informações da corrida" : language === "nl" ? "Race-informatie" : language === "ko" ? "레이스 정보" : 'Race Information'}
+                  {language === 'ja' ? 'レース情報' : language === "zh" ? '赛事信息' : language === "es" ? "Información de la carrera" : language === "fr" ? "Informations sur la course" : language === "de" ? "Renninformationen" : language === "it" ? "Informazioni sulla gara" : language === "pt" ? "Informações da corrida" : language === "nl" ? "Race-informatie" : language === "ko" ? "레이스 정보" : language === "ar" ? "معلومات السباق" : 'Race Information'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '開催日' : language === "zh" ? '比赛日期' : language === "es" ? "Fecha" : language === "fr" ? "Date" : language === "de" ? "Datum" : language === "it" ? "Data" : language === "pt" ? "Data" : language === "nl" ? "Datum" : language === "ko" ? "날짜" : 'Date'}</p>
+                    <p className="font-medium">{language === 'ja' ? '開催日' : language === "zh" ? '比赛日期' : language === "es" ? "Fecha" : language === "fr" ? "Date" : language === "de" ? "Datum" : language === "it" ? "Data" : language === "pt" ? "Data" : language === "nl" ? "Datum" : language === "ko" ? "날짜" : language === "ar" ? "التاريخ" : 'Date'}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '場所' : language === "zh" ? '地点' : language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : language === "pt" ? "Local" : language === "nl" ? "Locatie" : language === "ko" ? "장소" : 'Location'}</p>
+                    <p className="font-medium">{language === 'ja' ? '場所' : language === "zh" ? '地点' : language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : language === "pt" ? "Local" : language === "nl" ? "Locatie" : language === "ko" ? "장소" : language === "ar" ? "المكان" : 'Location'}</p>
                     <p className="text-gray-600">{selectedRace.location}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '国' : language === "zh" ? '国家' : language === "es" ? "País" : language === "fr" ? "Pays" : language === "de" ? "Land" : language === "it" ? "Paese" : language === "pt" ? "País" : language === "nl" ? "Land" : language === "ko" ? "국가" : 'Country'}</p>
+                    <p className="font-medium">{language === 'ja' ? '国' : language === "zh" ? '国家' : language === "es" ? "País" : language === "fr" ? "Pays" : language === "de" ? "Land" : language === "it" ? "Paese" : language === "pt" ? "País" : language === "nl" ? "Land" : language === "ko" ? "국가" : language === "ar" ? "الدولة" : 'Country'}</p>
                     <p className="text-gray-600">{selectedRace.country}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'ラウンド' : language === "zh" ? '分站' : language === "es" ? "Ronda" : language === "fr" ? "Manche" : language === "de" ? "Runde" : language === "it" ? "Round" : language === "pt" ? "Etapa" : language === "nl" ? "Ronde" : language === "ko" ? "라운드" : 'Round'}</p>
+                    <p className="font-medium">{language === 'ja' ? 'ラウンド' : language === "zh" ? '分站' : language === "es" ? "Ronda" : language === "fr" ? "Manche" : language === "de" ? "Runde" : language === "it" ? "Round" : language === "pt" ? "Etapa" : language === "nl" ? "Ronde" : language === "ko" ? "라운드" : language === "ar" ? "الجولة" : 'Round'}</p>
                     <p className="text-gray-600">{selectedRace.round}</p>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export default function F1OfficialClient() {
           {activeTab === 'results' && selectedRace && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? 'レース結果' : language === "zh" ? '比赛结果' : language === "es" ? "Resultados de la carrera" : language === "fr" ? "Résultats de la course" : language === "de" ? "Rennergebnisse" : language === "it" ? "Risultati della gara" : language === "pt" ? "Resultados da corrida" : language === "nl" ? "Raceresultaten" : language === "ko" ? "레이스 결과" : 'Race Results'}
+                {language === 'ja' ? 'レース結果' : language === "zh" ? '比赛结果' : language === "es" ? "Resultados de la carrera" : language === "fr" ? "Résultats de la course" : language === "de" ? "Rennergebnisse" : language === "it" ? "Risultati della gara" : language === "pt" ? "Resultados da corrida" : language === "nl" ? "Raceresultaten" : language === "ko" ? "레이스 결과" : language === "ar" ? "نتائج السباق" : 'Race Results'}
               </h2>
               
               {selectedRace.results && selectedRace.results.length > 0 ? (
@@ -297,7 +297,7 @@ export default function F1OfficialClient() {
                   {/* 表彰台 */}
                   <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-lg">
                     <h3 className="font-black text-lg mb-4">
-                      {language === 'ja' ? '表彰台' : language === "zh" ? '领奖台' : language === "es" ? "Podio" : language === "fr" ? "Podium" : language === "de" ? "Podium" : language === "it" ? "Podio" : language === "pt" ? "Pódio" : language === "nl" ? "Podium" : language === "ko" ? "포디움" : 'Podium'}
+                      {language === 'ja' ? '表彰台' : language === "zh" ? '领奖台' : language === "es" ? "Podio" : language === "fr" ? "Podium" : language === "de" ? "Podium" : language === "it" ? "Podio" : language === "pt" ? "Pódio" : language === "nl" ? "Podium" : language === "ko" ? "포디움" : language === "ar" ? "منصة التتويج" : 'Podium'}
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* 1位 */}
@@ -339,17 +339,17 @@ export default function F1OfficialClient() {
                   {/* 完全な結果リスト */}
                   <div className="bg-gray-50 p-6 rounded-lg">
                     <h3 className="font-black text-lg mb-4">
-                      {language === 'ja' ? '完全な結果' : language === "zh" ? '完整结果' : language === "es" ? "Resultados completos" : language === "fr" ? "Résultats complets" : language === "de" ? "Vollständige Ergebnisse" : language === "it" ? "Risultati completi" : language === "pt" ? "Resultados completos" : language === "nl" ? "Volledige resultaten" : language === "ko" ? "전체 결과" : 'Full Results'}
+                      {language === 'ja' ? '完全な結果' : language === "zh" ? '完整结果' : language === "es" ? "Resultados completos" : language === "fr" ? "Résultats complets" : language === "de" ? "Vollständige Ergebnisse" : language === "it" ? "Risultati completi" : language === "pt" ? "Resultados completos" : language === "nl" ? "Volledige resultaten" : language === "ko" ? "전체 결과" : language === "ar" ? "النتائج الكاملة" : 'Full Results'}
                     </h3>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="border-b border-gray-200">
-                            <th className="text-left py-2 px-3">Pos</th>
-                            <th className="text-left py-2 px-3">Driver</th>
-                            <th className="text-left py-2 px-3">Team</th>
-                            <th className="text-left py-2 px-3">Time</th>
-                            <th className="text-left py-2 px-3">Points</th>
+                            <th className="text-start py-2 px-3">Pos</th>
+                            <th className="text-start py-2 px-3">Driver</th>
+                            <th className="text-start py-2 px-3">Team</th>
+                            <th className="text-start py-2 px-3">Time</th>
+                            <th className="text-start py-2 px-3">Points</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -357,7 +357,7 @@ export default function F1OfficialClient() {
                             <tr key={result.position} className="border-b border-gray-100 hover:bg-gray-100">
                               <td className="py-2 px-3 font-medium">{result.position}</td>
                               <td className="py-2 px-3">
-                                <div className="flex items-center space-x-2">
+                                <div className="flex items-center space-x-2 rtl:space-x-reverse">
                                   <span className="font-medium">{result.name}</span>
                                   <span className="text-gray-500 text-xs">({result.code})</span>
                                 </div>
@@ -375,7 +375,7 @@ export default function F1OfficialClient() {
               ) : (
                 <div className="text-center py-8">
                   <p className="text-gray-500">
-                    {language === 'ja' ? 'このレースはまだ開催されていません' : language === "zh" ? '这场比赛尚未举行' : language === "es" ? "Esta carrera aún no se ha celebrado" : language === "fr" ? "Cette course n’a pas encore eu lieu" : language === "de" ? "Dieses Rennen hat noch nicht stattgefunden" : language === "it" ? "Questa gara non si è ancora svolta" : language === "pt" ? "Esta corrida ainda não aconteceu" : language === "nl" ? "Deze race is nog niet verreden" : language === "ko" ? "이 레이스는 아직 열리지 않았습니다" : 'This race has not been held yet'}
+                    {language === 'ja' ? 'このレースはまだ開催されていません' : language === "zh" ? '这场比赛尚未举行' : language === "es" ? "Esta carrera aún no se ha celebrado" : language === "fr" ? "Cette course n’a pas encore eu lieu" : language === "de" ? "Dieses Rennen hat noch nicht stattgefunden" : language === "it" ? "Questa gara non si è ancora svolta" : language === "pt" ? "Esta corrida ainda não aconteceu" : language === "nl" ? "Deze race is nog niet verreden" : language === "ko" ? "이 레이스는 아직 열리지 않았습니다" : language === "ar" ? "لم يُقم هذا السباق بعد" : 'This race has not been held yet'}
                   </p>
                 </div>
               )}

@@ -217,6 +217,27 @@ const t = {
     backToShop: "숍으로 돌아가기",
     newRequest: "새 신청 보내기",
   },
+  ar: {
+    back: "العودة إلى المتجر",
+    title: "طلب رسمة",
+    subtitle: "رسمة F1 أصلية مخصصة",
+    howTitle: "كيفية سير العملية",
+    steps: ["التقديم","المراجعة","الميزانية","الموافقة","العقد","التنفيذ","التحقق","الدفع","التسليم"],
+    loginPrompt: "يرجى تسجيل الدخول لتقديم طلب رسمة.",
+    loginBtn: "تسجيل الدخول والمتابعة",
+    detailLabel: "تفاصيل الطلب *",
+    detailPlaceholder: "اكتب تفاصيل طلبك، مثل السائق أو السباق أو الأسلوب.",
+    budgetLabel: "الميزانية (بالين الياباني)",
+    budgetNote: "اختياري",
+    budgetPlaceholder: "مثال: 5000",
+    submit: "إرسال الطلب",
+    submitting: "جارٍ الإرسال...",
+    successTitle: "تم إرسال طلبك!",
+    successBody: "شكرًا لتقديم طلبك. سنراجعه ونتواصل معك خلال بضعة أيام.",
+    mypage: "عرض صفحتي",
+    backToShop: "العودة إلى المتجر",
+    newRequest: "إرسال طلب جديد",
+  },
 };
 
 export default function CommissionPage() {
@@ -245,7 +266,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : lang === "ko" ? "의뢰 내용을 적어 주세요" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : lang === "ko" ? "의뢰 내용을 적어 주세요" : lang === "ar" ? "يرجى وصف طلبك" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({
@@ -289,15 +310,15 @@ export default function CommissionPage() {
         <LanguageSwitcher />
       </div>
       <div className="mb-10 mt-4">
-        <h1 className="text-3xl font-black tracking-tighter mb-2">{c.title}</h1>
+        <h1 className="text-3xl font-black tracking-tight rtl:tracking-normaler mb-2">{c.title}</h1>
         <p className="text-gray-500 text-sm">{c.subtitle}</p>
       </div>
       <div className="bg-gray-50 rounded-2xl p-6 mb-8">
-        <h2 className="font-black text-xs uppercase tracking-widest text-gray-400 mb-4">{c.howTitle}</h2>
+        <h2 className="font-black text-xs uppercase tracking-widest rtl:tracking-normal text-gray-400 mb-4">{c.howTitle}</h2>
         <div className="flex flex-wrap gap-2">
           {c.steps.map((s, i) => (
             <div key={i} className="flex items-center gap-1">
-              {i > 0 && <span className="text-gray-300 text-xs">&#8594;</span>}
+              {i > 0 && <span className="text-gray-300 text-xs inline-block rtl:-scale-x-100">&#8594;</span>}
               <span className={`px-2 py-1 rounded-full text-xs font-bold ${i === 0 ? "bg-black text-white" : "bg-white border border-black/10 text-gray-500"}`}>{s}</span>
             </div>
           ))}
@@ -311,13 +332,13 @@ export default function CommissionPage() {
       ) : (
         <div className="space-y-6">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">{c.detailLabel}</label>
+            <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-3">{c.detailLabel}</label>
             <textarea value={detail} onChange={(e) => setDetail(e.target.value)} rows={6}
               className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black resize-none"
               placeholder={c.detailPlaceholder} />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
+            <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-3">
               {c.budgetLabel} <span className="normal-case font-normal text-gray-400">- {c.budgetNote}</span>
             </label>
             <input type="number" value={budget} onChange={(e) => setBudget(e.target.value)}

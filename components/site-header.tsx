@@ -21,7 +21,7 @@ export function SiteHeader() {
     { href: localize("/portfolio"),   label: t("navPortfolio") },
     { href: localize("/calendar"),    label: t("navCalendar") },
     { href: localize("/f1-database"), label: "F1 DB" },
-    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : language === "zh" ? "商店" : language === "es" ? "Tienda" : language === "fr" ? "Boutique" : language === "de" ? "Shop" : language === "it" ? "Negozio" : language === "pt" ? "Loja" : language === "nl" ? "Winkel" : language === "ko" ? "숍" : "Shop" },
+    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : language === "zh" ? "商店" : language === "es" ? "Tienda" : language === "fr" ? "Boutique" : language === "de" ? "Shop" : language === "it" ? "Negozio" : language === "pt" ? "Loja" : language === "nl" ? "Winkel" : language === "ko" ? "숍" : language === "ar" ? "المتجر" : "Shop" },
     { href: localize("/#profile"),    label: t("navProfile") },
     { href: localize("/#request"),    label: t("navRequest") },
     { href: localize("/#contact"),    label: t("navContact") },
@@ -64,7 +64,7 @@ export function SiteHeader() {
                 className="py-4 text-lg font-black border-b border-black/5 hover:text-blue-600 transition-colors flex items-center justify-between"
               >
                 {link.label}
-                <span className="text-gray-300 text-sm">&#8594;</span>
+                <span className="text-gray-300 text-sm inline-block rtl:-scale-x-100">&#8594;</span>
               </Link>
             ))}
             <Link
