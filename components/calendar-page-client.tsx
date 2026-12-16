@@ -16,8 +16,12 @@ import {
   addMonths, 
   subMonths 
 } from "date-fns";
+import { ja as jaLocale, enUS } from "date-fns/locale";
+import { useLanguage } from "@/components/providers/language-provider";
 
 export default function CalendarPageClient({ initialEvents }: { initialEvents: DbEvent[] }) {
+  const { language } = useLanguage();
+  const ja = language === "ja";
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<DbEvent | null>(null);
 
@@ -45,14 +49,14 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
         <header className="mb-6 md:mb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-6 md:mb-8">
             <div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">Calendar</h1>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">{ja ? "カレンダー" : "Calendar"}</h1>
             </div>
             <div className="flex flex-wrap gap-4">
               <a
                 href="/api/calendar/export"
                 className="px-6 py-3 bg-black text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl"
               >
-                Sync to My Calendar (iCal)
+                {ja ? "自分のカレンダーに同期 (iCal)" : "Sync to My Calendar (iCal)"}
               </a>
             </div>
           </div>
@@ -61,7 +65,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
         <div className="bg-white border border-black/10 rounded-2xl md:rounded-[32px] overflow-hidden shadow-2xl">
           <div className="p-4 md:p-8 border-b border-black/10 flex items-center justify-between bg-gray-50/50">
             <h2 className="text-xl md:text-3xl font-black tracking-tighter uppercase">
-              {format(currentDate, "MMMM yyyy")}
+              {format(currentDate, ja ? "yyyy年 M月" : "MMMM yyyy", { locale: ja ? jaLocale : enUS })}
             </h2>
             <div className="flex gap-2">
               <button onClick={prevMonth} className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-black/10 hover:bg-black hover:text-white transition-all font-bold">←</button>
@@ -70,7 +74,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
           </div>
 
           <div className="grid grid-cols-7 border-b border-black/10 bg-white">
-            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+            {(ja ? ["日", "月", "火", "水", "木", "金", "土"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]).map((day) => (
               <div key={day} className="py-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{day}</div>
             ))}
           </div>
@@ -142,9 +146,9 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                   <div className="flex items-start gap-5">
                     <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📅</div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Date & Time</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{ja ? "日時" : "Date & Time"}</p>
                       <p className="font-bold text-lg">
-                        {format(new Date(selectedEvent.start_time), "MMMM d, yyyy @ HH:mm")}
+                        {format(new Date(selectedEvent.start_time), ja ? "yyyy年M月d日 HH:mm" : "MMMM d, yyyy @ HH:mm", { locale: ja ? jaLocale : enUS })}
                       </p>
                     </div>
                   </div>
@@ -153,7 +157,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                     <div className="flex items-start gap-5">
                       <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📍</div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Location</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{ja ? "場所" : "Location"}</p>
                         <p className="font-bold text-lg">{selectedEvent.location}</p>
                       </div>
                     </div>
@@ -161,7 +165,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
 
                   {selectedEvent.description && (
                     <div className="pt-8 border-t border-black/5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Details</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{ja ? "詳細" : "Details"}</p>
                       <div className="text-sm text-gray-600 leading-relaxed font-medium whitespace-pre-wrap break-words">
                         {selectedEvent.description}
                       </div>

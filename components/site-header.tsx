@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function SiteHeader() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t, localize} = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -15,22 +15,22 @@ export function SiteHeader() {
   const closeMenu = () => setMenuOpen(false);
 
   const navLinks = [
-    { href: "/#top",        label: t("navHome") },
-    { href: "/news",        label: t("navNews") },
-    { href: "/portfolio",   label: t("navPortfolio") },
-    { href: "/calendar",    label: t("navCalendar") },
-    { href: "/f1-database", label: "F1 DB" },
-    { href: "/shop",        label: language === "ja" ? "ショップ" : "Shop" },
-    { href: "/#profile",    label: t("navProfile") },
-    { href: "/#request",    label: t("navRequest") },
-    { href: "/#contact",    label: t("navContact") },
+    { href: localize("/#top"),        label: t("navHome") },
+    { href: localize("/news"),        label: t("navNews") },
+    { href: localize("/portfolio"),   label: t("navPortfolio") },
+    { href: localize("/calendar"),    label: t("navCalendar") },
+    { href: localize("/f1-database"), label: "F1 DB" },
+    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : "Shop" },
+    { href: localize("/#profile"),    label: t("navProfile") },
+    { href: localize("/#request"),    label: t("navRequest") },
+    { href: localize("/#contact"),    label: t("navContact") },
   ];
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-black/10">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/#top" className="flex items-center gap-2 shrink-0">
+        <Link href={localize("/#top")} className="flex items-center gap-2 shrink-0">
           <img src="/logo.png" alt="rt18_formula1" className="h-10 w-auto" />
         </Link>
 
@@ -73,7 +73,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="/admin"
+              href={localize("/admin")}
               onClick={closeMenu}
               className="py-3 text-sm font-bold text-gray-400 hover:text-black transition-colors mt-4"
             >

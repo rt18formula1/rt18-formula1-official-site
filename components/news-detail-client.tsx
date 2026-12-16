@@ -16,10 +16,10 @@ export default function NewsDetailClient({
 }: { 
   newsItem: DbNews;
   embeddedPortfolio?: DbPortfolio[];
-  prev?: { id: string; title_en: string } | null;
-  next?: { id: string; title_en: string } | null;
+  prev?: { id: string; title_en: string; title_ja?: string } | null;
+  next?: { id: string; title_en: string; title_ja?: string } | null;
 }) {
-  const { language } = useLanguage();
+  const { language, localize} = useLanguage();
 
   if (!newsItem) {
     return (
@@ -27,9 +27,9 @@ export default function NewsDetailClient({
         <SiteHeader />
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">News not found</h1>
-            <Link href="/news" className="underline">
-              Back to News
+            <h1 className="text-2xl font-bold mb-4">{language === "ja" ? "ニュースが見つかりません" : "News not found"}</h1>
+            <Link href={localize("/news")} className="underline">
+              {language === "ja" ? "ニュース一覧に戻る" : "Back to News"}
             </Link>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function NewsDetailClient({
         if (item) {
           return (
             <div key={index} className="my-8 border border-black/10 rounded-xl overflow-hidden bg-white shadow-sm max-w-sm mx-auto">
-              <Link href={`/portfolio/${item.id}`}>
+              <Link href={localize(`/portfolio/${item.id}`)}>
                 <div className="aspect-square relative bg-black/5">
                   {item.image_url && (() => {
                         const imageProps = generateImageProps(item.image_url, item.title_en, "portfolio");
@@ -65,7 +65,7 @@ export default function NewsDetailClient({
                 </div>
                 <div className="p-4">
                   <h4 className="font-bold text-sm">{item.title_en}</h4>
-                  <p className="text-xs text-blue-500 mt-2 font-bold">View Artwork →</p>
+                  <p className="text-xs text-blue-500 mt-2 font-bold">{language === "ja" ? "作品を見る →" : "View Artwork →"}</p>
                 </div>
               </Link>
             </div>
@@ -82,10 +82,10 @@ export default function NewsDetailClient({
       <main className="flex-1">
         <article className="max-w-3xl mx-auto px-4 py-6 md:py-12">
           <header className="mb-12 border-b border-black/10 pb-8">
-            <Link href="/news" className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
-              <span className="group-hover:-translate-x-1 transition-transform">←</span> Back to News
+            <Link href={localize("/news")} className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
+              <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === "ja" ? "ニュース一覧に戻る" : "Back to News"}
             </Link>
-            <p className="text-sm font-bold text-gray-400 mb-4">{newsItem.published_at.split("T")[0]}</p>
+            <p className="text-sm font-bold text-gray-400 mb-4">{new Date(newsItem.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
             <h1 className="text-2xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter leading-tight">{title}</h1>
             {newsItem.image_url && (
               <div className="aspect-video relative rounded-2xl md:rounded-3xl overflow-hidden bg-black/5 border border-black/10 shadow-xl">
@@ -99,6 +99,11 @@ export default function NewsDetailClient({
             )}
           </header>
 
+          {language === "en" && (
+            <p className="mb-8 rounded-2xl border border-black/10 bg-gray-50 px-5 py-4 text-sm font-medium text-gray-600">
+              Note: News articles are originally published in Japanese. An English version is shown where available; some articles may remain in Japanese.
+            </p>
+          )}
           <div className="prose prose-xl max-w-none text-black leading-relaxed font-medium mb-12">
             {renderBody(body)}
           </div>
@@ -109,20 +114,20 @@ export default function NewsDetailClient({
           {/* Navigation */}
           <div className="border-t border-black/10 pt-12 flex flex-col md:flex-row gap-8 justify-between items-center mb-12">
             {prev ? (
-              <Link href={`/news/${prev.id}`} className="group flex-1 flex items-center gap-4 text-left w-full">
+              <Link href={localize(`/news/${prev.id}`)} className="group flex-1 flex items-center gap-4 text-left w-full">
                 <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">←</div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">Previous Story</p>
-                  <p className="font-bold line-clamp-1">{prev.title_en}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "前の記事" : "Previous Story"}</p>
+                  <p className="font-bold line-clamp-1">{language === "ja" ? prev.title_ja || prev.title_en : prev.title_en}</p>
                 </div>
               </Link>
             ) : <div className="flex-1" />}
 
             {next ? (
-              <Link href={`/news/${next.id}`} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
+              <Link href={localize(`/news/${next.id}`)} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">Next Story</p>
-                  <p className="font-bold line-clamp-1">{next.title_en}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "次の記事" : "Next Story"}</p>
+                  <p className="font-bold line-clamp-1">{language === "ja" ? next.title_ja || next.title_en : next.title_en}</p>
                 </div>
                 <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">→</div>
               </Link>

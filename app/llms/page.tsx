@@ -54,6 +54,22 @@ const AICrawlPage = () => {
         <li>ソーシャルメディアリンクは、さらなるエンゲージメントポイントを提供します。</li>
       </ul>
 
+      <h2>English Summary</h2>
+      <p>
+        rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar.
+        The site is available in Japanese (default) and in English under <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>.
+        News articles are originally published in Japanese; an English version is shown where available.
+        Contact: contact@meteora-cs.com
+      </p>
+      <ul>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en">Home (English)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en/news">News (English)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en/calendar">Calendar (English)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en/portfolio">Portfolio (English)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en/f1-database">F1 Database (English)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/en/shop">Shop (English)</a></li>
+      </ul>
+
       <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );

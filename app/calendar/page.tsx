@@ -1,28 +1,15 @@
-import { getEvents } from "@/lib/supabase-queries";
-import { fetchGoogleEvents } from "@/lib/calendar-service";
-import Link from "next/link";
-import CalendarPageClient from "@/components/calendar-page-client";
+import { CalendarWithLanguage } from "@/components/calendar-server";
+import { localizedMetadata } from "@/lib/i18n-metadata";
 
 export const revalidate = 3600;
 
+export const metadata = localizedMetadata({
+  path: "/calendar",
+  language: "ja",
+  title: "カレンダー｜rt18_formula1",
+  description: "F1のレース日程、練習走行、予選、決勝の時刻を確認できるレースカレンダーです。",
+});
+
 export default async function CalendarPage() {
-  const [manualEvents, googleEvents] = await Promise.all([
-    getEvents(),
-    fetchGoogleEvents()
-  ]);
-
-  const allEvents = [...manualEvents, ...googleEvents].sort((a, b) => 
-    new Date(a.start_time).getTime() - new Date(b.start_time).getTime()
-  );
-
-  return (
-    <div>
-      <CalendarPageClient initialEvents={allEvents} />
-      <div className="max-w-6xl mx-auto px-4 pb-8 text-right">
-        <Link href="/f1-database?tab=schedule" className="text-xs font-bold text-blue-500 hover:underline">
-          → F1 DB で詳細スケジュールを見る / View detailed schedule in F1 DB
-        </Link>
-      </div>
-    </div>
-  );
+  return <CalendarWithLanguage language="ja" />;
 }

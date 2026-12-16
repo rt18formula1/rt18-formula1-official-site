@@ -18,7 +18,7 @@ export default function HomeClient({
   portfolio: DbPortfolio[];
   events?: DbEvent[];
 }) {
-  const { language, t } = useLanguage();
+  const { language, t, localize} = useLanguage();
   const [selectedEvent, setSelectedEvent] = useState<DbEvent | null>(null);
 
   const heroText =
@@ -41,7 +41,7 @@ export default function HomeClient({
   // Portfolio carousel state - always use portfolio items
   const carouselItems = displayWorks.map(w => ({ 
     id: w.id, 
-    href: `/portfolio/${w.id}`, 
+    href: localize(`/portfolio/${w.id}`), 
     imageUrl: w.image_url, 
     title: language === "ja" ? w.title_ja || w.title_en : w.title_en, 
     sub: "" 
@@ -86,7 +86,7 @@ export default function HomeClient({
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
               <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("newsSection")}</h2>
-              <Link href="/news" className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <Link href={localize("/news")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>
@@ -95,7 +95,7 @@ export default function HomeClient({
               {homeNews.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/news/${item.id}`}
+                  href={localize(`/news/${item.id}`)}
                   className="group bg-white border border-black/10 rounded-2xl overflow-hidden hover:shadow-2xl transition-all block"
                 >
                   <div className="w-full bg-black/5 border-b border-black/10 aspect-video relative overflow-hidden">
@@ -128,7 +128,7 @@ export default function HomeClient({
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
               <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("portfolioSection")}</h2>
-              <Link href="/portfolio" className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <Link href={localize("/portfolio")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>
@@ -244,7 +244,7 @@ export default function HomeClient({
           <div className="container mx-auto px-4">
             <div className="sticky top-[73px] z-10 bg-white/95 backdrop-blur-sm py-3 md:py-4 mb-4 md:mb-6 border-b border-black flex items-end justify-between">
               <h2 className="text-2xl md:text-4xl font-black tracking-tighter">{t("navCalendar")}</h2>
-              <Link href="/calendar" className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
+              <Link href={localize("/calendar")} className="text-xs md:text-sm font-black uppercase tracking-widest hover:text-blue-600 transition-colors flex items-center gap-2">
                 {t("newsMore")}
               </Link>
             </div>

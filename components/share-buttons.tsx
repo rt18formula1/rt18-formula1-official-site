@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/components/providers/language-provider";
 
 export function ShareButtons({ title }: { title: string }) {
+  const { language } = useLanguage();
   const [currentUrl, setCurrentUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
@@ -42,7 +44,7 @@ export function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-8 border-y border-black/5">
-      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">Share</span>
+      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "ja" ? "シェア" : "Share"}</span>
       
       {/* X (Twitter) */}
       <a

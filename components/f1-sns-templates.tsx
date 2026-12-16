@@ -362,7 +362,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  JPEG保存
+                  {language === "ja" ? "JPEG保存" : "Save JPEG"}
                 </button>
                 <button
                   onClick={() => setModalResult(null)}

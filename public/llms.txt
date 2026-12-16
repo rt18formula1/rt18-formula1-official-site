@@ -33,4 +33,32 @@ contact@meteora-cs.com までご連絡ください。
 
 - [塚本隆正ポートフォリオ](https://ryusei-tsukamoto.meteora-cs.com/): 運営者・塚本隆正のポートフォリオ
 
+## English
+
+> rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar. The site is available in Japanese (default) and English under /en. News articles are originally published in Japanese; an English version is shown where available.
+
+- Site name: rt18_formula1
+- English URL: https://rt18-formula1.meteora-cs.com/en
+- Contact: contact@meteora-cs.com
+
+### Main pages (English)
+
+- [Home](https://rt18-formula1.meteora-cs.com/en): Latest illustrations, news and schedule
+- [News](https://rt18-formula1.meteora-cs.com/en/news): Latest Formula 1 news, race and qualifying results
+- [Calendar](https://rt18-formula1.meteora-cs.com/en/calendar): F1 race schedule with practice, qualifying and race times
+- [Portfolio](https://rt18-formula1.meteora-cs.com/en/portfolio): F1 fan art and illustrations
+- [F1 Database](https://rt18-formula1.meteora-cs.com/en/f1-database): Formula 1 data, schedules, results, drivers and teams
+- [Shop](https://rt18-formula1.meteora-cs.com/en/shop): Digital contents, goods and illustration commissions
+
+### FAQ (English)
+
+### What is rt18_formula1?
+rt18_formula1 is the creative name behind Formula 1 fan art and illustrations, as well as F1 news and race calendar updates, and this is its website.
+
+### What can I find on this site?
+F1 fan art and illustrations, the latest Formula 1 news, the race calendar, and an F1 database.
+
+### How can I get in touch?
+Please contact contact@meteora-cs.com.
+
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml

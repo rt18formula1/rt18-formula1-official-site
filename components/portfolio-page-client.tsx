@@ -22,7 +22,7 @@ export default function PortfolioPageClient({
   mapping?: { portfolio_id: string; album_id: string }[];
   devProjects?: DeveloperProject[];
 }) {
-  const { language } = useLanguage();
+  const { language, localize} = useLanguage();
 
   const [activeTab, setActiveTab] = useState<"collections" | "albums" | "dev_projects">("collections");
   const [selectedDevProject, setSelectedDevProject] = useState<DeveloperProject | null>(null);
@@ -205,7 +205,7 @@ export default function PortfolioPageClient({
                     </div>
                   </div>
                 )) : (
-                  <p className="text-gray-400 font-bold italic col-span-full">No developer projects found.</p>
+                  <p className="text-gray-400 font-bold italic col-span-full">{language === "ja" ? "開発プロジェクトが見つかりません" : "No developer projects found."}</p>
                 )}
               </div>
             )}
@@ -223,7 +223,7 @@ export default function PortfolioPageClient({
                 {currentLevelWorks.map((work) => (
                   <Link
                     key={work.id}
-                    href={`/portfolio/${work.id}`}
+                    href={localize(`/portfolio/${work.id}`)}
                     className="group border border-black/10 rounded-2xl overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
                   >
                     <div className="aspect-square bg-black/5 relative overflow-hidden">

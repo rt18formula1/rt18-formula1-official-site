@@ -1,5 +1,13 @@
 import { Suspense } from "react";
 import { ShopClient } from "@/components/shop/shop-client";
+import { localizedMetadata } from "@/lib/i18n-metadata";
+
+export const metadata = localizedMetadata({
+  path: "/shop",
+  language: "ja",
+  title: "ショップ｜rt18_formula1",
+  description: "rt18_formula1のデジタルコンテンツ、グッズ、イラストコミッションのショップです。",
+});
 
 export default function ShopPage() {
   return (

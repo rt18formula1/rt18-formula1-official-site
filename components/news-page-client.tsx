@@ -16,7 +16,7 @@ export default function NewsPageClient({
   albums: DbAlbum[];
   mapping?: { news_id: string; album_id: string }[];
 }) {
-  const { language } = useLanguage();
+  const { language, localize} = useLanguage();
   const [activeTab, setActiveTab] = useState<"news" | "backnumbers">("news");
 
   // Root albums for backnumbers
@@ -37,7 +37,7 @@ export default function NewsPageClient({
             <h1 className="text-4xl md:text-8xl font-black tracking-tighter mb-4 uppercase">News</h1>
             <div className="h-2 w-16 md:w-24 bg-black mb-4 md:mb-8" />
             <p className="text-base md:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed">
-              Stay updated with the latest F1 session results, race analysis, and paddock stories.
+              {language === "ja" ? "F1のセッション結果、レース分析、パドックの最新情報をお届けします。" : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
             </p>
             
             {/* Tab Navigation */}
@@ -78,7 +78,7 @@ export default function NewsPageClient({
                   recentNews.map((item) => (
                     <Link
                       key={item.id}
-                      href={`/news/${item.id}`}
+                      href={localize(`/news/${item.id}`)}
                       className="group flex flex-col md:flex-row gap-4 md:gap-10 border border-black/10 rounded-2xl md:rounded-3xl overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 p-4 md:p-8"
                     >
                       <div className="w-full md:w-64 aspect-video bg-black/5 rounded-2xl overflow-hidden flex-shrink-0">
@@ -90,7 +90,7 @@ export default function NewsPageClient({
                       </div>
                       <div className="flex flex-col justify-center">
                         <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
-                          {item.published_at.split("T")[0]}
+                          {new Date(item.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : "en-US", { year: "numeric", month: "short", day: "numeric" })}
                         </p>
                         <h3 className="text-xl md:text-4xl font-black mb-3 md:mb-6 group-hover:text-blue-600 transition-colors leading-tight tracking-tight">
                           {language === "ja" ? item.title_ja || item.title_en : item.title_en}
@@ -120,7 +120,7 @@ export default function NewsPageClient({
                 {rootAlbums.map((album) => (
                   <Link
                     key={album.id}
-                    href={`/backnumber/${album.id}`}
+                    href={localize(`/backnumber/${album.id}`)}
                     className="group border border-black/10 rounded-3xl overflow-hidden bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
                   >
                     <div className="aspect-video bg-black/5 relative overflow-hidden">

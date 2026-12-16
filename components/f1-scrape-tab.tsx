@@ -36,7 +36,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
     return (
       <div>
         <h2 className="text-xl font-bold mb-2">{year} Season Schedule</h2>
-        <a href="/calendar" className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
+        <a href={language === "ja" ? "/calendar" : "/en/calendar"} className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
           {language === "ja" ? "→ カレンダーページで見る" : "→ View in Calendar page"}
         </a>
 
@@ -98,8 +98,8 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
         ) : (
           <div className="text-center py-16 text-gray-400">
             <p className="text-lg mb-2">📅</p>
-            <p className="font-medium">{year}年のカレンダーデータは未登録です</p>
-            <p className="text-sm mt-1">公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください</p>
+            <p className="font-medium">{language === "ja" ? `${year}年のカレンダーデータは未登録です` : `No calendar data registered for ${year} yet.`}</p>
+            <p className="text-sm mt-1">{language === "ja" ? "公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください" : "Once the official iCal URL is published, add it to F1_CALENDAR_LINKS in lib/f1-calendar-data.ts."}</p>
           </div>
         )}
       </div>

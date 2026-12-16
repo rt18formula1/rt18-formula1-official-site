@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -165,17 +165,20 @@ const en = {
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const pathname = usePathname() ?? "/";
   const paramLang = searchParams.get("lang");
-  const [lang, setLang] = useState<"ja" | "en">(paramLang === "en" ? "en" : "ja");
+  const pathLang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ja";
+  const [lang, setLang] = useState<"ja" | "en">(paramLang === "en" || pathLang === "en" ? "en" : "ja");
 
   useEffect(() => {
     if (paramLang === "en" || paramLang === "ja") setLang(paramLang);
-  }, [paramLang]);
+    else setLang(pathLang);
+  }, [paramLang, pathLang]);
 
   const switchLang = () => {
     const next = lang === "ja" ? "en" : "ja";
     setLang(next);
-    router.replace(`/cookie-privacy-policy?lang=${next}`, { scroll: false });
+    router.replace(next === "en" ? "/en/cookie-privacy-policy" : "/cookie-privacy-policy", { scroll: false });
   };
 
   const c = lang === "ja" ? ja : en;
@@ -184,7 +187,7 @@ function PrivacyContent() {
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">
       <div className="flex items-start justify-between mb-8">
         <div className="flex-1 min-w-0 pr-4">
-          <Link href="/" className="text-xs font-bold text-gray-400 hover:text-black transition-colors mb-3 inline-block">
+          <Link href={lang === "en" ? "/en" : "/"} className="text-xs font-bold text-gray-400 hover:text-black transition-colors mb-3 inline-block">
             ← Home
           </Link>
           <h1 className="text-2xl md:text-4xl font-black tracking-tighter leading-tight">{c.title}</h1>
@@ -216,8 +219,8 @@ function PrivacyContent() {
         ))}
       </div>
       <div className="mt-16 pt-8 border-t border-black/10 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <Link href="/" className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.backHome}</Link>
-        <Link href="/shop/inquiry" className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.contact}</Link>
+        <Link href={lang === "en" ? "/en" : "/"} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.backHome}</Link>
+        <Link href={lang === "en" ? "/en/shop/inquiry" : "/shop/inquiry"} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.contact}</Link>
       </div>
     </div>
   );

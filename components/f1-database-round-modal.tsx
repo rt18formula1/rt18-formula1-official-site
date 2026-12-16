@@ -252,7 +252,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                   </tbody>
                 </table>
               ) : (
-                <div className="py-6 text-center text-sm text-gray-500">結果なし</div>
+                <div className="py-6 text-center text-sm text-gray-500">{language === "ja" ? "結果なし" : "No results"}</div>
               )}
             </div>
           </section>
@@ -267,7 +267,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                TEXT コピー
+                {language === "ja" ? "TEXT コピー" : "Copy TEXT"}
               </button>
               <button
                 onClick={() => {
@@ -276,18 +276,18 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                HTML コピー
+                {language === "ja" ? "HTML コピー" : "Copy HTML"}
               </button>
             </div>
             {copied && <p className="mt-1 text-xs text-gray-500">Copied: {copied}</p>}
           </section>
 
           <section className="pt-2">
-            <h3 className="font-semibold text-sm mb-2">結果ノート</h3>
+            <h3 className="font-semibold text-sm mb-2">{language === "ja" ? "結果ノート" : "Result notes"}</h3>
             <ul className="list-disc pl-5 text-sm text-gray-600 space-y-1">
               <li>Source: OpenF1 v1 (no auth)</li>
               <li>{year} Round {round}</li>
-              <li>将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ</li>
+              <li>{language === "ja" ? "将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ" : "Future OGP/JPEG export will render htmlPayload headlessly."}</li>
             </ul>
           </section>
         </div>

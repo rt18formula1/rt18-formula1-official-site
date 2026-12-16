@@ -11,7 +11,7 @@ import F1ScrapeTab from "@/components/f1-scrape-tab";
 import { F1_2026_CALENDAR, TRIGGER_TYPES, F1CalendarRace, TriggerType } from "@/lib/f1-data-constants";
 
 export default function F1JolpicaClient() {
-  const { language, t } = useLanguage();
+  const { language, t, localize} = useLanguage();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -450,7 +450,7 @@ export default function F1JolpicaClient() {
                         {race.country}
                       </span>
                       {race.cancelled && (
-                        <span className="ml-2 text-xs text-red-500 font-normal">中止 (Cancelled)</span>
+                        <span className="ml-2 text-xs text-red-500 font-normal">{language === "ja" ? "中止 (Cancelled)" : "Cancelled"}</span>
                       )}
                     </span>
                     {!race.cancelled && (

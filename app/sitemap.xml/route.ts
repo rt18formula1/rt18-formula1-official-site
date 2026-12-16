@@ -6,6 +6,8 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
+  /** Japanese path when this page has ja/en alternates. */
+  alternateBase?: string;
 }
 
 function toLastmod(value?: string | null): string {
@@ -15,9 +17,25 @@ function toLastmod(value?: string | null): string {
   return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 }
 
+function englishPath(path: string): string {
+  return path === '/' ? '/en' : `/en${path}`;
+}
+
+/** Expand ja pages that have an English version into ja + en entries with hreflang alternates. */
+function withEnglishAlternates(pages: SitemapPage[]): SitemapPage[] {
+  return pages.flatMap((page) =>
+    page.alternateBase
+      ? [
+          page,
+          { ...page, url: englishPath(page.alternateBase) },
+        ]
+      : [page]
+  );
+}
+
 export async function GET() {
   const baseUrl = 'https://rt18-formula1.meteora-cs.com';
-  
+
   try {
     // データベースから全コンテンツを取得
     const [news, portfolio, albums, events] = await Promise.all([
@@ -27,13 +45,17 @@ export async function GET() {
       getEvents(),
     ]);
 
-    // 静的ページ
+    // 静的ページ（英語版があるものは alternateBase を付ける）
     const staticPages: SitemapPage[] = [
-      { url: '/', priority: '1.0', changefreq: 'daily' },
-      { url: '/news', priority: '0.8', changefreq: 'daily' },
-      { url: '/portfolio', priority: '0.8', changefreq: 'weekly' },
-      { url: '/calendar', priority: '0.7', changefreq: 'daily' },
-      { url: '/f1-database', priority: '0.7', changefreq: 'weekly' },
+      { url: '/', priority: '1.0', changefreq: 'daily', alternateBase: '/' },
+      { url: '/news', priority: '0.8', changefreq: 'daily', alternateBase: '/news' },
+      { url: '/portfolio', priority: '0.8', changefreq: 'weekly', alternateBase: '/portfolio' },
+      { url: '/calendar', priority: '0.7', changefreq: 'daily', alternateBase: '/calendar' },
+      { url: '/f1-database', priority: '0.7', changefreq: 'weekly', alternateBase: '/f1-database' },
+      { url: '/shop', priority: '0.7', changefreq: 'weekly', alternateBase: '/shop' },
+      { url: '/shop/commission', priority: '0.6', changefreq: 'monthly', alternateBase: '/shop/commission' },
+      { url: '/shop/inquiry', priority: '0.5', changefreq: 'monthly', alternateBase: '/shop/inquiry' },
+      { url: '/cookie-privacy-policy', priority: '0.3', changefreq: 'yearly', alternateBase: '/cookie-privacy-policy' },
     ];
 
     // 動的ページを生成
@@ -44,24 +66,30 @@ export async function GET() {
         priority: '0.6',
         changefreq: 'weekly',
         lastmod: toLastmod(item.created_at),
+        alternateBase: `/news/${item.id}`,
       })),
-      
+
       // Portfolioページ
       ...portfolio.map(item => ({
         url: `/portfolio/${item.id}`,
         priority: '0.6',
         changefreq: 'weekly',
         lastmod: toLastmod(item.created_at),
+        alternateBase: `/portfolio/${item.id}`,
       })),
-      
+
       // Albumページ
-      ...albums.map(album => ({
-        url: album.type === 'backnumber' ? `/backnumber/${album.id}` : `/albums/${album.id}`,
-        priority: '0.6',
-        changefreq: 'monthly',
-        lastmod: toLastmod(album.created_at),
-      })),
-      
+      ...albums.map(album => {
+        const path = album.type === 'backnumber' ? `/backnumber/${album.id}` : `/albums/${album.id}`;
+        return {
+          url: path,
+          priority: '0.6',
+          changefreq: 'monthly',
+          lastmod: toLastmod(album.created_at),
+          alternateBase: path,
+        };
+      }),
+
       // Eventページ（もし個別ページがある場合）
       ...events.map(event => ({
         url: `/events/${event.id}`,
@@ -71,21 +99,28 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合
-    const allPages = [...staticPages, ...dynamicPages];
+    // 全ページを結合し、英語版のあるページは /en エントリも追加
+    const allPages = withEnglishAlternates([...staticPages, ...dynamicPages]);
+    const now = new Date().toISOString();
 
-    // XMLサイトマップを生成
+    // XMLサイトマップを生成（hreflang alternate 付き、lastmod は Z 付き ISO 形式）
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allPages
-  .map(
-    page => `  <url>
-    <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${page.lastmod || new Date().toISOString().split('T')[0]}</lastmod>
+  .map(page => {
+    const alternates = page.alternateBase
+      ? `
+    <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      : '';
+    return `  <url>
+    <loc>${baseUrl}${page.url}</loc>${alternates}
+    <lastmod>${page.lastmod || now}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>`;
 
@@ -98,28 +133,32 @@ ${allPages
     });
   } catch (error) {
     console.error('Sitemap generation error:', error);
-    
+
     // エラー時は最小限のサイトマップを返す
+    const now = new Date().toISOString();
+    const fallbackPages = withEnglishAlternates([
+      { url: '/', priority: '1.0', changefreq: 'daily', alternateBase: '/' },
+      { url: '/news', priority: '0.8', changefreq: 'daily', alternateBase: '/news' },
+      { url: '/portfolio', priority: '0.8', changefreq: 'weekly', alternateBase: '/portfolio' },
+    ]);
     const fallbackSitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}/</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/news</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/portfolio</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${fallbackPages
+  .map(page => {
+    const alternates = page.alternateBase
+      ? `
+    <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      : '';
+    return `  <url>
+    <loc>${baseUrl}${page.url}</loc>${alternates}
+    <lastmod>${now}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`;
+  })
+  .join('\n')}
 </urlset>`;
 
     return new NextResponse(fallbackSitemap, {

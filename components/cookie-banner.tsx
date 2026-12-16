@@ -1,12 +1,15 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const COOKIE_KEY = "rt18_cookie_consent";
 
 type ConsentState = "accepted" | "rejected" | null;
 
 export function CookieBanner() {
+  const { language, localize } = useLanguage();
+  const ja = language === "ja";
   const [consent, setConsent] = useState<ConsentState>(null);
   const [showDetail, setShowDetail] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -38,10 +41,11 @@ export function CookieBanner() {
             <div className="flex items-start gap-3 mb-5">
               <span className="text-2xl">🍪</span>
               <div>
-                <h3 className="font-black text-base mb-1">Cookie について</h3>
+                <h3 className="font-black text-base mb-1">{ja ? "Cookie について" : "About Cookies"}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed">
-                  このサイトはGoogle Analytics などの Cookie を使用してアクセス解析・利便性向上を行っています。
-                  同意することで最適なエクスペリエンスを提供できます。
+                  {ja
+                    ? "このサイトはGoogle Analytics などの Cookie を使用してアクセス解析・利便性向上を行っています。同意することで最適なエクスペリエンスを提供できます。"
+                    : "This site uses cookies, including Google Analytics, to analyse traffic and improve your experience. By accepting, you help us provide the best possible experience."}
                 </p>
               </div>
             </div>
@@ -50,19 +54,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors active:scale-[0.98]"
               >
-                すべて同意
+                {ja ? "すべて同意" : "Accept All"}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors active:scale-[0.98]"
               >
-                同意しない
+                {ja ? "同意しない" : "Decline"}
               </button>
               <button
                 onClick={() => setShowDetail(true)}
                 className="sm:w-auto px-4 py-3 text-sm font-bold text-gray-400 hover:text-black transition-colors"
               >
-                詳細 →
+                {ja ? "詳細 →" : "Details →"}
               </button>
             </div>
           </div>
@@ -70,28 +74,28 @@ export function CookieBanner() {
           // Detail view
           <div className="p-6">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-black text-base">Cookie の詳細設定</h3>
+              <h3 className="font-black text-base">{ja ? "Cookie の詳細設定" : "Cookie Settings"}</h3>
               <button
                 onClick={() => setShowDetail(false)}
                 className="text-gray-400 hover:text-black transition-colors text-sm font-bold"
               >
-                ← 戻る
+                {ja ? "← 戻る" : "← Back"}
               </button>
             </div>
             <div className="space-y-4 mb-6">
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">必須 Cookie</span>
-                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">常に有効</span>
+                  <span className="text-sm font-black">{ja ? "必須 Cookie" : "Essential Cookies"}</span>
+                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">{ja ? "常に有効" : "Always on"}</span>
                 </div>
-                <p className="text-xs text-gray-500">サイトの基本機能（ログイン状態の保持など）に必要です。</p>
+                <p className="text-xs text-gray-500">{ja ? "サイトの基本機能（ログイン状態の保持など）に必要です。" : "Required for basic site functions, such as keeping you signed in."}</p>
               </div>
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">分析 Cookie</span>
+                  <span className="text-sm font-black">{ja ? "分析 Cookie" : "Analytics Cookies"}</span>
                   <span className="text-[10px] font-bold text-gray-500">Google Analytics</span>
                 </div>
-                <p className="text-xs text-gray-500">アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。</p>
+                <p className="text-xs text-gray-500">{ja ? "アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。" : "Used to understand traffic and improve the service. No personally identifying information is collected."}</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -99,19 +103,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors"
               >
-                すべて同意
+                {ja ? "すべて同意" : "Accept All"}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors"
               >
-                同意しない
+                {ja ? "同意しない" : "Decline"}
               </button>
             </div>
             <p className="text-[10px] text-gray-400 mt-4 text-center">
-              設定はいつでも変更できます。詳しくは
-              <Link href="/privacy" className="underline hover:text-black">プライバシーポリシー</Link>
-              をご確認ください。
+              {ja ? "設定はいつでも変更できます。詳しくは" : "You can change these settings at any time. See our"}
+              <Link href={localize("/cookie-privacy-policy")} className="underline hover:text-black">{ja ? "プライバシーポリシー" : "Privacy Policy"}</Link>
+              {ja ? "をご確認ください。" : "."}
             </p>
           </div>
         )}

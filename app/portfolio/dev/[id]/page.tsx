@@ -3,6 +3,7 @@ import { DevProjectDetailClient } from "@/components/dev-project/dev-project-det
 import { notFound } from "next/navigation";
 import type { DeveloperProject } from "@/types/dev-project";
 import type { Metadata } from "next";
+import { localizedMetadata } from "@/lib/i18n-metadata";
 
 const ALL_DEV_PROJECTS: DeveloperProject[] = [MOCK_DEV_PROJECT];
 
@@ -18,15 +19,13 @@ export async function generateMetadata({
   const { id } = await params;
   const project = ALL_DEV_PROJECTS.find((p) => p.id === id);
   if (!project) return {};
-  return {
-    title: `${project.projectName} | Developer Project | rt18formula1 Portfolio`,
+  return localizedMetadata({
+    path: `/portfolio/dev/${id}`,
+    language: "ja",
+    title: `${project.projectName} | Developer Project | rt18_formula1`,
     description: project.shortDescription,
-    openGraph: {
-      title: project.projectName,
-      description: project.shortDescription,
-      images: [{ url: project.mainVisualUrl }],
-    },
-  };
+    image: project.mainVisualUrl,
+  });
 }
 
 export default async function DevProjectDetailPage({
