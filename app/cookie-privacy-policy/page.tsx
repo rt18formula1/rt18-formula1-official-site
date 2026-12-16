@@ -1420,6 +1420,84 @@ const no = {
   ],
 };
 
+const hu = {
+  lang: "hu" as const,
+  title: "Adatvédelmi és sütinyilatkozat",
+  updated: "Utolsó frissítés: 2026. július 17.",
+  intro: 'Az rt18_formula1 (a „weboldal”) elkötelezett a magánéleted védelme mellett. Ez a nyilatkozat elmagyarázza, hogyan gyűjtjük, használjuk és kezeljük az információkat a weboldal használata során.',
+  tocTitle: "Tartalomjegyzék",
+  switchLabel: "Magyar",
+  backHome: "← Vissza a főoldalra",
+  contact: "Kapcsolat →",
+  sections: [
+    { id: "s1", title: "1. Az általunk gyűjtött információk", body: [
+      "A következő információkat gyűjthetjük:",
+      "● Hozzáférési naplók (IP-cím, böngésző típusa, meglátogatott oldalak, hivatkozó URL, eszközinformáció): anonim módon gyűjtjük a Google Analytics segítségével.",
+      "● Kapcsolatfelvételi / rendelési űrlapok: név, e-mail-cím és az általad beküldött tartalom.",
+      "● Bolti vásárlások: a címzett neve, címe, e-mail-címe és a rendelés részletei. A fizetési információkat a Stripe kezeli, és soha nem tároljuk a szervereinken.",
+      "● Sütik és helyi tárolás: a nyelvi beállítások, a kosár tartalma és a süti-hozzájárulás állapotának tárolására használjuk.",
+    ]},
+    { id: "s2", title: "2. Hogyan használjuk az információidat", body: [
+      "A gyűjtött információkat kizárólag a következőkre használjuk:",
+      "● Szolgáltatások nyújtása, fenntartása és fejlesztése",
+      "● Megkeresések és kérések megválaszolása",
+      "● Rendelések feldolgozása és a kézbesítés megszervezése",
+      "● A weboldal forgalmának elemzése és a tartalom fejlesztése",
+      "● Jogi kötelezettségek teljesítése",
+    ]},
+    { id: "s3", title: "3. Sütik", body: [
+      "Sütiket és helyi tárolást a következőkre használunk:",
+      "● Google Analytics a hozzáférések elemzéséhez (lásd a 4. szakaszt)",
+      "● Nyelvi beállítások mentése (japán / angol / egyszerűsített kínai / spanyol / francia / német / olasz / portugál / holland / koreai / arab / orosz / török / lengyel / svéd / dán / finn / norvég / magyar)",
+      "● A kosár tartalmának ideiglenes tárolása",
+      "● A süti-hozzájárulási sáv kezelése",
+      'Ha a hozzájárulási sávban elutasítod a sütiket, nem helyezünk el elemzési sütiket. A sütiket a böngésző beállításaiban is letilthatod, de egyes funkciók esetleg nem működnek megfelelően.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Ez a weboldal a Google LLC Google Analytics szolgáltatását használja. Az adatokat anonim módon, sütik segítségével gyűjti, és nem azonosítja az egyéneket.",
+      "Az adatokat a Google szervereire küldjük, és a Google adatvédelmi nyilatkozatával összhangban kezeljük.",
+      "Leiratkozás: https://tools.google.com/dlpage/gaoptout",
+      "A Google adatvédelmi nyilatkozata: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Megosztás harmadik felekkel", body: [
+      "Személyes adataidat nem osztjuk meg, kivéve:",
+      "● Kifejezett hozzájárulásoddal",
+      "● Ha azt a törvény előírja",
+      "● A weboldal működtetéséhez szükséges szolgáltatókkal (szállítók, Stripe és mások).",
+      "Főbb külső szolgáltatások: Supabase (adatbázis és hitelesítés) / Vercel (tárhely) / Stripe (fizetések) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Biztonság", body: [
+      "Megfelelő biztonsági intézkedéseket alkalmazunk a személyes adatok védelmére.",
+      "· Minden kommunikáció HTTPS-en (TLS-titkosítással) történik.",
+      "· A hitelesítést a Supabase Auth kezeli.",
+      "· A fizetési információkat a Stripe kezeli, és soha nem tároljuk az adatbázisunkban.",
+      "Az interneten azonban nem tudunk teljes biztonságot garantálni.",
+    ]},
+    { id: "s7", title: "7. Külső hivatkozások", body: [
+      "Ez a weboldal hivatkozásokat tartalmaz az Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub és Suzuri oldalakra.",
+      "Nem vagyunk felelősek az adatvédelmi gyakorlatukért. Kérjük, tekintsd át az adott szolgáltatás adatvédelmi nyilatkozatát.",
+    ]},
+    { id: "s8", title: "8. Gyermekek magánélete", body: [
+      "Tudatosan nem gyűjtünk személyes adatokat 13 év alatti gyermekektől. Ha tudomásunkra jut, hogy egy 13 év alatti gyermek információt küldött be az űrlapjainkon keresztül, azt azonnal töröljük.",
+    ]},
+    { id: "s9", title: "9. A jogaid", body: [
+      "Kérheted:",
+      "● Hozzáférést és megerősítést",
+      "● Helyesbítést, kiegészítést vagy törlést",
+      "● A használat megszüntetését vagy törlést",
+      "Lépj kapcsolatba velünk a kapcsolatfelvételi űrlapon keresztül. Személyazonosságod megerősítése után válaszolunk.",
+    ]},
+    { id: "s10", title: "10. Kapcsolat", body: [
+      "Személyes adataiddal kapcsolatos kérdések vagy kérések esetén használd a weboldalon található kapcsolatfelvételi űrlapot.",
+      "Személyazonosságod megerősítése után válaszolunk, kivéve, ha a törvény másként rendelkezik.",
+    ]},
+    { id: "s11", title: "11. A nyilatkozat módosításai", body: [
+      "Ez a nyilatkozat szükség szerint módosítható. A lényeges változásokat ezen az oldalon tesszük közzé.",
+      "Az érvényes változat mindig elérhető ezen az oldalon.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1460,17 +1538,19 @@ function PrivacyContent() {
                                     ? "fi"
                                     : pathname === "/no" || pathname.startsWith("/no/")
                                       ? "no"
-                                      : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                      : pathname === "/hu" || pathname.startsWith("/hu/")
+                                        ? "hu"
+                                        : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -1478,7 +1558,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -1491,7 +1571,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -1511,6 +1591,7 @@ function PrivacyContent() {
             { value: "da", label: "DA" },
             { value: "fi", label: "FI" },
             { value: "no", label: "NO" },
+            { value: "hu", label: "HU" },
           ] as const).map((option) => (
             <button
               key={option.value}

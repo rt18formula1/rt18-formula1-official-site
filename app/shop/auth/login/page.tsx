@@ -368,6 +368,26 @@ const t = {
     sending: "Sender...",
     errCredentials: "Feil e-postadresse eller passord.",
   },
+  hu: {
+    back: "Vissza a boltba",
+    title: "Bejelentkezés",
+    sub: "Jelentkezz be a fiókodba",
+    email: "E-mail",
+    password: "Jelszó",
+    forgot: "Elfelejtetted a jelszavad?",
+    signIn: "Bejelentkezés",
+    signingIn: "Bejelentkezés...",
+    noAccount: "Még nincs fiókod?",
+    createOne: "Fiók létrehozása",
+    resetTitle: "Jelszó visszaállítása",
+    resetSub: "Add meg az e-mail-címedet a visszaállítási hivatkozáshoz",
+    backToLogin: "Vissza a bejelentkezéshez",
+    resetSent: "A visszaállítási hivatkozást elküldtük!",
+    checkInbox: "Ellenőrizd a postaládádat.",
+    send: "Visszaállítási hivatkozás küldése",
+    sending: "Küldés...",
+    errCredentials: "Hibás e-mail-cím vagy jelszó.",
+  },
 };
 
 function LoginForm() {

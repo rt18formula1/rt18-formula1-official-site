@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no/hu alternates. */
   alternateBase?: string;
 }
 
@@ -85,7 +85,11 @@ function norwegianPath(path: string): string {
   return path === '/' ? '/no' : `/no${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no entries with hreflang alternates. */
+function hungarianPath(path: string): string {
+  return path === '/' ? '/hu' : `/hu${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no + hu entries with hreflang alternates. */
 const LOCALIZED_PATH_FNS = [
   englishPath,
   chinesePath,
@@ -104,6 +108,7 @@ const LOCALIZED_PATH_FNS = [
   danishPath,
   finnishPath,
   norwegianPath,
+  hungarianPath,
 ];
 
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
@@ -192,7 +197,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no・/hu エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -221,6 +226,7 @@ ${allPages
           ['da', danishPath(page.alternateBase)],
           ['fi', finnishPath(page.alternateBase)],
           ['no', norwegianPath(page.alternateBase)],
+          ['hu', hungarianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
@@ -272,6 +278,7 @@ ${fallbackPages
           ['da', danishPath(page.alternateBase)],
           ['fi', finnishPath(page.alternateBase)],
           ['no', norwegianPath(page.alternateBase)],
+          ['hu', hungarianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
