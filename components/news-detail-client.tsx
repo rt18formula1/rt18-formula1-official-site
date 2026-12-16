@@ -57,7 +57,7 @@ export default function NewsDetailClient({
               <Link href={localize(`/portfolio/${item.id}`)}>
                 <div className="aspect-square relative bg-black/5">
                   {item.image_url && (() => {
-                        const imageProps = generateImageProps(item.image_url, item.title_en, "portfolio");
+                        const imageProps = generateImageProps(item.image_url, item.title_en, "portfolio", undefined, language);
                         return imageProps ? (
                           <img {...imageProps} className="w-full h-full object-cover" />
                         ) : null;
@@ -90,7 +90,7 @@ export default function NewsDetailClient({
             {newsItem.image_url && (
               <div className="aspect-video relative rounded-2xl md:rounded-3xl overflow-hidden bg-black/5 border border-black/10 shadow-xl">
                 {(() => {
-                        const imageProps = generateImageProps(newsItem.image_url, title, "news");
+                        const imageProps = generateImageProps(newsItem.image_url, title, "news", undefined, language);
                         return imageProps ? (
                           <img {...imageProps} className="w-full h-full object-cover" />
                         ) : null;

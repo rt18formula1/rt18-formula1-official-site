@@ -6,11 +6,12 @@
 export function generateImageAlt(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
-  additionalContext?: string
+  additionalContext?: string,
+  language: 'ja' | 'en' = 'ja'
 ): string {
   if (!title) {
     // タイトルがない場合はデフォルトaltを返す
-    return getDefaultAlt(type);
+    return getDefaultAlt(type, language);
   }
 
   // タイトルをクリーンアップ（余分な記号を削除）
@@ -20,8 +21,8 @@ export function generateImageAlt(
     .trim();
 
   // コンテキストに基づいたalt属性を生成
-  const context = getContextPrefix(type);
-  const suffix = getContextSuffix(type);
+  const context = getContextPrefix(type, language);
+  const suffix = getContextSuffix(type, language);
   
   let alt = `${context}${cleanTitle}${suffix}`;
   
@@ -39,7 +40,17 @@ export function generateImageAlt(
 }
 
 // デフォルトalt属性
-function getDefaultAlt(type: string): string {
+function getDefaultAlt(type: string, language: 'ja' | 'en' = 'ja'): string {
+  if (language === 'en') {
+    const defaultsEn = {
+      news: 'F1 news article - rt18_formula1',
+      portfolio: 'F1 fan art - rt18_formula1',
+      album: 'F1 album gallery - rt18_formula1',
+      profile: 'rt18_formula1 profile',
+      sns: 'SNS link - rt18_formula1'
+    };
+    return defaultsEn[type as keyof typeof defaultsEn] || 'rt18_formula1';
+  }
   const defaults = {
     news: 'F1ニュース記事 - rt18_formula1',
     portfolio: 'F1ファンアート作品 - rt18_formula1',
@@ -51,7 +62,17 @@ function getDefaultAlt(type: string): string {
 }
 
 // コンテキスト接頭辞
-function getContextPrefix(type: string): string {
+function getContextPrefix(type: string, language: 'ja' | 'en' = 'ja'): string {
+  if (language === 'en') {
+    const prefixesEn = {
+      news: 'F1 News: ',
+      portfolio: 'F1 Fan Art: ',
+      album: 'F1 Album: ',
+      profile: '',
+      sns: ''
+    };
+    return prefixesEn[type as keyof typeof prefixesEn] || '';
+  }
   const prefixes = {
     news: 'F1ニュース：',
     portfolio: 'F1ファンアート：',
@@ -63,7 +84,17 @@ function getContextPrefix(type: string): string {
 }
 
 // コンテキスト接尾辞
-function getContextSuffix(type: string): string {
+function getContextSuffix(type: string, language: 'ja' | 'en' = 'ja'): string {
+  if (language === 'en') {
+    const suffixesEn = {
+      news: ' - Latest Formula 1 News',
+      portfolio: ' - Formula 1 Illustration',
+      album: ' - Formula 1 Gallery',
+      profile: ' - rt18_formula1',
+      sns: ' - rt18_formula1'
+    };
+    return suffixesEn[type as keyof typeof suffixesEn] || '';
+  }
   const suffixes = {
     news: ' - Formula 1最新ニュース',
     portfolio: ' - Formula 1イラスト作品',
@@ -97,9 +128,10 @@ export function generateImageProps(
   src: string | null,
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
-  additionalContext?: string
+  additionalContext?: string,
+  language: 'ja' | 'en' = 'ja'
 ) {
-  const alt = generateImageAlt(title, type, additionalContext);
+  const alt = generateImageAlt(title, type, additionalContext, language);
   
   // srcがnullの場合は返さない
   if (!src) {
