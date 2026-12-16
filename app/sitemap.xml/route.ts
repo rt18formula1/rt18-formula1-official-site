@@ -178,40 +178,17 @@ export async function GET() {
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
-    // XMLサイトマップを生成（hreflang alternate 付き、lastmod は Z 付き ISO 形式）
+    // XMLサイトマップを生成（hreflang alternate 付き、lastmod は Z 付き ISO 形式。ISR 20MB 上限のため空白・changefreq・priority は省略）
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allPages
   .map(page => {
     const alternates = page.alternateBase
-      ? `
-    <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      ? `<xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/><xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
-    return `  <url>
-    <loc>${baseUrl}${page.url}</loc>${alternates}
-    <lastmod>${page.lastmod || now}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`;
+    return `<url><loc>${baseUrl}${page.url}</loc>${alternates}<lastmod>${page.lastmod || now}</lastmod></url>`;
   })
-  .join('\n')}
+  .join('')}
 </urlset>`;
 
     return new NextResponse(sitemap, {
@@ -236,34 +213,11 @@ ${allPages
 ${fallbackPages
   .map(page => {
     const alternates = page.alternateBase
-      ? `
-    <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      ? `<xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/><xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
-    return `  <url>
-    <loc>${baseUrl}${page.url}</loc>${alternates}
-    <lastmod>${now}</lastmod>
-    <changefreq>${page.changefreq}</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`;
+    return `<url><loc>${baseUrl}${page.url}</loc>${alternates}<lastmod>${now}</lastmod></url>`;
   })
-  .join('\n')}
+  .join('')}
 </urlset>`;
 
     return new NextResponse(fallbackSitemap, {
