@@ -448,6 +448,27 @@ const t = {
     backToShop: "Späť do obchodu",
     newRequest: "Odoslať novú objednávku",
   },
+  bg: {
+    back: "Назад към магазина",
+    title: "Илюстрация по поръчка",
+    subtitle: "Илюстрации за F1 по мярка и по поръчка",
+    howTitle: "Как работи",
+    steps: ["Поръчка","Разглеждане","Оферта","Одобрение","Договор","Изработка","Проверка","Плащане","Доставка"],
+    loginPrompt: "Влез и изпрати поръчка за илюстрация.",
+    loginBtn: "Влез и продължи",
+    detailLabel: "Подробности за поръчката *",
+    detailPlaceholder: "Опиши поръчката си: пилот, състезание, стил и друго.",
+    budgetLabel: "Бюджет (JPY)",
+    budgetNote: "по избор",
+    budgetPlaceholder: "напр. 5000",
+    submit: "Изпрати поръчката",
+    submitting: "Изпраща се...",
+    successTitle: "Поръчката беше изпратена!",
+    successBody: "Благодарим за поръчката за илюстрация. Ще я разгледаме и ще ти отговорим в рамките на няколко дни.",
+    mypage: "Виж „Моят акаунт“",
+    backToShop: "Назад към магазина",
+    newRequest: "Изпрати нова поръчка",
+  },
 };
 
 export default function CommissionPage() {
@@ -476,7 +497,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : lang === "ko" ? "의뢰 내용을 적어 주세요" : lang === "ar" ? "يرجى وصف طلبك" : lang === "hu" ? "Írd le a rendelésedet" : lang === "ro" ? "Descrie comanda ta" : lang === "sk" ? "Popíš svoju objednávku" : lang === "no" ? "Beskriv bestillingen din" : lang === "fi" ? "Kuvaile tilauksesi" : lang === "da" ? "Beskriv din bestilling" : lang === "sv" ? "Beskriv din beställning" : lang === "pl" ? "Proszę opisać swoje zamówienie" : lang === "tr" ? "Lütfen isteğinizi açıklayın" : lang === "ru" ? "Опишите ваш заказ" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : lang === "ko" ? "의뢰 내용을 적어 주세요" : lang === "ar" ? "يرجى وصف طلبك" : lang === "hu" ? "Írd le a rendelésedet" : lang === "ro" ? "Descrie comanda ta" : lang === "sk" ? "Popíš svoju objednávku" : lang === "bg" ? "Опиши поръчката си" : lang === "no" ? "Beskriv bestillingen din" : lang === "fi" ? "Kuvaile tilauksesi" : lang === "da" ? "Beskriv din bestilling" : lang === "sv" ? "Beskriv din beställning" : lang === "pl" ? "Proszę opisać swoje zamówienie" : lang === "tr" ? "Lütfen isteğinizi açıklayın" : lang === "ru" ? "Опишите ваш заказ" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

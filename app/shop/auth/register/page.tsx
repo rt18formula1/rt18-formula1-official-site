@@ -1059,6 +1059,56 @@ const t = {
     errDuplicate: "Táto e-mailová adresa je už zaregistrovaná. Prihlás sa.",
     prefixAt: "@",
   },
+  bg: {
+    alreadyHave: "Вече имаш акаунт? Влез",
+    title: "Създай акаунт",
+    steps: {
+      account: "Данни за акаунта",
+      profile: "Профил",
+      address: "Адрес",
+      agree: "Политика за поверителност",
+    },
+    email: "Имейл",
+    password: "Парола",
+    passwordNote: "поне 8 знака",
+    passwordConfirm: "Потвърди паролата",
+    passwordConfirmNote: "потвърди паролата",
+    next: "Продължи",
+    back: "Назад",
+    lastName: "Фамилия",
+    firstName: "Име",
+    userId: "ID на потребител",
+    userIdNote: "По избор. Ако го оставиш празно, ще получиш анонимно ID. Можеш да го промениш по-късно.",
+    postalCode: "Пощенски код",
+    prefecture: "Префектура",
+    city: "Град / населено място",
+    address1: "Адрес, ред 1",
+    address2: "Адрес, ред 2",
+    address2Note: "по избор",
+    country: "Държава",
+    search: "Търси",
+    skip: "Пропусни (само дигитални продукти)",
+    privacyTitle: "Политика за поверителност / Условия",
+    privacyBody: [
+      "Този магазин събира личните ти данни (име, имейл адрес, адрес) за обработване на поръчки и доставка на продукти.",
+      "Не споделяме данните ти с трети страни, освен когато е необходимо за изпълнение на поръчката.",
+      "Данните ти се съхраняват сигурно и по всяко време можеш да се свържеш с нас с искане за изтриването им.",
+      "Създавайки акаунт, се съгласяваш да получаваш имейли с потвърждение на поръчката и известие за доставка.",
+      "Всички покупки са окончателни, освен ако продуктът е повреден или не съответства на описанието.",
+      "При дигитални продукти не е възможно възстановяване на сумата след доставяне на съдържанието.",
+      "При физически продукти се свържи с нас в рамките на 7 дни от получаването, ако има проблем.",
+    ],
+    agreeCheck: "Прочетох политиката за поверителност и условията и съм съгласен с тях.",
+    createAccount: "Създай акаунт",
+    creating: "Създаване на акаунт...",
+    doneTitle: "Провери имейл кутията си",
+    doneBody1: "Изпратихме връзка за потвърждение на:",
+    backToShop: "Назад към магазина",
+    errMismatch: "Паролите не съвпадат",
+    errShort: "Паролата трябва да е поне 8 знака",
+    errDuplicate: "Този имейл адрес вече е регистриран. Влез.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -1134,7 +1184,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : lang === "ko" ? <>{c.doneBody1} <strong>{email}</strong>. 계정을 인증하려면 링크를 클릭해 주세요.</> : lang === "ar" ? <>{c.doneBody1} <strong>{email}</strong>. يرجى النقر على الرابط للتحقق من حسابك.</> : lang === "hu" ? <>{c.doneBody1} <strong>{email}</strong>. Kattints a hivatkozásra a fiókod megerősítéséhez.</> : lang === "ro" ? <>{c.doneBody1} <strong>{email}</strong>. Dă clic pe link pentru a-ți confirma contul.</> : lang === "sk" ? <>{c.doneBody1} <strong>{email}</strong>. Klikni na odkaz a potvrď si účet.</> : lang === "no" ? <>{c.doneBody1} <strong>{email}</strong>. Klikk på lenken for å bekrefte kontoen din.</> : lang === "fi" ? <>{c.doneBody1} <strong>{email}</strong>. Napsauta linkkiä vahvistaaksesi tilisi.</> : lang === "da" ? <>{c.doneBody1} <strong>{email}</strong>. Klik på linket for at verificere din konto.</> : lang === "sv" ? <>{c.doneBody1} <strong>{email}</strong>. Klicka på länken för att verifiera ditt konto.</> : lang === "pl" ? <>{c.doneBody1} <strong>{email}</strong>. Kliknij link, aby zweryfikować konto.</> : lang === "tr" ? <>{c.doneBody1} <strong>{email}</strong>. Hesabınızı doğrulamak için bağlantıya tıklayın.</> :lang === "ru" ? <>{c.doneBody1} <strong>{email}</strong>. Нажмите на ссылку, чтобы подтвердить аккаунт.</> :  <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : lang === "ko" ? <>{c.doneBody1} <strong>{email}</strong>. 계정을 인증하려면 링크를 클릭해 주세요.</> : lang === "ar" ? <>{c.doneBody1} <strong>{email}</strong>. يرجى النقر على الرابط للتحقق من حسابك.</> : lang === "hu" ? <>{c.doneBody1} <strong>{email}</strong>. Kattints a hivatkozásra a fiókod megerősítéséhez.</> : lang === "ro" ? <>{c.doneBody1} <strong>{email}</strong>. Dă clic pe link pentru a-ți confirma contul.</> : lang === "sk" ? <>{c.doneBody1} <strong>{email}</strong>. Klikni na odkaz a potvrď si účet.</> : lang === "bg" ? <>{c.doneBody1} <strong>{email}</strong>. Кликни на връзката и потвърди акаунта си.</> : lang === "no" ? <>{c.doneBody1} <strong>{email}</strong>. Klikk på lenken for å bekrefte kontoen din.</> : lang === "fi" ? <>{c.doneBody1} <strong>{email}</strong>. Napsauta linkkiä vahvistaaksesi tilisi.</> : lang === "da" ? <>{c.doneBody1} <strong>{email}</strong>. Klik på linket for at verificere din konto.</> : lang === "sv" ? <>{c.doneBody1} <strong>{email}</strong>. Klicka på länken för att verifiera ditt konto.</> : lang === "pl" ? <>{c.doneBody1} <strong>{email}</strong>. Kliknij link, aby zweryfikować konto.</> : lang === "tr" ? <>{c.doneBody1} <strong>{email}</strong>. Hesabınızı doğrulamak için bağlantıya tıklayın.</> :lang === "ru" ? <>{c.doneBody1} <strong>{email}</strong>. Нажмите на ссылку, чтобы подтвердить аккаунт.</> :  <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -1195,16 +1245,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : lang === "ko" ? "홍" : lang === "ar" ? "حسين" : lang === "hu" ? "Nagy" : lang === "ro" ? "Popescu" : lang === "sk" ? "Novák" : lang === "no" ? "Hansen" : lang === "fi" ? "Virtanen" : lang === "da" ? "Jensen" : lang === "sv" ? "Svensson" : lang === "pl" ? "Kowalski" : lang === "tr" ? "Yılmaz" : lang === "ru" ? "Иванов" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : lang === "ko" ? "홍" : lang === "ar" ? "حسين" : lang === "hu" ? "Nagy" : lang === "ro" ? "Popescu" : lang === "sk" ? "Novák" : lang === "bg" ? "Иванов" : lang === "no" ? "Hansen" : lang === "fi" ? "Virtanen" : lang === "da" ? "Jensen" : lang === "sv" ? "Svensson" : lang === "pl" ? "Kowalski" : lang === "tr" ? "Yılmaz" : lang === "ru" ? "Иванов" : "Yamada"} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : lang === "ko" ? "길동" : lang === "ar" ? "أحمد" : lang === "hu" ? "János" : lang === "ro" ? "Ion" : lang === "sk" ? "Ján" : lang === "no" ? "Ola" : lang === "fi" ? "Matti" : lang === "da" ? "Erik" : lang === "sv" ? "Erik" : lang === "pl" ? "Jan" : lang === "tr" ? "Ahmet" : lang === "ru" ? "Иван" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : lang === "ko" ? "길동" : lang === "ar" ? "أحمد" : lang === "hu" ? "János" : lang === "ro" ? "Ion" : lang === "sk" ? "Ján" : lang === "bg" ? "Иван" : lang === "no" ? "Ola" : lang === "fi" ? "Matti" : lang === "da" ? "Erik" : lang === "sv" ? "Erik" : lang === "pl" ? "Jan" : lang === "tr" ? "Ahmet" : lang === "ru" ? "Иван" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : lang === "ko" ? "선택 사항" : lang === "ar" ? "اختياري" : lang === "hu" ? "nem kötelező" : lang === "ro" ? "opțional" : lang === "sk" ? "voliteľné" : lang === "no" ? "valgfritt" : lang === "fi" ? "valinnainen" : lang === "da" ? "valgfrit" : lang === "sv" ? "valfritt" : lang === "pl" ? "opcjonalnie" : lang === "tr" ? "isteğe bağlı" : lang === "ru" ? "необязательно" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest rtl:tracking-normal text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : lang === "ko" ? "선택 사항" : lang === "ar" ? "اختياري" : lang === "hu" ? "nem kötelező" : lang === "ro" ? "opțional" : lang === "sk" ? "voliteľné" : lang === "bg" ? "по избор" : lang === "no" ? "valgfritt" : lang === "fi" ? "valinnainen" : lang === "da" ? "valgfrit" : lang === "sv" ? "valfritt" : lang === "pl" ? "opcjonalnie" : lang === "tr" ? "isteğe bağlı" : lang === "ru" ? "необязательно" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

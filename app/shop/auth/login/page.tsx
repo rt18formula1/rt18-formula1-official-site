@@ -428,6 +428,26 @@ const t = {
     sending: "Odosiela sa...",
     errCredentials: "Nesprávna e-mailová adresa alebo heslo.",
   },
+  bg: {
+    back: "Назад към магазина",
+    title: "Вход",
+    sub: "Влез в акаунта си",
+    email: "Имейл",
+    password: "Парола",
+    forgot: "Забравена парола?",
+    signIn: "Вход",
+    signingIn: "Влизане...",
+    noAccount: "Нямаш акаунт?",
+    createOne: "Създай акаунт",
+    resetTitle: "Възстановяване на парола",
+    resetSub: "Въведи имейл адреса си за връзка за възстановяване на паролата",
+    backToLogin: "Назад към входа",
+    resetSent: "Връзката за възстановяване на паролата беше изпратена!",
+    checkInbox: "Провери имейл кутията си.",
+    send: "Изпрати връзка за възстановяване на паролата",
+    sending: "Изпраща се...",
+    errCredentials: "Неправилен имейл адрес или парола.",
+  },
 };
 
 function LoginForm() {

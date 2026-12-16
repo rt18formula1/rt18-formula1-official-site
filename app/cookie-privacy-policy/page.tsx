@@ -1652,6 +1652,83 @@ const sk = {
     ]},
   ],
 };
+const bg = {
+  lang: "bg" as const,
+  title: "Политика за поверителност и бисквитки",
+  updated: "Последна актуализация: 17 юли 2026 г.",
+  intro: 'rt18_formula1 („сайтът“) се ангажира да защитава поверителността ти. Тази политика обяснява как събираме, използваме и управляваме информацията, когато използваш сайта.',
+  tocTitle: "Съдържание",
+  switchLabel: "Български",
+  backHome: "← Назад към началната страница",
+  contact: "Контакт →",
+  sections: [
+    { id: "s1", title: "1. Информация, която събираме", body: [
+      "Можем да събираме следната информация:",
+      "● Записи за достъп (IP адрес, тип браузър, посетени страници, URL на препратка, информация за устройството): събират се анонимно чрез Google Analytics.",
+      "● Формуляри за контакт / поръчки: име, имейл адрес и съдържанието, което изпращаш.",
+      "● Покупки в магазина: име на получателя, адрес, имейл адрес и подробности за поръчката. Информацията за плащането се управлява от Stripe и никога не се съхранява на нашите сървъри.",
+      "● Бисквитки и локално хранилище: използват се за запазване на езиковите предпочитания, съдържанието на количката и статуса на съгласието за бисквитки.",
+    ]},
+    { id: "s2", title: "2. Как използваме твоята информация", body: [
+      "Събраната информация използваме единствено за:",
+      "● Предоставяне, поддръжка и подобряване на услугите",
+      "● Отговаряне на запитвания и заявки",
+      "● Обработване на поръчки и осигуряване на доставката",
+      "● Анализ на трафика на сайта и подобряване на съдържанието",
+      "● Изпълнение на законови задължения",
+    ]},
+    { id: "s3", title: "3. Бисквитки", body: [
+      "Използваме бисквитки и локално хранилище за:",
+      "● Google Analytics за анализ на достъпа (виж раздел 4)",
+      "● Запазване на езиковите предпочитания (японски / английски / опростен китайски / испански / френски / немски / италиански / португалски / нидерландски / корейски / арабски / руски / турски / полски / шведски / датски / фински / норвежки / унгарски / румънски / словашки / български)",
+      "● Временно запазване на съдържанието на количката",
+      "● Управление на банера за съгласие за бисквитки",
+      'Ако откажеш бисквитките в банера за съгласие, няма да поставяме аналитични бисквитки. Можеш да изключиш бисквитките и в настройките на браузъра, но някои функции може да не работят правилно.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Този сайт използва услугата Google Analytics на Google LLC. Данните се събират анонимно чрез бисквитки и не идентифицират лица.",
+      "Данните се изпращат на сървърите на Google и се управляват в съответствие с политиката за поверителност на Google.",
+      "Отказ: https://tools.google.com/dlpage/gaoptout",
+      "Политика за поверителност на Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Споделяне с трети страни", body: [
+      "Не споделяме личните ти данни, освен в случаите:",
+      "● С твоето изрично съгласие",
+      "● Когато законът го изисква",
+      "● С доставчици на услуги, необходими за функционирането на сайта (куриери, Stripe и други).",
+      "Основни външни услуги: Supabase (база данни и удостоверяване) / Vercel (хостинг) / Stripe (плащания) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Сигурност", body: [
+      "Прилагаме подходящи мерки за сигурност за защита на личните данни.",
+      "· Цялата комуникация се осъществява чрез HTTPS (TLS криптиране).",
+      "· Удостоверяването се управлява от Supabase Auth.",
+      "· Информацията за плащането се управлява от Stripe и никога не се съхранява в нашата база данни.",
+      "Въпреки това не можем да гарантираме пълна сигурност в интернет.",
+    ]},
+    { id: "s7", title: "7. Външни връзки", body: [
+      "Този сайт съдържа връзки към Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub и Suzuri.",
+      "Не носим отговорност за техните практики за поверителност. Виж политиката за поверителност на всяка услуга.",
+    ]},
+    { id: "s8", title: "8. Поверителност на децата", body: [
+      "Съзнателно не събираме лични данни от деца под 13 години. Ако установим, че дете под 13 години е изпратило информация чрез нашите формуляри, ще я изтрием незабавно.",
+    ]},
+    { id: "s9", title: "9. Твоите права", body: [
+      "Можеш да поискаш:",
+      "● Достъп и потвърждение",
+      "● Корекция, допълване или изтриване",
+      "● Прекратяване на използването или изтриване",
+      "Свържи се с нас чрез формуляра за контакт. Ще ти отговорим след проверка на самоличността ти.",
+    ]},
+    { id: "s10", title: "10. Контакт", body: [
+      "За въпроси или заявки относно личните ти данни използвай формуляра за контакт на сайта.",
+      "Ще ти отговорим след проверка на самоличността ти, освен ако законът не предвижда друго.",
+    ]},
+    { id: "s11", title: "11. Промени в политиката", body: [
+      "Тази политика може да се променя при необходимост. Важните промени ще публикуваме на тази страница.",
+      "Актуалната версия винаги е налична на тази страница.",
+    ]},
+  ],
+};
 
 function PrivacyContent() {
   const searchParams = useSearchParams();
@@ -1699,17 +1776,19 @@ function PrivacyContent() {
                                           ? "ro"
                                           : pathname === "/sk" || pathname.startsWith("/sk/")
                                             ? "sk"
-                                            : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                            : pathname === "/bg" || pathname.startsWith("/bg/")
+                                              ? "bg"
+                                              : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "bg" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk" || paramLang === "bg") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -1717,7 +1796,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "bg" ? bg : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -1730,7 +1809,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -1753,6 +1832,7 @@ function PrivacyContent() {
             { value: "hu", label: "HU" },
             { value: "ro", label: "RO" },
             { value: "sk", label: "SK" },
+            { value: "bg", label: "BG" },
           ] as const).map((option) => (
             <button
               key={option.value}
