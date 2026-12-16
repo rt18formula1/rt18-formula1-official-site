@@ -18,16 +18,17 @@ const OPTIONS: { language: Language; label: string }[] = [
   { language: "ru", label: "RU" },
   { language: "tr", label: "TR" },
   { language: "pl", label: "PL" },
+  { language: "sv", label: "SV" },
 ];
 
-/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish language switcher. */
+/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish / Swedish language switcher. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
   return (
     <div
       className={`inline-flex items-center border border-black/15 rounded-full p-0.5 ${className}`}
       role="group"
-      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski"
+      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska"
     >
       {OPTIONS.map((option) => (
         <button
