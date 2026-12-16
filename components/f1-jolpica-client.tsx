@@ -381,7 +381,7 @@ export default function F1JolpicaClient() {
               { id: 'drivers',  en: 'Drivers',  ja: 'ドライバー', zh: '车手', es: 'Pilotos', fr: "Pilotes", de: "Fahrer", it: "Pilota", pt: "Piloto", nl: "Coureur" },
               { id: 'teams',    en: 'Teams',    ja: 'チーム', zh: '车队', es: 'Equipos', fr: "Écuries", de: "Teams", it: "Team", pt: "Equipe", nl: "Team" },
               { id: 'sns',      en: 'SNS Post', ja: 'SNS投稿', zh: 'SNS 帖文', es: 'Publicación SNS', fr: "Publication sur les réseaux sociaux", de: "Social-Media-Beitrag", it: "Post sui social media", pt: "Post nas redes sociais", nl: "Post op sociale media" },
-            ] as { id: 'schedule'|'races'|'drivers'|'teams'|'sns'; en: string; ja: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string; nl: string }[]).map(tab => (
+            ] as { id: 'schedule'|'races'|'drivers'|'teams'|'sns'; en: string; ja: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string }[]).map(tab => (
               <button
                 key={tab.id}
                 onClick={() => { setActiveTab(tab.id as any); setSelectedRace(null); setScrapeData(null); }}
