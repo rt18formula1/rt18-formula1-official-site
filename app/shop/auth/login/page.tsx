@@ -388,6 +388,26 @@ const t = {
     sending: "Küldés...",
     errCredentials: "Hibás e-mail-cím vagy jelszó.",
   },
+  ro: {
+    back: "Înapoi la magazin",
+    title: "Conectare",
+    sub: "Conectează-te la contul tău",
+    email: "E-mail",
+    password: "Parolă",
+    forgot: "Ai uitat parola?",
+    signIn: "Conectare",
+    signingIn: "Se conectează...",
+    noAccount: "Nu ai cont?",
+    createOne: "Creează un cont",
+    resetTitle: "Resetare parolă",
+    resetSub: "Introdu adresa de e-mail pentru linkul de resetare",
+    backToLogin: "Înapoi la conectare",
+    resetSent: "Linkul de resetare a fost trimis!",
+    checkInbox: "Verifică-ți căsuța de e-mail.",
+    send: "Trimite linkul de resetare",
+    sending: "Se trimite...",
+    errCredentials: "Adresă de e-mail sau parolă incorectă.",
+  },
 };
 
 function LoginForm() {

@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no/hu alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no/hu/ro alternates. */
   alternateBase?: string;
 }
 
@@ -89,7 +89,11 @@ function hungarianPath(path: string): string {
   return path === '/' ? '/hu' : `/hu${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no + hu entries with hreflang alternates. */
+function romanianPath(path: string): string {
+  return path === '/' ? '/ro' : `/ro${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no + hu + ro entries with hreflang alternates. */
 const LOCALIZED_PATH_FNS = [
   englishPath,
   chinesePath,
@@ -109,23 +113,25 @@ const LOCALIZED_PATH_FNS = [
   finnishPath,
   norwegianPath,
   hungarianPath,
+  romanianPath,
 ];
 
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) => {
     if (!page.alternateBase) return [page];
-    // News articles are the bulk of the sitemap: to stay under the ISR 20MB
-    // limit, only the Japanese entry carries the full hreflang alternate set
-    // and each localized entry is listed without alternates. Reciprocity is
+    // Detail pages (news articles, portfolio works, albums/backnumbers) are
+    // the bulk of the sitemap: to stay under the ISR 20MB limit, only the
+    // Japanese entry carries the full hreflang alternate set and each
+    // localized entry is listed with loc + lastmod only. Reciprocity is
     // still provided by the hreflang tags in each page's HTML head.
-    // Static pages (and portfolio/album pages) keep alternates on every entry.
-    const isNewsArticle = page.alternateBase.startsWith('/news/');
+    // Static pages keep alternates on every entry.
+    const isDetailPage = /^\/(news|portfolio|albums|backnumber)\//.test(page.alternateBase);
     return [
       page,
       ...LOCALIZED_PATH_FNS.map((pathFn) => ({
         ...page,
         url: pathFn(page.alternateBase as string),
-        alternateBase: isNewsArticle ? undefined : page.alternateBase,
+        alternateBase: isDetailPage ? undefined : page.alternateBase,
       })),
     ];
   });
@@ -197,7 +203,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no・/hu エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no・/hu・/ro エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -227,6 +233,7 @@ ${allPages
           ['fi', finnishPath(page.alternateBase)],
           ['no', norwegianPath(page.alternateBase)],
           ['hu', hungarianPath(page.alternateBase)],
+          ['ro', romanianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
@@ -279,6 +286,7 @@ ${fallbackPages
           ['fi', finnishPath(page.alternateBase)],
           ['no', norwegianPath(page.alternateBase)],
           ['hu', hungarianPath(page.alternateBase)],
+          ['ro', romanianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
