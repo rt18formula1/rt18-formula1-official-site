@@ -328,6 +328,26 @@ const t = {
     sending: "Sender...",
     errCredentials: "Forkert e-mailadresse eller adgangskode.",
   },
+  fi: {
+    back: "Takaisin kauppaan",
+    title: "Kirjaudu sisään",
+    sub: "Kirjaudu tilillesi",
+    email: "Sähköposti",
+    password: "Salasana",
+    forgot: "Unohditko salasanasi?",
+    signIn: "Kirjaudu sisään",
+    signingIn: "Kirjaudutaan sisään...",
+    noAccount: "Eikö sinulla ole vielä tiliä?",
+    createOne: "Luo tili",
+    resetTitle: "Nollaa salasana",
+    resetSub: "Syötä sähköpostiosoitteesi saadaksesi nollauslinkin",
+    backToLogin: "Takaisin kirjautumiseen",
+    resetSent: "Nollauslinkki on lähetetty!",
+    checkInbox: "Tarkista sähköpostisi.",
+    send: "Lähetä nollauslinkki",
+    sending: "Lähetetään...",
+    errCredentials: "Virheellinen sähköpostiosoite tai salasana.",
+  },
 };
 
 function LoginForm() {

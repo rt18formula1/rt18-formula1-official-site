@@ -21,6 +21,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
   const tr = language === "tr";
   const pl = language === "pl";
   const sv = language === "sv";
+  const fi = language === "fi";
   const da = language === "da";
 
   // First verify the album exists
@@ -40,7 +41,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="mb-8">
           <Link href={`${prefix}/portfolio`} className="text-gray-500 hover:underline mb-4 inline-block">
-            {ja ? "← ポートフォリオに戻る" : zh ? "← 返回作品集" : es ? "← Volver al portafolio" : fr ? "← Retour au portfolio" : de ? "← Zurück zum Portfolio" : it ? "← Torna al portfolio" : pt ? "← Voltar ao portfólio" : nl ? "← Terug naar portfolio" : ko ? "← 포트폴리오로 돌아가기" : ar ? "العودة إلى معرض الأعمال →" : da ? "← Tilbage til portfolien" : sv ? "← Tillbaka till portfolion" : pl ? "← Wróć do portfolio" : tr ? "← Portföye Dön" : ru ? "← Назад к портфолио" : "← Back to Portfolio"}
+            {ja ? "← ポートフォリオに戻る" : zh ? "← 返回作品集" : es ? "← Volver al portafolio" : fr ? "← Retour au portfolio" : de ? "← Zurück zum Portfolio" : it ? "← Torna al portfolio" : pt ? "← Voltar ao portfólio" : nl ? "← Terug naar portfolio" : ko ? "← 포트폴리오로 돌아가기" : ar ? "العودة إلى معرض الأعمال →" : fi ? "← Takaisin portfolioon" : da ? "← Tilbage til portfolien" : sv ? "← Tillbaka till portfolion" : pl ? "← Wróć do portfolio" : tr ? "← Portföye Dön" : ru ? "← Назад к портфолио" : "← Back to Portfolio"}
           </Link>
           <h1 className="text-4xl font-bold mb-2">
             {(ja || zh) ? album.name_ja || album.name_en : album.name_en}
@@ -51,7 +52,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
         </div>
 
         {portfolioList.length === 0 ? (
-          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : zh ? "该相册暂无作品。" : es ? "No hay obras en este álbum." : fr ? "Aucune œuvre dans cet album." : de ? "Keine Werke in diesem Album." : it ? "Nessuna opera in questo album." : pt ? "Nenhuma obra neste álbum." : nl ? "Geen werken in dit album." : ko ? "이 앨범에 작품이 없습니다." : ar ? "لا توجد أعمال في هذا الألبوم." : da ? "Der er ingen værker i dette album." : sv ? "Det finns inga verk i detta album." : pl ? "Brak prac w tym albumie." : tr ? "Bu albümde çalışma bulunmuyor." : ru ? "В этом альбоме нет работ." : "No works in this album."}</p>
+          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : zh ? "该相册暂无作品。" : es ? "No hay obras en este álbum." : fr ? "Aucune œuvre dans cet album." : de ? "Keine Werke in diesem Album." : it ? "Nessuna opera in questo album." : pt ? "Nenhuma obra neste álbum." : nl ? "Geen werken in dit album." : ko ? "이 앨범에 작품이 없습니다." : ar ? "لا توجد أعمال في هذا الألبوم." : fi ? "Tässä albumissa ei ole teoksia." : da ? "Der er ingen værker i dette album." : sv ? "Det finns inga verk i detta album." : pl ? "Brak prac w tym albumie." : tr ? "Bu albümde çalışma bulunmuyor." : ru ? "В этом альбоме нет работ." : "No works in this album."}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {portfolioList.map((work) => (
