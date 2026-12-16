@@ -7,7 +7,7 @@ export function generateImageAlt(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' | 'lv' = 'ja'
 ): string {
   if (!title) {
     // タイトルがない場合はデフォルトaltを返す
@@ -40,7 +40,7 @@ export function generateImageAlt(
 }
 
 // デフォルトalt属性
-function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' = 'ja'): string {
+function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' | 'lv' = 'ja'): string {
   if (language === 'zh') {
     const defaultsZh = {
       news: 'F1新闻文章 - rt18_formula1',
@@ -261,6 +261,16 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' 
     };
     return defaultsLt[type as keyof typeof defaultsLt] || 'rt18_formula1';
   }
+  if (language === 'lv') {
+    const defaultsLv = {
+      news: 'Formulas 1 jaunumu raksts - rt18_formula1',
+      portfolio: 'Formulas 1 fanu māksla - rt18_formula1',
+      album: 'Formulas 1 albumu galerija - rt18_formula1',
+      profile: 'rt18_formula1 profils',
+      sns: 'Saite uz sociālajiem tīkliem - rt18_formula1'
+    };
+    return defaultsLv[type as keyof typeof defaultsLv] || 'rt18_formula1';
+  }
   if (language === 'da') {
     const defaultsDa = {
       news: 'Formel 1-nyhedsartikel - rt18_formula1',
@@ -292,7 +302,7 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' 
 }
 
 // コンテキスト接頭辞
-function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' = 'ja'): string {
+function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' | 'lv' = 'ja'): string {
   if (language === 'zh') {
     const prefixesZh = {
       news: 'F1新闻：',
@@ -513,6 +523,16 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
     };
     return prefixesLt[type as keyof typeof prefixesLt] || '';
   }
+  if (language === 'lv') {
+    const prefixesLv = {
+      news: 'Formulas 1 jaunumi: ',
+      portfolio: 'Formulas 1 fanu māksla: ',
+      album: 'Formulas 1 albums: ',
+      profile: '',
+      sns: ''
+    };
+    return prefixesLv[type as keyof typeof prefixesLv] || '';
+  }
   if (language === 'da') {
     const prefixesDa = {
       news: 'Formel 1-nyheder: ',
@@ -544,7 +564,7 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
 }
 
 // コンテキスト接尾辞
-function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' = 'ja'): string {
+function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' | 'lv' = 'ja'): string {
   if (language === 'zh') {
     const suffixesZh = {
       news: ' - Formula 1最新新闻',
@@ -765,6 +785,16 @@ function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'f
     };
     return suffixesLt[type as keyof typeof suffixesLt] || '';
   }
+  if (language === 'lv') {
+    const suffixesLv = {
+      news: ' - Jaunākie Formulas 1 jaunumi',
+      portfolio: ' - Formulas 1 ilustrācija',
+      album: ' - Formulas 1 galerija',
+      profile: ' - rt18_formula1',
+      sns: ' - rt18_formula1'
+    };
+    return suffixesLv[type as keyof typeof suffixesLv] || '';
+  }
   if (language === 'da') {
     const suffixesDa = {
       news: ' - Seneste Formel 1-nyheder',
@@ -819,7 +849,7 @@ export function generateImageProps(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'nl' | 'ko' | 'ar' | 'ru' | 'tr' | 'pl' | 'sv' | 'da' | 'fi' | 'no' | 'hu' | 'ro' | 'sk' | 'bg' | 'hr' | 'sl' | 'lt' | 'lv' = 'ja'
 ) {
   const alt = generateImageAlt(title, type, additionalContext, language);
   

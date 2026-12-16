@@ -451,6 +451,23 @@ const AICrawlPage = () => {
         <li><a href="https://rt18-formula1.meteora-cs.com/lt/shop">Parduotuvė (lietuvių)</a></li>
       </ul>
 
+
+      <h2>Kopsavilkums latviešu valodā</h2>
+      <p>
+        rt18_formula1 publicē Formulas 1 fanu mākslu un ilustrācijas, jaunākos F1 jaunumus un sacīkšu kalendāru.
+        Vietne ir pieejama japāņu (noklusējuma), angļu <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>, vienkāršotā ķīniešu <a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>, spāņu <a href="https://rt18-formula1.meteora-cs.com/es">/es</a>, franču <a href="https://rt18-formula1.meteora-cs.com/fr">/fr</a>, vācu <a href="https://rt18-formula1.meteora-cs.com/de">/de</a>, itāļu <a href="https://rt18-formula1.meteora-cs.com/it">/it</a>, portugāļu <a href="https://rt18-formula1.meteora-cs.com/pt">/pt</a>, nīderlandiešu <a href="https://rt18-formula1.meteora-cs.com/nl">/nl</a>, korejiešu <a href="https://rt18-formula1.meteora-cs.com/ko">/ko</a>, arābu <a href="https://rt18-formula1.meteora-cs.com/ar">/ar</a>, krievu <a href="https://rt18-formula1.meteora-cs.com/ru">/ru</a>, turku <a href="https://rt18-formula1.meteora-cs.com/tr">/tr</a>, poļu <a href="https://rt18-formula1.meteora-cs.com/pl">/pl</a>, zviedru <a href="https://rt18-formula1.meteora-cs.com/sv">/sv</a>, dāņu <a href="https://rt18-formula1.meteora-cs.com/da">/da</a>, somu <a href="https://rt18-formula1.meteora-cs.com/fi">/fi</a>, norvēģu <a href="https://rt18-formula1.meteora-cs.com/no">/no</a>, ungāru <a href="https://rt18-formula1.meteora-cs.com/hu">/hu</a>, rumāņu <a href="https://rt18-formula1.meteora-cs.com/ro">/ro</a>, slovāku <a href="https://rt18-formula1.meteora-cs.com/sk">/sk</a>, bulgāru <a href="https://rt18-formula1.meteora-cs.com/bg">/bg</a>, horvātu <a href="https://rt18-formula1.meteora-cs.com/hr">/hr</a>, slovēņu <a href="https://rt18-formula1.meteora-cs.com/sl">/sl</a>, lietuviešu <a href="https://rt18-formula1.meteora-cs.com/lt">/lt</a> un latviešu <a href="https://rt18-formula1.meteora-cs.com/lv">/lv</a> valodā.
+        Jaunumu raksti sākotnēji tiek publicēti japāņu valodā; latviešu versijā tie tiek rādīti oriģinālvalodā.
+        Kontakti: contact@meteora-cs.com
+      </p>
+      <ul>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv">Sākums (latviešu)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv/news">Jaunumi (latviešu)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv/calendar">Kalendārs (latviešu)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv/portfolio">Portfelis (latviešu)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv/f1-database">F1 datubāze (latviešu)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lv/shop">Veikals (latviešu)</a></li>
+      </ul>
+
       <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );

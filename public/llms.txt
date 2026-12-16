@@ -710,4 +710,33 @@ Formulės 1 fanų kūrybą ir iliustracijas, naujausias F1 naujienas, lenktynių
 ### Kaip galiu susisiekti?
 Rašyk contact@meteora-cs.com.
 
+
+## Latviešu
+
+> rt18_formula1 publicē Formulas 1 fanu mākslu un ilustrācijas, jaunākos F1 jaunumus un sacīkšu kalendāru. Vietne ir pieejama japāņu (noklusējuma), angļu /en, vienkāršotā ķīniešu /zh, spāņu /es, franču /fr, vācu /de, itāļu /it, portugāļu /pt, nīderlandiešu /nl, korejiešu /ko, arābu /ar, krievu /ru, turku /tr, poļu /pl, zviedru /sv, dāņu /da, somu /fi, norvēģu /no, ungāru /hu, rumāņu /ro, slovāku /sk, bulgāru /bg, horvātu /hr, slovēņu /sl, lietuviešu /lt un latviešu /lv valodā. Jaunumu raksti sākotnēji tiek publicēti japāņu valodā; latviešu versijā tie tiek rādīti oriģinālvalodā.
+
+- Vietnes nosaukums: rt18_formula1
+- Latviešu versijas URL: https://rt18-formula1.meteora-cs.com/lv
+- Kontakti: contact@meteora-cs.com
+
+### Galvenās lapas (latviešu)
+
+- [Sākums](https://rt18-formula1.meteora-cs.com/lv): Jaunākās ilustrācijas, jaunumi un grafiks
+- [Jaunumi](https://rt18-formula1.meteora-cs.com/lv/news): Jaunākie Formulas 1 jaunumi, sacīkšu un kvalifikācijas rezultāti
+- [Kalendārs](https://rt18-formula1.meteora-cs.com/lv/calendar): F1 sacīkšu kalendārs ar treniņu, kvalifikācijas un sacīkšu laikiem
+- [Portfelis](https://rt18-formula1.meteora-cs.com/lv/portfolio): Formulas 1 fanu māksla un ilustrācijas
+- [F1 datubāze](https://rt18-formula1.meteora-cs.com/lv/f1-database): Formulas 1 dati, grafiks, rezultāti, piloti un komandas
+- [Veikals](https://rt18-formula1.meteora-cs.com/lv/shop): Digitālais saturs, preces un pasūtījuma ilustrācijas
+
+### Bieži uzdotie jautājumi (latviešu)
+
+### Kas ir rt18_formula1?
+rt18_formula1 ir radošais vārds, ar kuru tiek veidota Formulas 1 fanu māksla un ilustrācijas, kā arī publicēti F1 jaunumi un sacīkšu kalendāra atjauninājumi, un šī ir tā oficiālā vietne.
+
+### Ko es varu atrast šajā vietnē?
+Formulas 1 fanu mākslu un ilustrācijas, jaunākos F1 jaunumus, sacīkšu kalendāru un F1 datubāzi.
+
+### Kā es varu sazināties?
+Raksti uz contact@meteora-cs.com.
+
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml

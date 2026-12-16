@@ -1,4 +1,4 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt";
+export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt" | "lv";
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -25,7 +25,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   sk: "/sk",
   bg: "/bg",
   hr: "/hr",
-  sl: "/sl", lt: "/lt",
+  sl: "/sl", lt: "/lt", lv: "/lv",
 };
 
 /** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
@@ -53,7 +53,7 @@ export const LANGUAGE_TAG: Record<Language, string> = {
   sk: "sk",
   bg: "bg",
   hr: "hr",
-  sl: "sl", lt: "lt",
+  sl: "sl", lt: "lt", lv: "lv",
 };
 
 /** Open Graph locale per language. */
@@ -81,7 +81,7 @@ export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
   sk: "sk_SK",
   bg: "bg_BG",
   hr: "hr_HR",
-  sl: "sl_SI", lt: "lt_LT",
+  sl: "sl_SI", lt: "lt_LT", lv: "lv_LV",
 };
 
 export const translations = {
@@ -685,6 +685,31 @@ export const translations = {
     calendarSection: "Kalendorius",
 
   },
+  lv: {
+    navHome: "Sākums",
+    navProfile: "Profils",
+    navNews: "Jaunumi",
+    navPortfolio: "Portfelis",
+    navRequest: "Pasūtījums",
+    navContact: "Kontakti",
+    navCalendar: "Kalendārs",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ Skatīt vairāk",
+    portfolioMore: "→ Skatīt vairāk",
+    newsSection: "Jaunumi",
+    portfolioSection: "Portfelis",
+    profileHeading: "Profils",
+    requestHeading: "Pasūtījuma ilustrācijas",
+    requestText: "Ilustrāciju pieprasījumus un pasūtījumus sūti šeit.",
+    requestBtn: "Pasūtījums",
+    contactHeading: "Kontakti",
+    contactText: "Jautājumus un pieprasījumus sūti šeit.",
+    contactBtn: "Sazinies ar mums",
+    readMore: "Lasīt vairāk →",
+    calendarSection: "Kalendārs",
+
+  },
   tr: {
     navHome: "Ana Sayfa",
     navProfile: "Profil",
@@ -714,7 +739,7 @@ export const translations = {
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr, /sl and /lt. */
+/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr, /sl, /lt and /lv. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
@@ -762,10 +787,11 @@ export function languageFromPathname(pathname: string): Language | null {
   if (pathname === "/hr" || pathname.startsWith("/hr/")) return "hr";
   if (pathname === "/sl" || pathname.startsWith("/sl/")) return "sl";
   if (pathname === "/lt" || pathname.startsWith("/lt/")) return "lt";
+  if (pathname === "/lv" || pathname.startsWith("/lv/")) return "lv";
   return null;
 }
 
-/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr, /sl or /lt prefix, returning the Japanese (default) path. */
+/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr, /sl, /lt or /lv prefix, returning the Japanese (default) path. */
 export function stripLanguagePrefix(pathname: string): string {
   const language = languageFromPathname(pathname);
   if (!language) return pathname;
@@ -867,6 +893,10 @@ export function isSlovenianPath(pathname: string): boolean {
 
 export function isLithuanianPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "lt";
+}
+
+export function isLatvianPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "lv";
 }
 
 /** @deprecated Use stripLanguagePrefix. */

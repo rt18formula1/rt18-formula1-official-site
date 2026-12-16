@@ -29,16 +29,17 @@ const OPTIONS: { language: Language; label: string }[] = [
   { language: "hr", label: "HR" },
   { language: "sl", label: "SL" },
   { language: "lt", label: "LT" },
+  { language: "lv", label: "LV" },
 ];
 
-/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish / Swedish / Danish / Finnish / Norwegian / Hungarian / Romanian / Slovak / Bulgarian / Croatian / Slovenian / Lithuanian language switcher. */
+/** Segmented Japanese / English / Simplified Chinese / Spanish / French / German / Italian / Portuguese / Dutch / Korean / Arabic / Russian / Turkish / Polish / Swedish / Danish / Finnish / Norwegian / Hungarian / Romanian / Slovak / Bulgarian / Croatian / Slovenian / Lithuanian / Latvian language switcher. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
   return (
     <div
       className={`inline-flex items-center border border-black/15 rounded-full p-0.5 ${className}`}
       role="group"
-      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български / Hrvatski / Slovenščina / Lietuvių"
+      aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български / Hrvatski / Slovenščina / Lietuvių / Latviešu"
     >
       {OPTIONS.map((option) => (
         <button

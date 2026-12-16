@@ -1964,6 +1964,84 @@ const lt = {
   ],
 };
 
+const lv = {
+  lang: "lv" as const,
+  title: "Privātuma un sīkdatņu politika",
+  updated: "Pēdējoreiz atjaunināts: 2026. gada 17. jūlijā",
+  intro: 'rt18_formula1 („vietne“) apņemas aizsargāt tavu privātumu. Šī politika skaidro, kā mēs vācam, izmantojam un apstrādājam informāciju, kad izmanto vietni.',
+  tocTitle: "Saturs",
+  switchLabel: "Latviešu",
+  backHome: "← Atpakaļ uz sākumlapu",
+  contact: "Kontakti →",
+  sections: [
+    { id: "s1", title: "1. Informācija, ko mēs vācam", body: [
+      "Mēs varam vākt šādu informāciju:",
+      "● Piekļuves ieraksti (IP adrese, pārlūkprogrammas veids, apmeklētās lapas, novirzītāja URL, ierīces informācija): tiek vākti anonīmi, izmantojot Google Analytics.",
+      "● Kontaktformas / pasūtījumi: vārds, e-pasta adrese un tavs iesniegtais saturs.",
+      "● Pirkumi veikalā: saņēmēja vārds, adrese, e-pasta adrese un pasūtījuma detaļas. Maksājumu datus apstrādā Stripe, un tie nekad netiek glabāti mūsu serveros.",
+      "● Sīkdatnes un vietējā krātuve: tiek izmantotas valodas iestatījumu, groza satura un sīkdatņu piekrišanas statusa glabāšanai.",
+    ]},
+    { id: "s2", title: "2. Kā mēs izmantojam tavu informāciju", body: [
+      "Savākto informāciju mēs izmantojam tikai, lai:",
+      "● Sniegtu, uzturētu un uzlabotu pakalpojumus",
+      "● Atbildētu uz jautājumiem un pieprasījumiem",
+      "● Apstrādātu pasūtījumus un nodrošinātu piegādi",
+      "● Analizētu vietnes datplūsmu un uzlabotu saturu",
+      "● Izpildītu juridiskās saistības",
+    ]},
+    { id: "s3", title: "3. Sīkdatnes", body: [
+      "Mēs izmantojam sīkdatnes un vietējo krātuvi:",
+      "● Google Analytics piekļuves analīzei (sk. 4. sadaļu)",
+      "● Valodas iestatījumu glabāšanai (japāņu / angļu / vienkāršotā ķīniešu / spāņu / franču / vācu / itāļu / portugāļu / nīderlandiešu / korejiešu / arābu / krievu / turku / poļu / zviedru / dāņu / somu / norvēģu / ungāru / rumāņu / slovāku / bulgāru / horvātu / slovēņu / lietuviešu / latviešu)",
+      "● Groza satura īslaicīgai glabāšanai",
+      "● Sīkdatņu piekrišanas joslas pārvaldībai",
+      'Ja piekrišanas joslā atteiksies no sīkdatnēm, analītiskās sīkdatnes netiks iestatītas. Sīkdatnes vari atspējot arī pārlūkprogrammas iestatījumos, taču dažas funkcijas var nedarboties pareizi.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Šī vietne izmanto Google LLC pakalpojumu Google Analytics. Dati, izmantojot sīkdatnes, tiek vākti anonīmi un neidentificē personas.",
+      "Dati tiek nosūtīti uz Google serveriem un apstrādāti saskaņā ar Google privātuma politiku.",
+      "Atteikšanās: https://tools.google.com/dlpage/gaoptout",
+      "Google privātuma politika: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Dalīšanās ar trešajām pusēm", body: [
+      "Mēs nedalāmies ar taviem personas datiem, izņemot gadījumus:",
+      "● Kad esam saņēmuši tavu skaidru piekrišanu",
+      "● Kad to pieprasa likums",
+      "● Ar pakalpojumu sniedzējiem, kas nepieciešami vietnes darbībai (piegādes dienestiem, Stripe u. c.).",
+      "Galvenie ārējie pakalpojumi: Supabase (datubāze un autentifikācija) / Vercel (mitināšana) / Stripe (maksājumi) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Drošība", body: [
+      "Mēs īstenojam atbilstošus drošības pasākumus personas datu aizsardzībai.",
+      "· Visa saziņa notiek, izmantojot HTTPS (TLS šifrēšanu).",
+      "· Autentifikāciju pārvalda Supabase Auth.",
+      "· Maksājumu datus pārvalda Stripe, un tie nekad netiek glabāti mūsu datubāzē.",
+      "Tomēr pilnīgu drošību internetā nevaram garantēt.",
+    ]},
+    { id: "s7", title: "7. Ārējās saites", body: [
+      "Šajā vietnē ir saites uz Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub un Suzuri.",
+      "Mēs neatbildam par to privātuma praksi. Lūdzu, iepazīsties ar katra pakalpojuma privātuma politiku.",
+    ]},
+    { id: "s8", title: "8. Bērnu privātums", body: [
+      "Mēs apzināti nevācam personas datus no bērniem, kas jaunāki par 13 gadiem. Ja uzzināsim, ka bērns, kas jaunāks par 13 gadiem, ir iesniedzis informāciju, izmantojot mūsu formas, mēs to nekavējoties dzēsīsim.",
+    ]},
+    { id: "s9", title: "9. Tavas tiesības", body: [
+      "Tu vari pieprasīt:",
+      "● Piekļuvi un apstiprinājumu",
+      "● Labošanu, papildināšanu vai dzēšanu",
+      "● Izmantošanas pārtraukšanu vai dzēšanu",
+      "Sazinies ar mums, izmantojot kontaktformu. Mēs atbildēsim pēc tavas identitātes pārbaudes.",
+    ]},
+    { id: "s10", title: "10. Kontakti", body: [
+      "Ja tev ir jautājumi vai pieprasījumi par saviem personas datiem, izmanto vietnes kontaktformu.",
+      "Mēs atbildēsim pēc tavas identitātes pārbaudes, ja vien likums nenosaka citādi.",
+    ]},
+    { id: "s11", title: "11. Politikas izmaiņas", body: [
+      "Šī politika vajadzības gadījumā var tikt mainīta. Būtiskas izmaiņas publicēsim šajā lapā.",
+      "Aktuālā versija vienmēr ir pieejama šajā lapā.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -2018,17 +2096,19 @@ function PrivacyContent() {
                                                   ? "sl"
                                                   : pathname === "/lt" || pathname.startsWith("/lt/")
                                                     ? "lt"
-                                                    : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "bg" ? paramLang : paramLang === "hr" ? paramLang : paramLang === "sl" ? paramLang : paramLang === "lt" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                                    : pathname === "/lv" || pathname.startsWith("/lv/")
+                                                      ? "lv"
+                                                      : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt" | "lv">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "bg" ? paramLang : paramLang === "hr" ? paramLang : paramLang === "sl" ? paramLang : paramLang === "lt" ? paramLang : paramLang === "lv" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk" || paramLang === "bg" || paramLang === "hr" || paramLang === "sl" || paramLang === "lt") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk" || paramLang === "bg" || paramLang === "hr" || paramLang === "sl" || paramLang === "lt" || paramLang === "lv") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt" | "lv") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -2036,7 +2116,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "bg" ? bg : lang === "hr" ? hr : lang === "sl" ? sl : lang === "lt" ? lt : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "bg" ? bg : lang === "hr" ? hr : lang === "sl" ? sl : lang === "lt" ? lt : lang === "lv" ? lv : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -2049,7 +2129,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български / Hrvatski / Slovenščina / Lietuvių">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български / Hrvatski / Slovenščina / Lietuvių / Latviešu">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -2076,6 +2156,7 @@ function PrivacyContent() {
             { value: "hr", label: "HR" },
             { value: "sl", label: "SL" },
             { value: "lt", label: "LT" },
+            { value: "lv", label: "LV" },
           ] as const).map((option) => (
             <button
               key={option.value}

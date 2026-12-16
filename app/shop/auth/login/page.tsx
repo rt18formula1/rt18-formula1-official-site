@@ -508,6 +508,26 @@ const t = {
     sending: "Siunčiama...",
     errCredentials: "Neteisingas el. pašto adresas arba slaptažodis.",
   },
+  lv: {
+    back: "Atpakaļ uz veikalu",
+    title: "Pieteikšanās",
+    sub: "Piesakies savā kontā",
+    email: "E-pasts",
+    password: "Parole",
+    forgot: "Aizmirsi paroli?",
+    signIn: "Pieteikšanās",
+    signingIn: "Notiek pieteikšanās...",
+    noAccount: "Nav konta?",
+    createOne: "Izveidot kontu",
+    resetTitle: "Paroles atiestatīšana",
+    resetSub: "Ievadi savu e-pasta adresi, lai saņemtu paroles atiestatīšanas saiti",
+    backToLogin: "Atpakaļ uz pieteikšanos",
+    resetSent: "Paroles atiestatīšanas saite ir nosūtīta!",
+    checkInbox: "Pārbaudi savu iesūtni.",
+    send: "Sūtīt paroles atiestatīšanas saiti",
+    sending: "Tiek sūtīts...",
+    errCredentials: "Nepareiza e-pasta adrese vai parole.",
+  },
 };
 
 function LoginForm() {
