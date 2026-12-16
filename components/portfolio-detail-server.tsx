@@ -26,6 +26,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
   const ro = language === "ro";
   const sk = language === "sk";
   const bg = language === "bg";
+  const hr = language === "hr";
   const no = language === "no";
   const fi = language === "fi";
   const da = language === "da";
@@ -43,7 +44,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
         <div className="mb-12">
           <Link href={`${prefix}/portfolio`} className="text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 hover:text-black transition-colors flex items-center gap-2 group">
-            <span className="inline-block group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:-scale-x-100 transition-transform">←</span> {ja ? "ポートフォリオに戻る" : zh ? "返回作品集" : es ? "Volver al portafolio" : fr ? "Retour au portfolio" : de ? "Zurück zum Portfolio" : it ? "Torna al portfolio" : pt ? "Voltar ao portfólio" : nl ? "Terug naar portfolio" : ko ? "포트폴리오로 돌아가기" : ar ? "العودة إلى معرض الأعمال" : hu ? "Vissza a portfólióhoz" : ro ? "Înapoi la portofoliu" : sk ? "Späť na portfólio" : bg ? "Назад към портфолиото" : no ? "Tilbake til portfolioen" : fi ? "Takaisin portfolioon" : da ? "Tilbage til portfolien" : sv ? "Tillbaka till portfolion" : pl ? "Wróć do portfolio" : tr ? "Portföye Dön" : ru ? "Назад к портфолио" : "Back to Portfolio"}
+            <span className="inline-block group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:-scale-x-100 transition-transform">←</span> {ja ? "ポートフォリオに戻る" : zh ? "返回作品集" : es ? "Volver al portafolio" : fr ? "Retour au portfolio" : de ? "Zurück zum Portfolio" : it ? "Torna al portfolio" : pt ? "Voltar ao portfólio" : nl ? "Terug naar portfolio" : ko ? "포트폴리오로 돌아가기" : ar ? "العودة إلى معرض الأعمال" : hu ? "Vissza a portfólióhoz" : ro ? "Înapoi la portofoliu" : sk ? "Späť na portfólio" : bg ? "Назад към портфолиото" : hr ? "Natrag na portfelj" : no ? "Tilbake til portfolioen" : fi ? "Takaisin portfolioon" : da ? "Tilbage til portfolien" : sv ? "Tillbaka till portfolion" : pl ? "Wróć do portfolio" : tr ? "Portföye Dön" : ru ? "Назад к портфолио" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -77,7 +78,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
             <Link href={`${prefix}/portfolio/${prev.id}`} className="group flex-1 flex items-center gap-4 text-start w-full">
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">←</div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{ja ? "前の作品" : zh ? "上一件作品" : es ? "Anterior" : fr ? "Précédent" : de ? "Vorheriges" : it ? "Precedente" : pt ? "Anterior" : nl ? "Vorige" : ko ? "이전" : ar ? "السابق" : hu ? "Előző" : ro ? "Anterior" : sk ? "Predchádzajúce" : bg ? "Предишна" : no ? "Forrige" : fi ? "Edellinen" : da ? "Forrige" : sv ? "Föregående" : pl ? "Poprzednia" : tr ? "Önceki" : ru ? "Назад" : "Previous"}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{ja ? "前の作品" : zh ? "上一件作品" : es ? "Anterior" : fr ? "Précédent" : de ? "Vorheriges" : it ? "Precedente" : pt ? "Anterior" : nl ? "Vorige" : ko ? "이전" : ar ? "السابق" : hu ? "Előző" : ro ? "Anterior" : sk ? "Predchádzajúce" : bg ? "Предишна" : hr ? "Prethodni" : no ? "Forrige" : fi ? "Edellinen" : da ? "Forrige" : sv ? "Föregående" : pl ? "Poprzednia" : tr ? "Önceki" : ru ? "Назад" : "Previous"}</p>
                 <p className="font-bold line-clamp-1">{(ja || zh) ? prev.title_ja || prev.title_en : prev.title_en}</p>
               </div>
             </Link>
@@ -86,7 +87,7 @@ export async function PortfolioDetailWithLanguage({ id, language }: { id: string
           {next ? (
             <Link href={`${prefix}/portfolio/${next.id}`} className="group flex-1 flex items-center gap-4 text-end justify-end w-full">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{ja ? "次の作品" : zh ? "下一件作品" : es ? "Siguiente" : fr ? "Suivant" : de ? "Nächstes" : it ? "Successiva" : pt ? "Próxima" : nl ? "Volgende" : ko ? "다음" : ar ? "التالي" : hu ? "Következő" : ro ? "Următor" : sk ? "Nasledujúce" : bg ? "Следваща" : no ? "Neste" : fi ? "Seuraava" : da ? "Næste" : sv ? "Nästa" : pl ? "Następna" : tr ? "Sonraki" : ru ? "Далее" : "Next"}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] rtl:tracking-normal text-gray-400 mb-1">{ja ? "次の作品" : zh ? "下一件作品" : es ? "Siguiente" : fr ? "Suivant" : de ? "Nächstes" : it ? "Successiva" : pt ? "Próxima" : nl ? "Volgende" : ko ? "다음" : ar ? "التالي" : hu ? "Következő" : ro ? "Următor" : sk ? "Nasledujúce" : bg ? "Следваща" : hr ? "Sljedeći" : no ? "Neste" : fi ? "Seuraava" : da ? "Næste" : sv ? "Nästa" : pl ? "Następna" : tr ? "Sonraki" : ru ? "Далее" : "Next"}</p>
                 <p className="font-bold line-clamp-1">{(ja || zh) ? next.title_ja || next.title_en : next.title_en}</p>
               </div>
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">→</div>

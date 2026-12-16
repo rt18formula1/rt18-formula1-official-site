@@ -448,6 +448,26 @@ const t = {
     sending: "Изпраща се...",
     errCredentials: "Неправилен имейл адрес или парола.",
   },
+  hr: {
+    back: "Natrag u trgovinu",
+    title: "Prijava",
+    sub: "Prijavi se na svoj račun",
+    email: "E-pošta",
+    password: "Lozinka",
+    forgot: "Zaboravljena lozinka?",
+    signIn: "Prijava",
+    signingIn: "Prijava u tijeku...",
+    noAccount: "Nemaš račun?",
+    createOne: "Stvori račun",
+    resetTitle: "Oporavak lozinke",
+    resetSub: "Unesi svoju adresu e-pošte za poveznicu za oporavak lozinke",
+    backToLogin: "Natrag na prijavu",
+    resetSent: "Poveznica za oporavak lozinke je poslana!",
+    checkInbox: "Provjeri svoju pristiglu poštu.",
+    send: "Pošalji poveznicu za oporavak lozinke",
+    sending: "Šalje se...",
+    errCredentials: "Netočna adresa e-pošte ili lozinka.",
+  },
 };
 
 function LoginForm() {

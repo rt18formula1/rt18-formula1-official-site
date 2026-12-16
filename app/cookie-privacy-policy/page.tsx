@@ -1730,6 +1730,84 @@ const bg = {
   ],
 };
 
+const hr = {
+  lang: "hr" as const,
+  title: "Pravila o privatnosti i kolačićima",
+  updated: "Posljednje ažuriranje: 17. srpnja 2026.",
+  intro: 'rt18_formula1 („stranica“) obvezuje se štititi tvoju privatnost. Ova pravila objašnjavaju kako prikupljamo, koristimo i upravljamo informacijama kada koristiš stranicu.',
+  tocTitle: "Sadržaj",
+  switchLabel: "Hrvatski",
+  backHome: "← Natrag na početnu stranicu",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Informacije koje prikupljamo", body: [
+      "Možemo prikupljati sljedeće informacije:",
+      "● Zapisi o pristupu (IP adresa, vrsta preglednika, posjećene stranice, URL upućivanja, informacije o uređaju): prikupljaju se anonimno putem Google Analyticsa.",
+      "● Obrasci za kontakt / narudžbe: ime, adresa e-pošte i sadržaj koji pošalješ.",
+      "● Kupnje u trgovini: ime primatelja, adresa, adresa e-pošte i detalji narudžbe. Podacima o plaćanju upravlja Stripe i nikada se ne pohranjuju na našim poslužiteljima.",
+      "● Kolačići i lokalna pohrana: koriste se za spremanje jezičnih postavki, sadržaja košarice i statusa privole za kolačiće.",
+    ]},
+    { id: "s2", title: "2. Kako koristimo tvoje informacije", body: [
+      "Prikupljene informacije koristimo isključivo za:",
+      "● Pružanje, održavanje i poboljšanje usluga",
+      "● Odgovaranje na upite i zahtjeve",
+      "● Obradu narudžbi i osiguravanje dostave",
+      "● Analizu prometa na stranici i poboljšanje sadržaja",
+      "● Ispunjavanje zakonskih obveza",
+    ]},
+    { id: "s3", title: "3. Kolačići", body: [
+      "Kolačiće i lokalnu pohranu koristimo za:",
+      "● Google Analytics za analizu pristupa (vidi odjeljak 4)",
+      "● Spremanje jezičnih postavki (japanski / engleski / pojednostavljeni kineski / španjolski / francuski / njemački / talijanski / portugalski / nizozemski / korejski / arapski / ruski / turski / poljski / švedski / danski / finski / norveški / mađarski / rumunjski / slovački / bugarski / hrvatski)",
+      "● Privremeno spremanje sadržaja košarice",
+      "● Upravljanje bannerom za privolu za kolačiće",
+      'Ako odbiješ kolačiće u banneru za privolu, nećemo postavljati analitičke kolačiće. Kolačiće možeš isključiti i u postavkama preglednika, ali neke funkcije možda neće raditi ispravno.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Ova stranica koristi uslugu Google Analytics tvrtke Google LLC. Podaci se prikupljaju anonimno putem kolačića i ne identificiraju pojedince.",
+      "Podaci se šalju na Googleove poslužitelje i njima se upravlja u skladu s Googleovim pravilima o privatnosti.",
+      "Odjava: https://tools.google.com/dlpage/gaoptout",
+      "Googleova pravila o privatnosti: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Dijeljenje s trećim stranama", body: [
+      "Tvoje osobne podatke ne dijelimo, osim u slučajevima:",
+      "● Uz tvoju izričitu privolu",
+      "● Kada to zahtijeva zakon",
+      "● S pružateljima usluga potrebnima za rad stranice (dostavne službe, Stripe i drugi).",
+      "Glavne vanjske usluge: Supabase (baza podataka i autentifikacija) / Vercel (hosting) / Stripe (plaćanja) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sigurnost", body: [
+      "Provodimo odgovarajuće sigurnosne mjere za zaštitu osobnih podataka.",
+      "· Sva komunikacija odvija se putem HTTPS-a (TLS šifriranje).",
+      "· Autentifikacijom upravlja Supabase Auth.",
+      "· Podacima o plaćanju upravlja Stripe i nikada se ne pohranjuju u našoj bazi podataka.",
+      "Međutim, ne možemo jamčiti potpunu sigurnost na internetu.",
+    ]},
+    { id: "s7", title: "7. Vanjske poveznice", body: [
+      "Ova stranica sadrži poveznice na Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub i Suzuri.",
+      "Nismo odgovorni za njihove prakse privatnosti. Pogledaj pravila o privatnosti svake usluge.",
+    ]},
+    { id: "s8", title: "8. Privatnost djece", body: [
+      "Svjesno ne prikupljamo osobne podatke djece mlađe od 13 godina. Ako utvrdimo da je dijete mlađe od 13 godina poslalo informacije putem naših obrazaca, odmah ćemo ih izbrisati.",
+    ]},
+    { id: "s9", title: "9. Tvoja prava", body: [
+      "Možeš zatražiti:",
+      "● Pristup i potvrdu",
+      "● Ispravak, dopunu ili brisanje",
+      "● Prestanak korištenja ili brisanje",
+      "Kontaktiraj nas putem obrasca za kontakt. Odgovorit ćemo nakon provjere tvog identiteta.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "Za pitanja ili zahtjeve u vezi s tvojim osobnim podacima koristi obrazac za kontakt na stranici.",
+      "Odgovorit ćemo nakon provjere tvog identiteta, osim ako zakon ne propisuje drukčije.",
+    ]},
+    { id: "s11", title: "11. Izmjene pravila", body: [
+      "Ova se pravila mogu mijenjati prema potrebi. Važne izmjene objavit ćemo na ovoj stranici.",
+      "Aktualna verzija uvijek je dostupna na ovoj stranici.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1778,17 +1856,19 @@ function PrivacyContent() {
                                             ? "sk"
                                             : pathname === "/bg" || pathname.startsWith("/bg/")
                                               ? "bg"
-                                              : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "bg" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                              : pathname === "/hr" || pathname.startsWith("/hr/")
+                                                ? "hr"
+                                                : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" ? paramLang : paramLang === "sk" ? paramLang : paramLang === "bg" ? paramLang : paramLang === "hr" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk" || paramLang === "bg") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" || paramLang === "hu" || paramLang === "ro" || paramLang === "sk" || paramLang === "bg" || paramLang === "hr") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -1796,7 +1876,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "bg" ? bg : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "hu" ? hu : lang === "ro" ? ro : lang === "sk" ? sk : lang === "bg" ? bg : lang === "hr" ? hr : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -1809,7 +1889,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk / Magyar / Română / Slovenčina / Български / Hrvatski">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -1833,6 +1913,7 @@ function PrivacyContent() {
             { value: "ro", label: "RO" },
             { value: "sk", label: "SK" },
             { value: "bg", label: "BG" },
+            { value: "hr", label: "HR" },
           ] as const).map((option) => (
             <button
               key={option.value}

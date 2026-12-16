@@ -179,6 +179,14 @@ const SITE_COPY = {
       "Фен арт и илюстрации за F1, най-нови новини за Формула 1 и календар на състезанията от rt18_formula1.",
     locale: "bg_BG",
   },
+  hr: {
+    title: "rt18_formula1 | Fan art F1, ilustracije i najnovije vijesti",
+    description:
+      "rt18_formula1 objavljuje fan art i ilustracije Formule 1, najnovije vijesti o F1 i kalendar utrka.",
+    twitterDescription:
+      "Fan art i ilustracije F1, najnovije vijesti o Formuli 1 i kalendar utrka od rt18_formula1.",
+    locale: "hr_HR",
+  },
   tr: {
     title: "rt18_formula1 | Formula 1 Hayran Çizimleri, İllüstrasyonlar ve Son Haberler",
     description:
@@ -226,6 +234,7 @@ export async function generateMetadata(): Promise<Metadata> {
           ro: pathInLanguage(basePath, "ro"),
           sk: pathInLanguage(basePath, "sk"),
           bg: pathInLanguage(basePath, "bg"),
+          hr: pathInLanguage(basePath, "hr"),
           "x-default": basePath,
         },
       }
@@ -309,6 +318,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "фен арт F1",
       "илюстрации F1",
       "новини F1",
+      "fan art F1",
+      "ilustracije F1",
+      "vijesti F1",
     ],
     openGraph: {
       title: copy.title,
@@ -316,7 +328,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR", "ru_RU", "tr_TR", "pl_PL", "sv_SE", "da_DK", "fi_FI", "nb_NO", "hu_HU", "ro_RO", "sk_SK", "bg_BG"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR", "ru_RU", "tr_TR", "pl_PL", "sv_SE", "da_DK", "fi_FI", "nb_NO", "hu_HU", "ro_RO", "sk_SK", "bg_BG", "hr_HR"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },
