@@ -35,7 +35,7 @@ contact@meteora-cs.com までご連絡ください。
 
 ## English
 
-> rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar. The site is available in Japanese (default) and English under /en. News articles are originally published in Japanese; an English version is shown where available.
+> rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar. The site is available in Japanese (default), English under /en, Simplified Chinese under /zh, and Spanish under /es. News articles are originally published in Japanese; an English version is shown where available.
 
 - Site name: rt18_formula1
 - English URL: https://rt18-formula1.meteora-cs.com/en
@@ -63,7 +63,7 @@ Please contact contact@meteora-cs.com.
 
 ## 简体中文
 
-> rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。本站提供日语（默认）、英语（/en）与简体中文（/zh）版本。新闻文章原文为日语，中文版暂以日语原文显示。
+> rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。本站提供日语（默认）、英语（/en）、简体中文（/zh）与西班牙语（/es）版本。新闻文章原文为日语，中文版暂以日语原文显示。
 
 - 站点名称: rt18_formula1
 - 中文版 URL: https://rt18-formula1.meteora-cs.com/zh
@@ -88,5 +88,33 @@ rt18_formula1 是创作 Formula 1 同人插画、发布 F1 新闻与赛事日历
 
 ### 如何联系？
 请发送邮件至 contact@meteora-cs.com。
+
+## Español
+
+> rt18_formula1 comparte fan art e ilustraciones de Fórmula 1, las últimas noticias de F1 y el calendario de carreras. El sitio está disponible en japonés (predeterminado), inglés en /en, chino simplificado en /zh y español en /es. Los artículos de noticias se publican originalmente en japonés; en la versión en español se muestran en su idioma original.
+
+- Nombre del sitio: rt18_formula1
+- URL en español: https://rt18-formula1.meteora-cs.com/es
+- Contacto: contact@meteora-cs.com
+
+### Páginas principales (español)
+
+- [Inicio](https://rt18-formula1.meteora-cs.com/es): Últimas ilustraciones, noticias y calendario
+- [Noticias](https://rt18-formula1.meteora-cs.com/es/news): Últimas noticias de Fórmula 1, resultados de carreras y clasificaciones
+- [Calendario](https://rt18-formula1.meteora-cs.com/es/calendar): Calendario de carreras de F1 con horarios de entrenamientos, clasificación y carrera
+- [Portafolio](https://rt18-formula1.meteora-cs.com/es/portfolio): Fan art e ilustraciones de F1
+- [Base de datos de F1](https://rt18-formula1.meteora-cs.com/es/f1-database): Datos de Fórmula 1, calendarios, resultados, pilotos y equipos
+- [Tienda](https://rt18-formula1.meteora-cs.com/es/shop): Contenido digital, productos y encargos de ilustraciones
+
+### Preguntas frecuentes (español)
+
+### ¿Qué es rt18_formula1?
+rt18_formula1 es el nombre creativo detrás del fan art y las ilustraciones de Fórmula 1, así como de las noticias de F1 y las novedades del calendario de carreras, y este es su sitio web.
+
+### ¿Qué puedo encontrar en este sitio?
+Puedes ver fan art e ilustraciones de F1, consultar las últimas noticias de Fórmula 1, el calendario de carreras y una base de datos de F1.
+
+### ¿Cómo puedo ponerme en contacto?
+Escríbenos a contact@meteora-cs.com.
 
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml

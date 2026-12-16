@@ -57,7 +57,7 @@ const AICrawlPage = () => {
       <h2>English Summary</h2>
       <p>
         rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar.
-        The site is available in Japanese (default) and in English under <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>.
+        The site is available in Japanese (default), in English under <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>, in Simplified Chinese under <a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>, and in Spanish under <a href="https://rt18-formula1.meteora-cs.com/es">/es</a>.
         News articles are originally published in Japanese; an English version is shown where available.
         Contact: contact@meteora-cs.com
       </p>
@@ -73,7 +73,7 @@ const AICrawlPage = () => {
       <h2>简体中文概要</h2>
       <p>
         rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。
-        本站提供日语（默认）、英语（<a href="https://rt18-formula1.meteora-cs.com/en">/en</a>）与简体中文（<a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>）版本。
+        本站提供日语（默认）、英语（<a href="https://rt18-formula1.meteora-cs.com/en">/en</a>）、简体中文（<a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>）与西班牙语（<a href="https://rt18-formula1.meteora-cs.com/es">/es</a>）版本。
         新闻文章原文为日语，中文版暂以日语原文显示。
         联系方式：contact@meteora-cs.com
       </p>
@@ -84,6 +84,22 @@ const AICrawlPage = () => {
         <li><a href="https://rt18-formula1.meteora-cs.com/zh/portfolio">作品集（简体中文）</a></li>
         <li><a href="https://rt18-formula1.meteora-cs.com/zh/f1-database">F1数据库（简体中文）</a></li>
         <li><a href="https://rt18-formula1.meteora-cs.com/zh/shop">商店（简体中文）</a></li>
+      </ul>
+
+      <h2>Resumen en español</h2>
+      <p>
+        rt18_formula1 comparte fan art e ilustraciones de Fórmula 1, las últimas noticias de F1 y el calendario de carreras.
+        El sitio está disponible en japonés (predeterminado), en inglés en <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>, en chino simplificado en <a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a> y en español en <a href="https://rt18-formula1.meteora-cs.com/es">/es</a>.
+        Los artículos de noticias se publican originalmente en japonés; en la versión en español se muestran en su idioma original.
+        Contacto: contact@meteora-cs.com
+      </p>
+      <ul>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es">Inicio (español)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es/news">Noticias (español)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es/calendar">Calendario (español)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es/portfolio">Portafolio (español)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es/f1-database">Base de datos de F1 (español)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/es/shop">Tienda (español)</a></li>
       </ul>
 
       <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>

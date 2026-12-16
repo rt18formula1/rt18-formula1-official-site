@@ -26,7 +26,7 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
             className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
-            {language === "zh" ? "返回作品集" : "Back to Portfolio"}
+            {language === "zh" ? "返回作品集" : language === "es" ? "Volver al portafolio" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -43,13 +43,13 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <span className="bg-white px-6 py-3 rounded-full text-sm font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-                {language === "zh" ? "查看详情" : "View Details"}
+                {language === "zh" ? "查看详情" : language === "es" ? "Ver detalles" : "View Details"}
               </span>
             </div>
           </div>
           <div className="p-8 md:p-12">
             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gray-400 mb-3">
-              {language === "zh" ? "开发项目" : "Developer Project"}
+              {language === "zh" ? "开发项目" : language === "es" ? "Proyecto de desarrollo" : "Developer Project"}
             </p>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
               {project.projectName}

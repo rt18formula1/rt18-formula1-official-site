@@ -35,6 +35,14 @@ const SITE_COPY = {
       "rt18_formula1 的 F1 同人插画、最新 Formula 1 新闻与赛事日历。",
     locale: "zh_CN",
   },
+  es: {
+    title: "rt18_formula1 | Fan art de F1, ilustraciones y últimas noticias",
+    description:
+      "rt18_formula1 comparte fan art e ilustraciones de Fórmula 1, las últimas noticias de F1 y el calendario de carreras.",
+    twitterDescription:
+      "Fan art e ilustraciones de F1, las últimas noticias de Fórmula 1 y el calendario de carreras de rt18_formula1.",
+    locale: "es_ES",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -55,6 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
           ja: basePath,
           en: pathInLanguage(basePath, "en"),
           "zh-CN": pathInLanguage(basePath, "zh"),
+          es: pathInLanguage(basePath, "es"),
           "x-default": basePath,
         },
       }
@@ -82,6 +91,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "F1插画",
       "F1同人图",
       "F1新闻",
+      "fan art F1",
+      "ilustraciones F1",
+      "noticias F1",
     ],
     openGraph: {
       title: copy.title,
@@ -89,7 +101,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },

@@ -8,6 +8,7 @@ export function SiteFooter() {
   const { language, localize } = useLanguage();
   const ja = language === "ja";
   const zh = language === "zh";
+  const es = language === "es";
   return (
     <footer className="bg-black text-white pt-12 md:pt-24 pb-8 md:pb-12">
       <div className="max-w-6xl mx-auto px-4">
@@ -17,7 +18,7 @@ export function SiteFooter() {
             <div>
               <h3 className="text-3xl font-black tracking-tighter mb-4">rt18_formula1</h3>
               <p className="text-sm text-gray-400 font-medium leading-relaxed">
-                {ja ? "F1ファンアート・イラストと、フォーミュラ1の最新ニュースを発信する公式サイトです。" : zh ? "发布 F1 同人插画与 Formula 1 最新新闻的官方网站。" : "Official website featuring F1 fan art, illustrations, and the latest news from the world of Formula 1."}
+                {ja ? "F1ファンアート・イラストと、フォーミュラ1の最新ニュースを発信する公式サイトです。" : zh ? "发布 F1 同人插画与 Formula 1 最新新闻的官方网站。" : es ? "Sitio web oficial con fan art e ilustraciones de F1 y las últimas noticias del mundo de la Fórmula 1." : "Official website featuring F1 fan art, illustrations, and the latest news from the world of Formula 1."}
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -40,35 +41,35 @@ export function SiteFooter() {
           {/* Navigation Items */}
           <div className="grid grid-cols-3 gap-8 md:col-span-2">
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "メインメニュー" : zh ? "主菜单" : "Main Menu"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "メインメニュー" : zh ? "主菜单" : es ? "Menú principal" : "Main Menu"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/#top")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ホーム" : zh ? "首页" : "Home"}</Link></li>
-                <li><Link href={localize("/#profile")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プロフィール" : zh ? "个人简介" : "Profile"}</Link></li>
-                <li><Link href={localize("/news")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ニュース" : zh ? "新闻" : "News"}</Link></li>
-                <li><Link href={localize("/portfolio")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ポートフォリオ" : zh ? "作品集" : "Portfolio"}</Link></li>
-                <li><Link href={localize("/calendar")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "カレンダー" : zh ? "日历" : "Calendar"}</Link></li>
+                <li><Link href={localize("/#top")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ホーム" : zh ? "首页" : es ? "Inicio" : "Home"}</Link></li>
+                <li><Link href={localize("/#profile")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プロフィール" : zh ? "个人简介" : es ? "Perfil" : "Profile"}</Link></li>
+                <li><Link href={localize("/news")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ニュース" : zh ? "新闻" : es ? "Noticias" : "News"}</Link></li>
+                <li><Link href={localize("/portfolio")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "ポートフォリオ" : zh ? "作品集" : es ? "Portafolio" : "Portfolio"}</Link></li>
+                <li><Link href={localize("/calendar")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "カレンダー" : zh ? "日历" : es ? "Calendario" : "Calendar"}</Link></li>
                 <li><Link href={localize("/f1-database")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">F1 DB</Link></li>
                 <li><Link href={localize("/f1-database?tab=sns-post")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">SNS Post</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "ショップ" : zh ? "商店" : "Shop"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "ショップ" : zh ? "商店" : es ? "Tienda" : "Shop"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/shop")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "すべての商品" : zh ? "全部商品" : "All Products"}</Link></li>
-                <li><Link href={localize("/shop?type=digital")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "デジタル" : zh ? "数字商品" : "Digital"}</Link></li>
-                <li><Link href={localize("/shop?type=physical")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "グッズ" : zh ? "周边商品" : "Goods"}</Link></li>
-                <li><Link href={localize("/shop/commission")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "コミッション" : zh ? "约稿委托" : "Commission"}</Link></li>
-                <li><Link href={localize("/shop/mypage")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "マイページ" : zh ? "我的页面" : "My Page"}</Link></li>
+                <li><Link href={localize("/shop")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "すべての商品" : zh ? "全部商品" : es ? "Todos los productos" : "All Products"}</Link></li>
+                <li><Link href={localize("/shop?type=digital")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "デジタル" : zh ? "数字商品" : es ? "Digital" : "Digital"}</Link></li>
+                <li><Link href={localize("/shop?type=physical")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "グッズ" : zh ? "周边商品" : es ? "Productos" : "Goods"}</Link></li>
+                <li><Link href={localize("/shop/commission")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "コミッション" : zh ? "约稿委托" : es ? "Encargos" : "Commission"}</Link></li>
+                <li><Link href={localize("/shop/mypage")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "マイページ" : zh ? "我的页面" : es ? "Mi página" : "My Page"}</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "お問い合わせ" : zh ? "联系我们" : "Inquiries"}</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-8">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Consultas" : "Inquiries"}</h4>
               <ul className="space-y-5">
-                <li><Link href={localize("/shop/inquiry")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "お問い合わせ" : zh ? "联系我们" : "Contact"}</Link></li>
+                <li><Link href={localize("/shop/inquiry")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "お問い合わせ" : zh ? "联系我们" : es ? "Contacto" : "Contact"}</Link></li>
                 <li><a href="mailto:contact@meteora-cs.com" className="text-sm font-bold text-gray-300 hover:text-white transition-colors break-all">contact@meteora-cs.com</a></li>
-                <li><Link href={localize("/#request")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "リクエスト" : zh ? "约稿" : "Request"}</Link></li>
-                <li><a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "フィードバック" : zh ? "反馈" : "Feedback"}</a></li>
-                <li><Link href={localize("/cookie-privacy-policy")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : "Privacy Policy"}</Link></li>
+                <li><Link href={localize("/#request")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "リクエスト" : zh ? "约稿" : es ? "Encargos" : "Request"}</Link></li>
+                <li><a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8" target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "フィードバック" : zh ? "反馈" : es ? "Comentarios" : "Feedback"}</a></li>
+                <li><Link href={localize("/cookie-privacy-policy")} className="text-sm font-bold text-gray-300 hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : "Privacy Policy"}</Link></li>
               </ul>
             </div>
           </div>
@@ -90,11 +91,11 @@ export function SiteFooter() {
               &copy; {new Date().getFullYear()} rt18_formula1. All rights reserved.
             </p>
             <div className="flex items-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-500">
-              <Link href={localize("/cookie-privacy-policy")} className="hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : "Privacy Policy"}</Link>
+              <Link href={localize("/cookie-privacy-policy")} className="hover:text-white transition-colors">{ja ? "プライバシーポリシー" : zh ? "隐私政策" : es ? "Política de privacidad" : "Privacy Policy"}</Link>
               <span className="opacity-20">|</span>
-              <Link href={localize("/admin")} className="hover:text-white transition-colors">{ja ? "管理者アクセス" : zh ? "管理员入口" : "Admin Access"}</Link>
+              <Link href={localize("/admin")} className="hover:text-white transition-colors">{ja ? "管理者アクセス" : zh ? "管理员入口" : es ? "Acceso de administrador" : "Admin Access"}</Link>
               <span className="opacity-20">|</span>
-              <span>{ja ? "日本拠点" : zh ? "位于日本" : "Based in Japan"}</span>
+              <span>{ja ? "日本拠点" : zh ? "位于日本" : es ? "Con sede en Japón" : "Based in Japan"}</span>
             </div>
           </div>
         </div>

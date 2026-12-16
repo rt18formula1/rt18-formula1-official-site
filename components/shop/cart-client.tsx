@@ -27,13 +27,13 @@ export function CartClient() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
         <div className="text-6xl mb-8">🛒</div>
-        <h1 className="text-3xl font-black tracking-tighter mb-4">{lang === "zh" ? "购物车是空的" : "Your cart is empty"}</h1>
-        <p className="text-gray-500 mb-10">{lang === "zh" ? "为您的收藏增添一份 F1 热情吧。" : "Add some F1 passion to your collection."}</p>
+        <h1 className="text-3xl font-black tracking-tighter mb-4">{lang === "zh" ? "购物车是空的" : lang === "es" ? "Tu carrito está vacío" : "Your cart is empty"}</h1>
+        <p className="text-gray-500 mb-10">{lang === "zh" ? "为您的收藏增添一份 F1 热情吧。" : lang === "es" ? "Añade un poco de pasión por la F1 a tu colección." : "Add some F1 passion to your collection."}</p>
         <Link
           href={localize("/shop")}
           className="inline-block px-8 py-4 bg-black text-white rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg"
         >
-          {lang === "zh" ? "浏览商店" : "Explore Shop"}
+          {lang === "zh" ? "浏览商店" : lang === "es" ? "Explorar la tienda" : "Explore Shop"}
         </Link>
       </div>
     );
@@ -43,8 +43,8 @@ export function CartClient() {
     <div className="max-w-4xl mx-auto px-4 py-12">
       {/* Header */}
       <div className="flex items-center justify-between mb-10">
-        <h1 className="text-4xl font-black tracking-tighter">{lang === "zh" ? "购物车" : "Cart"}</h1>
-        <p className="text-sm text-gray-400">{lang === "zh" ? `${totalCount} 件商品` : `${totalCount} item${totalCount !== 1 ? "s" : ""}`}</p>
+        <h1 className="text-4xl font-black tracking-tighter">{lang === "zh" ? "购物车" : lang === "es" ? "Carrito" : "Cart"}</h1>
+        <p className="text-sm text-gray-400">{lang === "zh" ? `${totalCount} 件商品` : lang === "es" ? `${totalCount} artículo${totalCount !== 1 ? "s" : ""}` : `${totalCount} item${totalCount !== 1 ? "s" : ""}`}</p>
       </div>
 
       <div className="flex flex-col gap-8">
@@ -66,7 +66,7 @@ export function CartClient() {
 
                 <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-sm leading-tight mb-0.5 truncate">
-                    {lang !== "en" ? item.name_ja : item.name_en}
+                    {(lang === "ja" || lang === "zh") ? item.name_ja : item.name_en}
                   </h3>
                   <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-3">
                     {item.type}
@@ -75,7 +75,7 @@ export function CartClient() {
                   <div className="flex items-center gap-4">
                     {isDigital ? (
                       <span className="text-[10px] font-black text-gray-400 border border-black/10 rounded-full px-3 py-1 uppercase tracking-widest">
-                        {lang === "zh" ? "数量：1（数字商品）" : "Qty: 1 (Digital)"}
+                        {lang === "zh" ? "数量：1（数字商品）" : lang === "es" ? "Cant.: 1 (digital)" : "Qty: 1 (Digital)"}
                       </span>
                     ) : (
                       <div className="flex items-center border border-black/10 rounded-full px-1 py-0.5">
@@ -98,7 +98,7 @@ export function CartClient() {
                       onClick={() => removeItem(item.id)}
                       className="text-[10px] font-black text-red-400 hover:text-red-600 transition-colors uppercase tracking-tighter"
                     >
-                      {lang === "zh" ? "移除" : "Remove"}
+                      {lang === "zh" ? "移除" : lang === "es" ? "Eliminar" : "Remove"}
                     </button>
                   </div>
                 </div>
@@ -106,7 +106,7 @@ export function CartClient() {
                 <div className="text-right shrink-0">
                   <p className="font-black text-sm">&yen;{(item.price * item.quantity).toLocaleString()}</p>
                   {!isDigital && item.quantity > 1 && (
-                    <p className="text-[10px] text-gray-400 mt-0.5">&yen;{item.price.toLocaleString()}{lang === "zh" ? " / 件" : " each"}</p>
+                    <p className="text-[10px] text-gray-400 mt-0.5">&yen;{item.price.toLocaleString()}{lang === "zh" ? " / 件" : lang === "es" ? " cada uno" : " each"}</p>
                   )}
                 </div>
               </div>
@@ -118,15 +118,15 @@ export function CartClient() {
         <div className="bg-gray-50 rounded-3xl p-8 border border-black/5">
           <div className="space-y-3 mb-8">
             <div className="flex justify-between items-center text-sm">
-              <span className="text-gray-500">{lang === "zh" ? `小计（${totalCount} 件）` : `Subtotal (${totalCount} item${totalCount !== 1 ? "s" : ""})`}</span>
+              <span className="text-gray-500">{lang === "zh" ? `小计（${totalCount} 件）` : lang === "es" ? `Subtotal (${totalCount} artículo${totalCount !== 1 ? "s" : ""})` : `Subtotal (${totalCount} item${totalCount !== 1 ? "s" : ""})`}</span>
               <span className="font-bold">&yen;{totalPrice.toLocaleString()}</span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-gray-500">{lang === "zh" ? "运费" : "Shipping"}</span>
-              <span className="text-gray-400">{lang === "zh" ? "结账时计算" : "Calculated at checkout"}</span>
+              <span className="text-gray-500">{lang === "zh" ? "运费" : lang === "es" ? "Envío" : "Shipping"}</span>
+              <span className="text-gray-400">{lang === "zh" ? "结账时计算" : lang === "es" ? "Calculado al finalizar la compra" : "Calculated at checkout"}</span>
             </div>
             <div className="pt-4 border-t border-black/10 flex justify-between items-center">
-              <span className="font-black text-lg">{lang === "zh" ? "总计" : "Total"}</span>
+              <span className="font-black text-lg">{lang === "zh" ? "总计" : lang === "es" ? "Total" : "Total"}</span>
               <span className="font-black text-2xl">&yen;{totalPrice.toLocaleString()}</span>
             </div>
           </div>
@@ -136,7 +136,7 @@ export function CartClient() {
               href={localize("/shop/checkout")}
               className="w-full block py-4 bg-black text-white text-center rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg active:scale-[0.98]"
             >
-              {lang === "zh" ? "前往结账 →" : "Proceed to Checkout →"}
+              {lang === "zh" ? "前往结账 →" : lang === "es" ? "Ir a finalizar la compra →" : "Proceed to Checkout →"}
             </Link>
           ) : (
             <div className="space-y-3">
@@ -144,20 +144,20 @@ export function CartClient() {
                 href={localize("/shop/auth/login")}
                 className="w-full block py-4 bg-black text-white text-center rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg active:scale-[0.98]"
               >
-                {lang === "zh" ? "登录后购买" : "Login to Purchase"}
+                {lang === "zh" ? "登录后购买" : lang === "es" ? "Iniciar sesión para comprar" : "Login to Purchase"}
               </Link>
-              <p className="text-[10px] text-center text-gray-400">{lang === "zh" ? "登录或创建账户即可完成购买" : "Login or create an account to complete your purchase"}</p>
+              <p className="text-[10px] text-center text-gray-400">{lang === "zh" ? "登录或创建账户即可完成购买" : lang === "es" ? "Inicia sesión o crea una cuenta para completar tu compra" : "Login or create an account to complete your purchase"}</p>
             </div>
           )}
 
           <p className="text-[10px] text-center text-gray-400 uppercase tracking-widest font-bold mt-4">
-            {lang === "zh" ? "由 Stripe 提供安全支付" : "Secure Payments via Stripe"}
+            {lang === "zh" ? "由 Stripe 提供安全支付" : lang === "es" ? "Pagos seguros a través de Stripe" : "Secure Payments via Stripe"}
           </p>
         </div>
 
         <div className="text-center">
           <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors font-bold">
-            {lang === "zh" ? "← 继续购物" : "← Continue Shopping"}
+            {lang === "zh" ? "← 继续购物" : lang === "es" ? "← Seguir comprando" : "← Continue Shopping"}
           </Link>
         </div>
       </div>

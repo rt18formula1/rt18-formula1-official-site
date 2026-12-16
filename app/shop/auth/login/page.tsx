@@ -68,6 +68,26 @@ const t = {
     sending: "发送中...",
     errCredentials: "邮箱地址或密码不正确。",
   },
+  es: {
+    back: "Volver a la tienda",
+    title: "Iniciar sesión",
+    sub: "Inicia sesión en tu cuenta",
+    email: "Correo electrónico",
+    password: "Contraseña",
+    forgot: "¿La olvidaste?",
+    signIn: "Iniciar sesión",
+    signingIn: "Iniciando sesión...",
+    noAccount: "¿No tienes cuenta?",
+    createOne: "Crear una",
+    resetTitle: "Restablecer contraseña",
+    resetSub: "Introduce tu correo para recibir un enlace de restablecimiento",
+    backToLogin: "Volver a iniciar sesión",
+    resetSent: "¡Enlace de restablecimiento enviado!",
+    checkInbox: "Revisa tu bandeja de entrada.",
+    send: "Enviar enlace de restablecimiento",
+    sending: "Enviando...",
+    errCredentials: "Correo electrónico o contraseña incorrectos.",
+  },
 };
 
 function LoginForm() {

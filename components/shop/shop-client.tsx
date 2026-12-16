@@ -57,10 +57,10 @@ export function ShopClient() {
   }, [filter]);
 
   const filters = [
-    { value: "all", label: lang === "zh" ? "全部" : "All", icon: "◎" },
-    { value: "digital", label: lang === "zh" ? "数字商品" : "Digital", icon: "⚡" },
-    { value: "physical", label: lang === "zh" ? "周边商品" : "Goods", icon: "📦" },
-    { value: "skill", label: lang === "zh" ? "技能／约稿" : "Skill", icon: "🎨" },
+    { value: "all", label: lang === "zh" ? "全部" : lang === "es" ? "Todo" : "All", icon: "◎" },
+    { value: "digital", label: lang === "zh" ? "数字商品" : lang === "es" ? "Digital" : "Digital", icon: "⚡" },
+    { value: "physical", label: lang === "zh" ? "周边商品" : lang === "es" ? "Productos" : "Goods", icon: "📦" },
+    { value: "skill", label: lang === "zh" ? "技能／约稿" : lang === "es" ? "Encargos" : "Skill", icon: "🎨" },
   ];
 
   return (
@@ -68,8 +68,8 @@ export function ShopClient() {
       {/* Header */}
       <div className="flex items-start justify-between mb-10">
         <div>
-          <h1 className="text-4xl font-black tracking-tighter mb-1">{lang === "zh" ? "商店" : "Shop"}</h1>
-          <p className="text-gray-400 text-sm">{lang === "zh" ? "数字内容、周边商品与插画约稿" : "Digital contents, goods & commissions"}</p>
+          <h1 className="text-4xl font-black tracking-tighter mb-1">{lang === "zh" ? "商店" : lang === "es" ? "Tienda" : "Shop"}</h1>
+          <p className="text-gray-400 text-sm">{lang === "zh" ? "数字内容、周边商品与插画约稿" : lang === "es" ? "Contenido digital, productos y encargos de ilustraciones" : "Digital contents, goods & commissions"}</p>
         </div>
         <div className="flex items-center gap-2">
           {user ? (
@@ -78,12 +78,12 @@ export function ShopClient() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
-              {lang === "zh" ? "我的页面" : "My Page"}
+              {lang === "zh" ? "我的页面" : lang === "es" ? "Mi página" : "My Page"}
             </Link>
           ) : (
             <Link href={localize("/shop/auth/login")}
               className="px-3 py-2 border border-black/20 rounded-xl text-sm font-bold hover:border-black transition-all">
-              {lang === "zh" ? "登录" : "Login"}
+              {lang === "zh" ? "登录" : lang === "es" ? "Iniciar sesión" : "Login"}
             </Link>
           )}
           <Link href={localize("/shop/cart")}
@@ -91,7 +91,7 @@ export function ShopClient() {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
-            {lang === "zh" ? "购物车" : "Cart"}
+            {lang === "zh" ? "购物车" : lang === "es" ? "Carrito" : "Cart"}
             {mounted && totalCount > 0 && (
               <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center">
                 {totalCount > 9 ? "9+" : totalCount}
@@ -105,8 +105,8 @@ export function ShopClient() {
       <Link href={localize("/shop/commission")}
         className="flex items-center justify-between mb-8 bg-black text-white rounded-2xl px-6 py-4 hover:bg-gray-900 transition-colors group">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">{lang === "zh" ? "插画约稿" : "Illustration Commission"}</p>
-          <h2 className="text-base font-black">{lang === "zh" ? "委托原创插画 →" : "Order Original Illustration →"}</h2>
+          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">{lang === "zh" ? "插画约稿" : lang === "es" ? "Encargo de ilustración" : "Illustration Commission"}</p>
+          <h2 className="text-base font-black">{lang === "zh" ? "委托原创插画 →" : lang === "es" ? "Encargar una ilustración original →" : "Order Original Illustration →"}</h2>
         </div>
         <span className="text-2xl group-hover:translate-x-1 transition-transform">🏎️</span>
       </Link>
@@ -140,8 +140,8 @@ export function ShopClient() {
       ) : products.length === 0 ? (
         <div className="text-center py-24 text-gray-400">
           <p className="text-4xl mb-4">🏁</p>
-          <p className="font-bold text-lg mb-2">{lang === "zh" ? "即将上架" : "Coming soon"}</p>
-          <p className="text-sm">{lang === "zh" ? "商品即将上架，敬请期待。" : "Products will be available soon."}</p>
+          <p className="font-bold text-lg mb-2">{lang === "zh" ? "即将上架" : lang === "es" ? "Próximamente" : "Coming soon"}</p>
+          <p className="text-sm">{lang === "zh" ? "商品即将上架，敬请期待。" : lang === "es" ? "Los productos estarán disponibles pronto." : "Products will be available soon."}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -149,7 +149,7 @@ export function ShopClient() {
             <Link key={product.id} href={localize(`/shop/${product.id}`)} className="group">
               <div className="relative aspect-square bg-gray-50 rounded-2xl overflow-hidden mb-3 border border-black/5">
                 {product.image_url ? (
-                  <img src={product.image_url} alt={lang !== "en" ? product.name_ja : product.name_en}
+                  <img src={product.image_url} alt={(lang === "ja" || lang === "zh") ? product.name_ja : product.name_en}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-gray-300 text-xs font-black">
@@ -157,16 +157,16 @@ export function ShopClient() {
                   </div>
                 )}
                 <span className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${TYPE_COLORS[product.type] || "bg-gray-100 text-gray-700"}`}>
-                  {lang === "zh" ? ({ digital: "数字商品", physical: "周边商品", skill: "技能／约稿" } as Record<string, string>)[product.type] || product.type : TYPE_LABELS[product.type] || product.type}
+                  {lang === "zh" ? ({ digital: "数字商品", physical: "周边商品", skill: "技能／约稿" } as Record<string, string>)[product.type] || product.type : lang === "es" ? ({ digital: "Digital", physical: "Productos", skill: "Encargos" } as Record<string, string>)[product.type] || product.type : TYPE_LABELS[product.type] || product.type}
                 </span>
                 {product.status === "sold_out" && (
                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <span className="text-white font-black text-xs tracking-widest">{lang === "zh" ? "已售罄" : "SOLD OUT"}</span>
+                    <span className="text-white font-black text-xs tracking-widest">{lang === "zh" ? "已售罄" : lang === "es" ? "AGOTADO" : "SOLD OUT"}</span>
                   </div>
                 )}
               </div>
               <h3 className="font-bold text-sm leading-tight mb-1 group-hover:underline line-clamp-2">
-                {lang !== "en" ? product.name_ja : product.name_en}
+                {(lang === "ja" || lang === "zh") ? product.name_ja : product.name_en}
               </h3>
               <p className="font-black text-sm">&yen;{product.price.toLocaleString()}</p>
             </Link>
@@ -175,10 +175,10 @@ export function ShopClient() {
       )}
 
       <div className="mt-16 pt-8 border-t border-black/10 text-center">
-        <p className="text-sm text-gray-500 mb-3">{lang === "zh" ? "如有任何疑问，欢迎随时联系我们" : "Feel free to contact us with any questions"}</p>
+        <p className="text-sm text-gray-500 mb-3">{lang === "zh" ? "如有任何疑问，欢迎随时联系我们" : lang === "es" ? "No dudes en contactarnos si tienes alguna pregunta" : "Feel free to contact us with any questions"}</p>
         <Link href={localize("/shop/inquiry")}
           className="inline-block px-6 py-3 border border-black rounded-full text-sm font-bold hover:bg-black hover:text-white transition-colors">
-          {lang === "zh" ? "联系我们" : "Contact"}
+          {lang === "zh" ? "联系我们" : lang === "es" ? "Contacto" : "Contact"}
         </Link>
       </div>
     </div>

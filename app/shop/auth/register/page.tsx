@@ -159,6 +159,56 @@ const t = {
     errDuplicate: "该邮箱已注册，请直接登录。",
     prefixAt: "@",
   },
+  es: {
+    alreadyHave: "¿Ya tienes cuenta? Inicia sesión",
+    title: "Crear cuenta",
+    steps: {
+      account: "Datos de la cuenta",
+      profile: "Perfil",
+      address: "Dirección",
+      agree: "Política de privacidad",
+    },
+    email: "Correo electrónico",
+    password: "Contraseña",
+    passwordNote: "8 caracteres o más",
+    passwordConfirm: "Confirmar contraseña",
+    passwordConfirmNote: "confirma la contraseña",
+    next: "Siguiente",
+    back: "Volver",
+    lastName: "Apellidos",
+    firstName: "Nombre",
+    userId: "ID de usuario",
+    userIdNote: "Opcional. Si lo dejas en blanco se asignará un ID anónimo. Podrás cambiarlo más tarde.",
+    postalCode: "Código postal",
+    prefecture: "Prefectura",
+    city: "Ciudad / localidad",
+    address1: "Dirección (línea 1)",
+    address2: "Dirección (línea 2)",
+    address2Note: "opcional",
+    country: "País",
+    search: "Buscar",
+    skip: "Omitir (solo digital)",
+    privacyTitle: "Política de privacidad / Condiciones del servicio",
+    privacyBody: [
+      "Esta tienda recopila tu información personal (nombre, correo electrónico y dirección) con el fin de procesar pedidos y entregar productos.",
+      "Tu información no se compartirá con terceros salvo en la medida necesaria para completar tu pedido.",
+      "Tus datos se almacenan de forma segura y puedes solicitar su eliminación en cualquier momento contactando con nosotros.",
+      "Al crear una cuenta, aceptas recibir correos de confirmación de pedido y de notificación de envío.",
+      "Todas las compras son definitivas salvo que el producto sea defectuoso o no coincida con la descripción.",
+      "En productos digitales, no se realizan reembolsos una vez entregado el contenido.",
+      "En productos físicos, contacta con nosotros en un plazo de 7 días desde la recepción si hay algún problema.",
+    ],
+    agreeCheck: "He leído y acepto la Política de privacidad y las Condiciones del servicio.",
+    createAccount: "Crear cuenta",
+    creating: "Creando cuenta...",
+    doneTitle: "Revisa tu correo",
+    doneBody1: "Hemos enviado un enlace de confirmación a",
+    backToShop: "Volver a la tienda",
+    errMismatch: "Las contraseñas no coinciden",
+    errShort: "La contraseña debe tener al menos 8 caracteres",
+    errDuplicate: "Este correo ya está registrado. Inicia sesión en su lugar.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -234,7 +284,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -295,16 +345,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : "Yamada"} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}
