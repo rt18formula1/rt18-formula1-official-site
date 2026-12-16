@@ -1,4 +1,96 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no" | "hu" | "ro" | "sk" | "bg" | "hr" | "sl" | "lt" | "lv";
+/**
+ * Single source of truth for supported languages, in menu order.
+ * Adding a language here (plus its prefix/tag/locale/native name below and
+ * its routes) automatically adds it to the language dropdown menu.
+ */
+export const LANGUAGES = [
+  "ja", "en", "zh", "es", "fr", "de", "it", "pt", "nl", "ko", "ar", "ru",
+  "tr", "pl", "sv", "da", "fi", "no", "hu", "ro", "sk", "bg", "hr", "sl",
+  "lt", "lv",
+] as const;
+
+export type Language = (typeof LANGUAGES)[number];
+
+export function isLanguage(value: string | null | undefined): value is Language {
+  return value != null && (LANGUAGES as readonly string[]).includes(value);
+}
+
+/** Native name of each language, as shown in the language dropdown. */
+export const LANGUAGE_NATIVE_NAME: Record<Language, string> = {
+  ja: "日本語",
+  en: "English",
+  zh: "简体中文",
+  es: "Español",
+  fr: "Français",
+  de: "Deutsch",
+  it: "Italiano",
+  pt: "Português",
+  nl: "Nederlands",
+  ko: "한국어",
+  ar: "العربية",
+  ru: "Русский",
+  tr: "Türkçe",
+  pl: "Polski",
+  sv: "Svenska",
+  da: "Dansk",
+  fi: "Suomi",
+  no: "Norsk",
+  hu: "Magyar",
+  ro: "Română",
+  sk: "Slovenčina",
+  bg: "Български",
+  hr: "Hrvatski",
+  sl: "Slovenščina",
+  lt: "Lietuvių",
+  lv: "Latviešu",
+};
+
+/** The word for "Language" in each language, used as the dropdown label. */
+export const LANGUAGE_MENU_LABEL: Record<Language, string> = {
+  ja: "言語",
+  en: "Language",
+  zh: "语言",
+  es: "Idioma",
+  fr: "Langue",
+  de: "Sprache",
+  it: "Lingua",
+  pt: "Idioma",
+  nl: "Taal",
+  ko: "언어",
+  ar: "اللغة",
+  ru: "Язык",
+  tr: "Dil",
+  pl: "Język",
+  sv: "Språk",
+  da: "Sprog",
+  fi: "Kieli",
+  no: "Språk",
+  hu: "Nyelv",
+  ro: "Limbă",
+  sk: "Jazyk",
+  bg: "Език",
+  hr: "Jezik",
+  sl: "Jezik",
+  lt: "Kalba",
+  lv: "Valoda",
+};
+
+/**
+ * First supported language matching the browser's preferred languages
+ * (e.g. navigator.languages), or null when none match.
+ */
+export function detectLanguage(
+  candidates: readonly string[] | null | undefined
+): Language | null {
+  if (!candidates) return null;
+  for (const candidate of candidates) {
+    const primary = candidate.toLowerCase().split("-")[0];
+    // Norwegian Bokmål / Nynorsk map to the generic Norwegian pages.
+    const normalized = primary === "nb" || primary === "nn" ? "no" : primary;
+    if (isLanguage(normalized)) return normalized;
+  }
+  return null;
+}
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
