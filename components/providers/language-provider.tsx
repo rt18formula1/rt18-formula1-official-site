@@ -9,7 +9,7 @@ type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: TranslationKey) => string;
-  /** Prefix an internal href with /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg or /hr when that language is active and a localized version exists. */
+  /** Prefix an internal href with /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr or /sl when that language is active and a localized version exists. */
   localize: (href: string) => string;
 };
 
@@ -20,12 +20,12 @@ const STORAGE_KEY = "rt18_language";
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  // /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg and /hr URLs always use that language, including the first paint.
+  // /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi, /no, /hu, /ro, /sk, /bg, /hr and /sl URLs always use that language, including the first paint.
   const [language, setLanguageState] = useState<Language>(
     () => languageFromPathname(pathname) ?? "ja"
   );
 
-  // Keep the UI language in sync with the URL: /en/*, /zh/*, /es/*, /fr/*, /de/*, /it/*, /pt/*, /nl/*, /ko/*, /ar/*, /ru/*, /tr/*, /pl/*, /sv/*, /da/*, /fi/*, /no/*, /hu/*, /ro/*, /sk/*, /bg/* and /hr/* force that
+  // Keep the UI language in sync with the URL: /en/*, /zh/*, /es/*, /fr/*, /de/*, /it/*, /pt/*, /nl/*, /ko/*, /ar/*, /ru/*, /tr/*, /pl/*, /sv/*, /da/*, /fi/*, /no/*, /hu/*, /ro/*, /sk/*, /bg/*, /hr/* and /sl/* force that
   // language, other paths fall back to the stored preference (default Japanese).
   useEffect(() => {
     const pathLanguage = languageFromPathname(pathname);
@@ -34,7 +34,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "ja" || stored === "zh" || stored === "es" || stored === "fr" || stored === "de" || stored === "it" || stored === "pt" || stored === "nl" || stored === "ko" || stored === "ar" || stored === "ru" || stored === "tr" || stored === "pl" || stored === "sv" || stored === "da" || stored === "fi" || stored === "no" || stored === "hu" || stored === "ro" || stored === "sk" || stored === "bg" || stored === "hr") {
+    if (stored === "en" || stored === "ja" || stored === "zh" || stored === "es" || stored === "fr" || stored === "de" || stored === "it" || stored === "pt" || stored === "nl" || stored === "ko" || stored === "ar" || stored === "ru" || stored === "tr" || stored === "pl" || stored === "sv" || stored === "da" || stored === "fi" || stored === "no" || stored === "hu" || stored === "ro" || stored === "sk" || stored === "bg" || stored === "hr" || stored === "sl") {
       setLanguageState(stored);
     }
   }, [pathname]);
