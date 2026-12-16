@@ -434,6 +434,23 @@ const AICrawlPage = () => {
         <li><a href="https://rt18-formula1.meteora-cs.com/sl/shop">Trgovina (slovenščina)</a></li>
       </ul>
 
+
+      <h2>Santrauka lietuvių kalba</h2>
+      <p>
+        rt18_formula1 skelbia Formulės 1 fanų kūrybą ir iliustracijas, naujausias F1 naujienas ir lenktynių kalendorių.
+        Svetainė prieinama japonų (numatytoji), anglų <a href="https://rt18-formula1.meteora-cs.com/en">/en</a>, supaprastinta kinų <a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>, ispanų <a href="https://rt18-formula1.meteora-cs.com/es">/es</a>, prancūzų <a href="https://rt18-formula1.meteora-cs.com/fr">/fr</a>, vokiečių <a href="https://rt18-formula1.meteora-cs.com/de">/de</a>, italų <a href="https://rt18-formula1.meteora-cs.com/it">/it</a>, portugalų <a href="https://rt18-formula1.meteora-cs.com/pt">/pt</a>, olandų <a href="https://rt18-formula1.meteora-cs.com/nl">/nl</a>, korėjiečių <a href="https://rt18-formula1.meteora-cs.com/ko">/ko</a>, arabų <a href="https://rt18-formula1.meteora-cs.com/ar">/ar</a>, rusų <a href="https://rt18-formula1.meteora-cs.com/ru">/ru</a>, turkų <a href="https://rt18-formula1.meteora-cs.com/tr">/tr</a>, lenkų <a href="https://rt18-formula1.meteora-cs.com/pl">/pl</a>, švedų <a href="https://rt18-formula1.meteora-cs.com/sv">/sv</a>, danų <a href="https://rt18-formula1.meteora-cs.com/da">/da</a>, suomių <a href="https://rt18-formula1.meteora-cs.com/fi">/fi</a>, norvegų <a href="https://rt18-formula1.meteora-cs.com/no">/no</a>, vengrų <a href="https://rt18-formula1.meteora-cs.com/hu">/hu</a>, rumunų <a href="https://rt18-formula1.meteora-cs.com/ro">/ro</a>, slovakų <a href="https://rt18-formula1.meteora-cs.com/sk">/sk</a>, bulgarų <a href="https://rt18-formula1.meteora-cs.com/bg">/bg</a>, kroatų <a href="https://rt18-formula1.meteora-cs.com/hr">/hr</a>, slovėnų <a href="https://rt18-formula1.meteora-cs.com/sl">/sl</a> ir lietuvių <a href="https://rt18-formula1.meteora-cs.com/lt">/lt</a>.
+        Naujienų straipsniai iš pradžių skelbiami japonų kalba; lietuviškoje versijoje jie rodomi originalo kalba.
+        Kontaktai: contact@meteora-cs.com
+      </p>
+      <ul>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt">Pradžia (lietuvių)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt/news">Naujienos (lietuvių)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt/calendar">Kalendorius (lietuvių)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt/portfolio">Portfelis (lietuvių)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt/f1-database">F1 duomenų bazė (lietuvių)</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/lt/shop">Parduotuvė (lietuvių)</a></li>
+      </ul>
+
       <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );

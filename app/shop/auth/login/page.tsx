@@ -488,6 +488,26 @@ const t = {
     sending: "Pošiljanje...",
     errCredentials: "Napačen e-poštni naslov ali geslo.",
   },
+  lt: {
+    back: "Atgal į parduotuvę",
+    title: "Prisijungimas",
+    sub: "Prisijunk prie savo paskyros",
+    email: "El. paštas",
+    password: "Slaptažodis",
+    forgot: "Pamiršai slaptažodį?",
+    signIn: "Prisijungimas",
+    signingIn: "Prisijungiama...",
+    noAccount: "Neturi paskyros?",
+    createOne: "Susikurti paskyrą",
+    resetTitle: "Slaptažodžio atkūrimas",
+    resetSub: "Įvesk savo el. pašto adresą slaptažodžio atkūrimo nuorodai gauti",
+    backToLogin: "Atgal į prisijungimą",
+    resetSent: "Slaptažodžio atkūrimo nuoroda išsiųsta!",
+    checkInbox: "Patikrink savo pašto dėžutę.",
+    send: "Siųsti slaptažodžio atkūrimo nuorodą",
+    sending: "Siunčiama...",
+    errCredentials: "Neteisingas el. pašto adresas arba slaptažodis.",
+  },
 };
 
 function LoginForm() {

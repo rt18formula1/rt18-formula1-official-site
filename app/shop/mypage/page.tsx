@@ -25,23 +25,23 @@ const STATUS_COLORS: Record<string, string> = {
   completed: "bg-gray-100 text-gray-600",
 };
 
-const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string; ko: string; ar: string; ru: string; tr: string; pl: string; sv: string; da: string; fi: string; no: string; hu: string; ro: string; sk: string; bg: string; hr: string; sl: string }> = {
-  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa", pt: "Pendente", nl: "In behandeling", ko: "처리 대기", ar: "قيد الانتظار", ru: "В ожидании", tr: "Beklemede", pl: "Oczekujące", sv: "Väntande", da: "Afventer", fi: "Odottaa", no: "Venter", hu: "Függőben", ro: "În așteptare", sk: "Čaká", bg: "Чака", hr: "Na čekanju", sl: "V čakanju" },
-  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento", pt: "Aguardando pagamento", nl: "Wacht op betaling", ko: "결제 대기", ar: "بانتظار الدفع", ru: "Ожидание оплаты", tr: "Ödeme Bekleniyor", pl: "Oczekiwanie na płatność", sv: "Väntar på betalning", da: "Afventer betaling", fi: "Odottaa maksua", no: "Venter på betaling", hu: "Fizetésre vár", ro: "În așteptare de plată", sk: "Čaká na platbu", bg: "Чака плащане", hr: "Čeka plaćanje", sl: "Čaka na plačilo" },
-  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato", pt: "Pago", nl: "Betaald", ko: "결제 완료", ar: "تم الدفع", ru: "Оплачено", tr: "Ödendi", pl: "Opłacone", sv: "Betald", da: "Betalt", fi: "Maksettu", no: "Betalt", hu: "Fizetve", ro: "Plătit", sk: "Zaplatené", bg: "Платено", hr: "Plaćeno", sl: "Plačano" },
-  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione", pt: "Em processamento", nl: "In verwerking", ko: "처리 중", ar: "قيد المعالجة", ru: "Обработка", tr: "İşleniyor", pl: "W trakcie realizacji", sv: "Bearbetas", da: "Behandles", fi: "Käsitellään", no: "Behandles", hu: "Feldolgozás alatt", ro: "În procesare", sk: "Spracúva sa", bg: "Обработва се", hr: "U obradi", sl: "V obdelavi" },
-  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito", pt: "Enviado", nl: "Verzonden", ko: "발송 완료", ar: "تم الشحن", ru: "Отправлено", tr: "Kargoya Verildi", pl: "Wysłane", sv: "Skickad", da: "Sendt", fi: "Lähetetty", no: "Sendt", hu: "Feladva", ro: "Expediat", sk: "Odoslané", bg: "Изпратено", hr: "Poslano", sl: "Poslano" },
-  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato", pt: "Entregue", nl: "Geleverd", ko: "배송 완료", ar: "تم التوصيل", ru: "Доставлено", tr: "Teslim Edildi", pl: "Dostarczone", sv: "Levererad", da: "Leveret", fi: "Toimitettu", no: "Levert", hu: "Kézbesítve", ro: "Livrat", sk: "Doručené", bg: "Доставено", hr: "Dostavljeno", sl: "Dostavljeno" },
-  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato", pt: "Cancelado", nl: "Geannuleerd", ko: "취소됨", ar: "ملغي", ru: "Отменено", tr: "İptal Edildi", pl: "Anulowane", sv: "Avbruten", da: "Annulleret", fi: "Peruttu", no: "Avlyst", hu: "Törölve", ro: "Anulat", sk: "Zrušené", bg: "Отменено", hr: "Otkazano", sl: "Preklicano" },
-  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata", pt: "Solicitação enviada", nl: "Aanvraag verzonden", ko: "신청 완료", ar: "تم تقديم الطلب", ru: "Заказ отправлен", tr: "Sipariş Gönderildi", pl: "Zamówienie wysłane", sv: "Beställning skickad", da: "Bestilling sendt", fi: "Tilaus lähetetty", no: "Bestilling sendt", hu: "Rendelés elküldve", ro: "Comandă trimisă", sk: "Objednávka odoslaná", bg: "Поръчката е изпратена", hr: "Narudžba je poslana", sl: "Naročilo je poslano" },
-  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중", ar: "قيد المراجعة", ru: "На рассмотрении", tr: "İnceleniyor", pl: "W trakcie weryfikacji", sv: "Granskas", da: "Under gennemgang", fi: "Tarkistettavana", no: "Under vurdering", hu: "Áttekintés alatt", ro: "În analiză", sk: "Posudzuje sa", bg: "Разглежда се", hr: "U pregledu", sl: "V pregledu" },
-  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato", pt: "Orçamento enviado", nl: "Offerte verzonden", ko: "견적 발송", ar: "تم إرسال عرض السعر", ru: "Стоимость рассчитана", tr: "Fiyat Teklifi Gönderildi", pl: "Wycena wysłana", sv: "Offert skickad", da: "Tilbud sendt", fi: "Tarjous lähetetty", no: "Tilbud sendt", hu: "Árajánlat elküldve", ro: "Ofertă trimisă", sk: "Cenová ponuka odoslaná", bg: "Офертата е изпратена", hr: "Ponuda je poslana", sl: "Ponudba je poslana" },
-  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato", pt: "Aprovado", nl: "Goedgekeurd", ko: "승인됨", ar: "تمت الموافقة", ru: "Подтверждено", tr: "Onaylandı", pl: "Zatwierdzone", sv: "Godkänd", da: "Godkendt", fi: "Hyväksytty", no: "Godkjent", hu: "Jóváhagyva", ro: "Aprobat", sk: "Schválené", bg: "Одобрено", hr: "Odobreno", sl: "Odobreno" },
-  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato", pt: "Acordo enviado", nl: "Overeenkomst verzonden", ko: "계약서 발송", ar: "تم إرسال العقد", ru: "Соглашение отправлено", tr: "Anlaşma Gönderildi", pl: "Umowa wysłana", sv: "Avtal skickat", da: "Aftale sendt", fi: "Sopimus lähetetty", no: "Avtale sendt", hu: "Szerződés elküldve", ro: "Contract trimis", sk: "Zmluva odoslaná", bg: "Договорът е изпратен", hr: "Ugovor je poslan", sl: "Pogodba je poslana" },
-  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato", pt: "Acordo assinado", nl: "Overeenkomst ondertekend", ko: "계약 완료", ar: "اكتمل العقد", ru: "Согласовано", tr: "Anlaşma İmzalandı", pl: "Umowa podpisana", sv: "Avtal undertecknat", da: "Aftale underskrevet", fi: "Sopimus allekirjoitettu", no: "Avtale signert", hu: "Szerződés aláírva", ro: "Contract semnat", sk: "Zmluva podpísaná", bg: "Договорът е подписан", hr: "Ugovor je potpisan", sl: "Pogodba je podpisana" },
-  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione", pt: "Em produção", nl: "In productie", ko: "제작 중", ar: "قيد التنفيذ", ru: "В работе", tr: "Üretimde", pl: "W trakcie tworzenia", sv: "Under produktion", da: "Under produktion", fi: "Tuotannossa", no: "Under produksjon", hu: "Készítés alatt", ro: "În lucru", sk: "V príprave", bg: "В подготовка", hr: "U pripremi", sl: "V pripravi" },
-  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중", ar: "قيد المراجعة", ru: "На проверке", tr: "Kontrol Ediliyor", pl: "W trakcie sprawdzania", sv: "Kontrolleras", da: "Under kontrol", fi: "Tarkistettavana", no: "Under vurdering", hu: "Ellenőrzés alatt", ro: "În verificare", sk: "Kontroluje sa", bg: "Проверява се", hr: "U provjeri", sl: "V preverjanju" },
-  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato", pt: "Concluído", nl: "Voltooid", ko: "완료", ar: "مكتمل", ru: "Завершено", tr: "Tamamlandı", pl: "Ukończone", sv: "Slutförd", da: "Fuldført", fi: "Valmis", no: "Fullført", hu: "Befejezve", ro: "Finalizat", sk: "Dokončené", bg: "Завършено", hr: "Dovršeno", sl: "Dokončano" },
+const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; es: string; fr: string; de: string; it: string; pt: string; nl: string; ko: string; ar: string; ru: string; tr: string; pl: string; sv: string; da: string; fi: string; no: string; hu: string; ro: string; sk: string; bg: string; hr: string; sl: string; lt: string }> = {
+  pending: { ja: "未処理", en: "Pending", zh: "待处理", es: "Pendiente", fr: "En attente", de: "Ausstehend", it: "In attesa", pt: "Pendente", nl: "In behandeling", ko: "처리 대기", ar: "قيد الانتظار", ru: "В ожидании", tr: "Beklemede", pl: "Oczekujące", sv: "Väntande", da: "Afventer", fi: "Odottaa", no: "Venter", hu: "Függőben", ro: "În așteptare", sk: "Čaká", bg: "Чака", hr: "Na čekanju", sl: "V čakanju", lt: "Laukiama" },
+  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "待付款", es: "En espera de pago", fr: "En attente de paiement", de: "Warten auf Zahlung", it: "In attesa di pagamento", pt: "Aguardando pagamento", nl: "Wacht op betaling", ko: "결제 대기", ar: "بانتظار الدفع", ru: "Ожидание оплаты", tr: "Ödeme Bekleniyor", pl: "Oczekiwanie na płatność", sv: "Väntar på betalning", da: "Afventer betaling", fi: "Odottaa maksua", no: "Venter på betaling", hu: "Fizetésre vár", ro: "În așteptare de plată", sk: "Čaká na platbu", bg: "Чака плащане", hr: "Čeka plaćanje", sl: "Čaka na plačilo", lt: "Laukiama apmokėjimo" },
+  paid: { ja: "決済済", en: "Paid", zh: "已付款", es: "Pagado", fr: "Payée", de: "Bezahlt", it: "Pagato", pt: "Pago", nl: "Betaald", ko: "결제 완료", ar: "تم الدفع", ru: "Оплачено", tr: "Ödendi", pl: "Opłacone", sv: "Betald", da: "Betalt", fi: "Maksettu", no: "Betalt", hu: "Fizetve", ro: "Plătit", sk: "Zaplatené", bg: "Платено", hr: "Plaćeno", sl: "Plačano", lt: "Apmokėta" },
+  processing: { ja: "処理中", en: "Processing", zh: "处理中", es: "En proceso", fr: "En cours de traitement", de: "In Bearbeitung", it: "In elaborazione", pt: "Em processamento", nl: "In verwerking", ko: "처리 중", ar: "قيد المعالجة", ru: "Обработка", tr: "İşleniyor", pl: "W trakcie realizacji", sv: "Bearbetas", da: "Behandles", fi: "Käsitellään", no: "Behandles", hu: "Feldolgozás alatt", ro: "În procesare", sk: "Spracúva sa", bg: "Обработва се", hr: "U obradi", sl: "V obdelavi", lt: "Apdorojama" },
+  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", es: "Enviado", fr: "Expédiée", de: "Versendet", it: "Spedito", pt: "Enviado", nl: "Verzonden", ko: "발송 완료", ar: "تم الشحن", ru: "Отправлено", tr: "Kargoya Verildi", pl: "Wysłane", sv: "Skickad", da: "Sendt", fi: "Lähetetty", no: "Sendt", hu: "Feladva", ro: "Expediat", sk: "Odoslané", bg: "Изпратено", hr: "Poslano", sl: "Poslano", lt: "Išsiųsta" },
+  delivered: { ja: "配送完了", en: "Delivered", zh: "已送达", es: "Entregado", fr: "Livrée", de: "Geliefert", it: "Consegnato", pt: "Entregue", nl: "Geleverd", ko: "배송 완료", ar: "تم التوصيل", ru: "Доставлено", tr: "Teslim Edildi", pl: "Dostarczone", sv: "Levererad", da: "Leveret", fi: "Toimitettu", no: "Levert", hu: "Kézbesítve", ro: "Livrat", sk: "Doručené", bg: "Доставено", hr: "Dostavljeno", sl: "Dostavljeno", lt: "Pristatyta" },
+  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", es: "Cancelado", fr: "Annulée", de: "Storniert", it: "Annullato", pt: "Cancelado", nl: "Geannuleerd", ko: "취소됨", ar: "ملغي", ru: "Отменено", tr: "İptal Edildi", pl: "Anulowane", sv: "Avbruten", da: "Annulleret", fi: "Peruttu", no: "Avlyst", hu: "Törölve", ro: "Anulat", sk: "Zrušené", bg: "Отменено", hr: "Otkazano", sl: "Preklicano", lt: "Atšaukta" },
+  requested: { ja: "依頼済", en: "Requested", zh: "已提交委托", es: "Encargo enviado", fr: "Commande envoyée", de: "Auftrag gesendet", it: "Richiesta inviata", pt: "Solicitação enviada", nl: "Aanvraag verzonden", ko: "신청 완료", ar: "تم تقديم الطلب", ru: "Заказ отправлен", tr: "Sipariş Gönderildi", pl: "Zamówienie wysłane", sv: "Beställning skickad", da: "Bestilling sendt", fi: "Tilaus lähetetty", no: "Bestilling sendt", hu: "Rendelés elküldve", ro: "Comandă trimisă", sk: "Objednávka odoslaná", bg: "Поръчката е изпратена", hr: "Narudžba je poslana", sl: "Naročilo je poslano", lt: "Užsakymas išsiųstas" },
+  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중", ar: "قيد المراجعة", ru: "На рассмотрении", tr: "İnceleniyor", pl: "W trakcie weryfikacji", sv: "Granskas", da: "Under gennemgang", fi: "Tarkistettavana", no: "Under vurdering", hu: "Áttekintés alatt", ro: "În analiză", sk: "Posudzuje sa", bg: "Разглежда се", hr: "U pregledu", sl: "V pregledu", lt: "Peržiūrima" },
+  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", es: "Presupuestado", fr: "Devis envoyé", de: "Angebot gesendet", it: "Preventivo inviato", pt: "Orçamento enviado", nl: "Offerte verzonden", ko: "견적 발송", ar: "تم إرسال عرض السعر", ru: "Стоимость рассчитана", tr: "Fiyat Teklifi Gönderildi", pl: "Wycena wysłana", sv: "Offert skickad", da: "Tilbud sendt", fi: "Tarjous lähetetty", no: "Tilbud sendt", hu: "Árajánlat elküldve", ro: "Ofertă trimisă", sk: "Cenová ponuka odoslaná", bg: "Офертата е изпратена", hr: "Ponuda je poslana", sl: "Ponudba je poslana", lt: "Pasiūlymas išsiųstas" },
+  approved: { ja: "承認済", en: "Approved", zh: "已确认", es: "Aprobado", fr: "Approuvée", de: "Freigegeben", it: "Approvato", pt: "Aprovado", nl: "Goedgekeurd", ko: "승인됨", ar: "تمت الموافقة", ru: "Подтверждено", tr: "Onaylandı", pl: "Zatwierdzone", sv: "Godkänd", da: "Godkendt", fi: "Hyväksytty", no: "Godkjent", hu: "Jóváhagyva", ro: "Aprobat", sk: "Schválené", bg: "Одобрено", hr: "Odobreno", sl: "Odobreno", lt: "Patvirtinta" },
+  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "协议已发送", es: "Acuerdo enviado", fr: "Accord envoyé", de: "Vereinbarung gesendet", it: "Accordo inviato", pt: "Acordo enviado", nl: "Overeenkomst verzonden", ko: "계약서 발송", ar: "تم إرسال العقد", ru: "Соглашение отправлено", tr: "Anlaşma Gönderildi", pl: "Umowa wysłana", sv: "Avtal skickat", da: "Aftale sendt", fi: "Sopimus lähetetty", no: "Avtale sendt", hu: "Szerződés elküldve", ro: "Contract trimis", sk: "Zmluva odoslaná", bg: "Договорът е изпратен", hr: "Ugovor je poslan", sl: "Pogodba je poslana", lt: "Sutartis išsiųsta" },
+  agreed: { ja: "契約完了", en: "Agreed", zh: "协议已签订", es: "Acuerdo firmado", fr: "Accord signé", de: "Vereinbarung unterzeichnet", it: "Accordo firmato", pt: "Acordo assinado", nl: "Overeenkomst ondertekend", ko: "계약 완료", ar: "اكتمل العقد", ru: "Согласовано", tr: "Anlaşma İmzalandı", pl: "Umowa podpisana", sv: "Avtal undertecknat", da: "Aftale underskrevet", fi: "Sopimus allekirjoitettu", no: "Avtale signert", hu: "Szerződés aláírva", ro: "Contract semnat", sk: "Zmluva podpísaná", bg: "Договорът е подписан", hr: "Ugovor je potpisan", sl: "Pogodba je podpisana", lt: "Sutartis pasirašyta" },
+  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", es: "En producción", fr: "En production", de: "In Produktion", it: "In produzione", pt: "Em produção", nl: "In productie", ko: "제작 중", ar: "قيد التنفيذ", ru: "В работе", tr: "Üretimde", pl: "W trakcie tworzenia", sv: "Under produktion", da: "Under produktion", fi: "Tuotannossa", no: "Under produksjon", hu: "Készítés alatt", ro: "În lucru", sk: "V príprave", bg: "В подготовка", hr: "U pripremi", sl: "V pripravi", lt: "Ruošiama" },
+  checking: { ja: "確認中", en: "Checking", zh: "确认中", es: "En revisión", fr: "En cours d’examen", de: "In Prüfung", it: "In revisione", pt: "Em revisão", nl: "In beoordeling", ko: "검토 중", ar: "قيد المراجعة", ru: "На проверке", tr: "Kontrol Ediliyor", pl: "W trakcie sprawdzania", sv: "Kontrolleras", da: "Under kontrol", fi: "Tarkistettavana", no: "Under vurdering", hu: "Ellenőrzés alatt", ro: "În verificare", sk: "Kontroluje sa", bg: "Проверява се", hr: "U provjeri", sl: "V preverjanju", lt: "Tikrinama" },
+  completed: { ja: "完了", en: "Completed", zh: "已完成", es: "Completado", fr: "Terminée", de: "Abgeschlossen", it: "Completato", pt: "Concluído", nl: "Voltooid", ko: "완료", ar: "مكتمل", ru: "Завершено", tr: "Tamamlandı", pl: "Ukończone", sv: "Slutförd", da: "Fuldført", fi: "Valmis", no: "Fullført", hu: "Befejezve", ro: "Finalizat", sk: "Dokončené", bg: "Завършено", hr: "Dovršeno", sl: "Dokončano", lt: "Baigta" },
 };
 
 const t = {
@@ -1317,6 +1317,59 @@ const t = {
       userIdNote: "Uporabniško ime (brez @)",
     },
   },
+  lt: {
+    title: "Mano paskyra",
+    backToShop: "Atgal į parduotuvę",
+    loading: "Įkeliama...",
+    tabs: {
+      orders: "Užsakymų istorija",
+      commissions: "Iliustracijos pagal užsakymą",
+      profile: "Profilis",
+    },
+    orders: {
+      empty: "Užsakymų istorijos nėra",
+      goShop: "Naršyti parduotuvę",
+      items: "Prekės",
+      total: "Iš viso",
+      digital: "Skaitmeninė prekė",
+      code: "Kodas",
+      copy: "Kopijuoti",
+      copied: "Nukopijuota!",
+      url: "Atidaryti URL",
+    },
+    commissions: {
+      empty: "Iliustracijų užsakymų nėra",
+      request: "Užsakyti iliustraciją",
+      detail: "Užsakymo detalės",
+      budget: "Biudžetas",
+      yen: "JPY",
+      noBudget: "Nenurodyta",
+      requestedAt: "Užsakymo data",
+    },
+    profile: {
+      email: "El. paštas",
+      displayId: "Vartotojo ID",
+      displayName: "Rodomas vardas",
+      lastName: "Pavardė",
+      firstName: "Vardas",
+      postalCode: "Pašto kodas",
+      prefecture: "Prefektūra",
+      city: "Miestas / vietovė",
+      address1: "Adresas, 1 eilutė",
+      address2: "Adresas, 2 eilutė",
+      country: "Šalis",
+      edit: "Redaguoti",
+      save: "Išsaugoti",
+      saving: "Saugoma...",
+      cancel: "Atšaukti",
+      search: "Ieškoti",
+      optional: "neprivaloma",
+      logout: "Atsijungti",
+      loggingOut: "Atsijungiama...",
+      address2Note: "neprivaloma",
+      userIdNote: "Vartotojo vardas (be @)",
+    },
+  },
 };
 
 const countries = ["Japan","United States","United Kingdom","Australia","Canada","France","Germany","Italy","Spain","Netherlands","Belgium","Singapore","China","South Korea","Taiwan","Hong Kong","Other"];
@@ -1461,7 +1514,7 @@ export default function MyPage() {
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : lang === "ar" ? "ar-EG" : lang === "hu" ? "hu-HU" : lang === "ro" ? "ro-RO" : lang === "sk" ? "sk-SK" : lang === "bg" ? "bg-BG" : lang === "hr" ? "hr-HR" : lang === "sl" ? "sl-SI" : lang === "no" ? "nb-NO" : lang === "fi" ? "fi-FI" : lang === "da" ? "da-DK" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "ru" ? "ru-RU" : "en-US")}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : lang === "ar" ? "ar-EG" : lang === "hu" ? "hu-HU" : lang === "ro" ? "ro-RO" : lang === "sk" ? "sk-SK" : lang === "bg" ? "bg-BG" : lang === "hr" ? "hr-HR" : lang === "sl" ? "sl-SI" : lang === "lt" ? "lt-LT" : lang === "no" ? "nb-NO" : lang === "fi" ? "fi-FI" : lang === "da" ? "da-DK" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "ru" ? "ru-RU" : "en-US")}</p>
                   <p className="text-xs text-gray-300 font-mono mt-0.5">{order.id.slice(0, 8)}...</p>
                 </div>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] || "bg-gray-100 text-gray-600"}`}>
@@ -1528,7 +1581,7 @@ export default function MyPage() {
           ) : commissions.map((comm) => (
             <div key={comm.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : lang === "ar" ? "ar-EG" : lang === "hu" ? "hu-HU" : lang === "ro" ? "ro-RO" : lang === "sk" ? "sk-SK" : lang === "bg" ? "bg-BG" : lang === "hr" ? "hr-HR" : lang === "sl" ? "sl-SI" : lang === "no" ? "nb-NO" : lang === "fi" ? "fi-FI" : lang === "da" ? "da-DK" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "ru" ? "ru-RU" : "en-US")}</p>
+                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "zh" ? "zh-CN" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "de" ? "de-DE" : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : lang === "nl" ? "nl-NL" : lang === "ko" ? "ko-KR" : lang === "ar" ? "ar-EG" : lang === "hu" ? "hu-HU" : lang === "ro" ? "ro-RO" : lang === "sk" ? "sk-SK" : lang === "bg" ? "bg-BG" : lang === "hr" ? "hr-HR" : lang === "sl" ? "sl-SI" : lang === "lt" ? "lt-LT" : lang === "no" ? "nb-NO" : lang === "fi" ? "fi-FI" : lang === "da" ? "da-DK" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "ru" ? "ru-RU" : "en-US")}</p>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[comm.status] || "bg-gray-100 text-gray-600"}`}>
                   {STATUS_LABELS[comm.status]?.[lang] || comm.status}
                 </span>

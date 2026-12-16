@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no/hu/ro/sk/bg/hr/sl alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no/hu/ro/sk/bg/hr/sl/lt alternates. */
   alternateBase?: string;
 }
 
@@ -109,7 +109,11 @@ function slovenianPath(path: string): string {
   return path === '/' ? '/sl' : `/sl${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no + hu + ro + sk + bg + hr + sl entries with hreflang alternates. */
+function lithuanianPath(path: string): string {
+  return path === '/' ? '/lt' : `/lt${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no + hu + ro + sk + bg + hr + sl + lt entries with hreflang alternates. */
 const LOCALIZED_PATH_FNS = [
   englishPath,
   chinesePath,
@@ -134,6 +138,7 @@ const LOCALIZED_PATH_FNS = [
   bulgarianPath,
   croatianPath,
   slovenianPath,
+  lithuanianPath,
 ];
 
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
@@ -223,7 +228,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no・/hu・/ro・/sk・/bg・/hr・/sl エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no・/hu・/ro・/sk・/bg・/hr・/sl・/lt エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -258,6 +263,7 @@ ${allPages
           ['bg', bulgarianPath(page.alternateBase)],
           ['hr', croatianPath(page.alternateBase)],
           ['sl', slovenianPath(page.alternateBase)],
+          ['lt', lithuanianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
@@ -315,6 +321,7 @@ ${fallbackPages
           ['bg', bulgarianPath(page.alternateBase)],
           ['hr', croatianPath(page.alternateBase)],
           ['sl', slovenianPath(page.alternateBase)],
+          ['lt', lithuanianPath(page.alternateBase)],
           ['x-default', page.alternateBase],
         ]
           .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)

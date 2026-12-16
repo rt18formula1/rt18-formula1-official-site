@@ -682,4 +682,32 @@ Fan art in ilustracije Formule 1, najnovejše novice o F1, koledar dirk in bazo 
 ### Kako vas lahko kontaktiram?
 Piši na contact@meteora-cs.com.
 
+## Lietuvių
+
+> rt18_formula1 skelbia Formulės 1 fanų kūrybą ir iliustracijas, naujausias F1 naujienas ir lenktynių kalendorių. Svetainė prieinama japonų (numatytoji), anglų kalba /en, supaprastinta kinų /zh, ispanų /es, prancūzų /fr, vokiečių /de, italų /it, portugalų /pt, olandų /nl, korėjiečių /ko, arabų /ar, rusų /ru, turkų /tr, lenkų /pl, švedų /sv, danų /da, suomių /fi, norvegų /no, vengrų /hu, rumunų /ro, slovakų /sk, bulgarų /bg, kroatų /hr, slovėnų /sl ir lietuvių /lt. Naujienų straipsniai iš pradžių skelbiami japonų kalba; lietuviškoje versijoje jie rodomi originalo kalba.
+
+- Svetainės pavadinimas: rt18_formula1
+- Lietuviškos versijos URL: https://rt18-formula1.meteora-cs.com/lt
+- Kontaktai: contact@meteora-cs.com
+
+### Pagrindiniai puslapiai (lietuvių)
+
+- [Pradžia](https://rt18-formula1.meteora-cs.com/lt): Naujausios iliustracijos, naujienos ir tvarkaraštis
+- [Naujienos](https://rt18-formula1.meteora-cs.com/lt/news): Naujausios Formulės 1 naujienos, lenktynių ir kvalifikacijos rezultatai
+- [Kalendorius](https://rt18-formula1.meteora-cs.com/lt/calendar): F1 lenktynių kalendorius su treniruočių, kvalifikacijos ir lenktynių laikais
+- [Portfelis](https://rt18-formula1.meteora-cs.com/lt/portfolio): Formulės 1 fanų kūryba ir iliustracijos
+- [F1 duomenų bazė](https://rt18-formula1.meteora-cs.com/lt/f1-database): Formulės 1 duomenys, tvarkaraštis, rezultatai, lenktynininkai ir komandos
+- [Parduotuvė](https://rt18-formula1.meteora-cs.com/lt/shop): Skaitmeninis turinys, prekės ir iliustracijos pagal užsakymą
+
+### Dažniausiai užduodami klausimai (lietuvių)
+
+### Kas yra rt18_formula1?
+rt18_formula1 yra kūrybinis pavadinimas, po kuriuo kuriama Formulės 1 fanų kūryba ir iliustracijos bei skelbiamos F1 naujienos ir lenktynių kalendoriaus atnaujinimai, o tai yra oficiali jo svetainė.
+
+### Ką galiu rasti šioje svetainėje?
+Formulės 1 fanų kūrybą ir iliustracijas, naujausias F1 naujienas, lenktynių kalendorių ir F1 duomenų bazę.
+
+### Kaip galiu susisiekti?
+Rašyk contact@meteora-cs.com.
+
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml
