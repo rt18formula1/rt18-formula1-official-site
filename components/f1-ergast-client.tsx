@@ -49,7 +49,7 @@ export default function F1ErgastClient() {
       } catch (err) {
         console.error('Error fetching race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : language === "zh" ? '获取数据失败：' : language === "es" ? "Error al obtener los datos: " : language === "fr" ? "Erreur lors de la récupération des données : " : language === "de" ? "Fehler beim Laden der Daten: " : 'Failed to fetch data: '}${errorMessage}`);
+        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : language === "zh" ? '获取数据失败：' : language === "es" ? "Error al obtener los datos: " : language === "fr" ? "Erreur lors de la récupération des données : " : language === "de" ? "Fehler beim Laden der Daten: " : language === "it" ? "Errore durante il caricamento dei dati: " : 'Failed to fetch data: '}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -74,7 +74,7 @@ export default function F1ErgastClient() {
         } catch (err) {
           console.error('Error fetching race results:', err);
           const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-          setError(`${language === 'ja' ? 'レース結果の取得に失敗しました: ' : language === "zh" ? '获取比赛结果失败：' : language === "es" ? "Error al obtener los resultados de la carrera: " : language === "fr" ? "Erreur lors de la récupération des résultats de la course : " : language === "de" ? "Fehler beim Laden der Rennergebnisse: " : 'Failed to fetch race results: '}${errorMessage}`);
+          setError(`${language === 'ja' ? 'レース結果の取得に失敗しました: ' : language === "zh" ? '获取比赛结果失败：' : language === "es" ? "Error al obtener los resultados de la carrera: " : language === "fr" ? "Erreur lors de la récupération des résultats de la course : " : language === "de" ? "Fehler beim Laden der Rennergebnisse: " : language === "it" ? "Errore durante il caricamento dei risultati della gara: " : 'Failed to fetch race results: '}${errorMessage}`);
         } finally {
           setLoading(false);
         }
@@ -91,7 +91,7 @@ export default function F1ErgastClient() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : 'en-US', {
+    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -113,7 +113,7 @@ export default function F1ErgastClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {language === 'ja' ? 'F1データを読み込み中...' : language === "zh" ? '正在加载 F1 数据...' : language === "es" ? "Cargando datos de F1..." : language === "fr" ? "Chargement des données F1..." : language === "de" ? "F1-Daten werden geladen..." : 'Loading F1 data...'}
+              {language === 'ja' ? 'F1データを読み込み中...' : language === "zh" ? '正在加载 F1 数据...' : language === "es" ? "Cargando datos de F1..." : language === "fr" ? "Chargement des données F1..." : language === "de" ? "F1-Daten werden geladen..." : language === "it" ? "Caricamento dei dati F1..." : 'Loading F1 data...'}
             </p>
           </div>
         </main>
@@ -132,14 +132,14 @@ export default function F1ErgastClient() {
             <p className="text-sm text-gray-600 mb-4">
               {language === 'ja' 
                 ? 'フォールバックデータを表示しています。Ergast APIに接続できませんでした。' : language === "zh" ? '正在显示备用数据，无法连接 Ergast API。'
-                : language === "es" ? "Mostrando datos alternativos. No se pudo conectar con la API de Ergast." : language === "fr" ? "Affichage de données de secours. Impossible de se connecter à l’API Ergast." : language === "de" ? "Es werden Ersatzdaten angezeigt. Keine Verbindung zur Ergast-API möglich." : 'Displaying fallback data. Could not connect to Ergast API.'
+                : language === "es" ? "Mostrando datos alternativos. No se pudo conectar con la API de Ergast." : language === "fr" ? "Affichage de données de secours. Impossible de se connecter à l’API Ergast." : language === "de" ? "Es werden Ersatzdaten angezeigt. Keine Verbindung zur Ergast-API möglich." : language === "it" ? "Vengono mostrati dati di riserva. Impossibile connettersi all’API Ergast." : 'Displaying fallback data. Could not connect to Ergast API.'
               }
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : 'Reload'}
+              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : language === "es" ? "Recargar" : language === "fr" ? "Recharger" : language === "de" ? "Neu laden" : language === "it" ? "Ricarica" : 'Reload'}
             </button>
           </div>
         </main>
@@ -161,7 +161,7 @@ export default function F1ErgastClient() {
             <p className="text-gray-600 text-base md:text-lg">
               {language === 'ja' 
                 ? 'Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）' : language === "zh" ? 'Formula 1 历史数据、车手信息与比赛结果（Ergast API）'
-                : language === "es" ? "Datos históricos de Fórmula 1, información de pilotos y resultados de carreras (API de Ergast)" : language === "fr" ? "Données historiques de Formule 1, informations sur les pilotes et résultats de course (API Ergast)" : language === "de" ? "Historische Formel-1-Daten, Fahrerinformationen und Rennergebnisse (Ergast-API)" : 'Historical Formula 1 data, driver information, and race results (Ergast API)'
+                : language === "es" ? "Datos históricos de Fórmula 1, información de pilotos y resultados de carreras (API de Ergast)" : language === "fr" ? "Données historiques de Formule 1, informations sur les pilotes et résultats de course (API Ergast)" : language === "de" ? "Historische Formel-1-Daten, Fahrerinformationen und Rennergebnisse (Ergast-API)" : language === "it" ? "Dati storici di Formula 1, informazioni sui piloti e risultati delle gare (API Ergast)" : 'Historical Formula 1 data, driver information, and race results (Ergast API)'
               }
             </p>
           </div>
@@ -183,9 +183,9 @@ export default function F1ErgastClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : language === "zh" ? '赛程' : language === "es" ? "Calendario" : language === "fr" ? "Calendrier" : language === "de" ? "Kalender" : 'Schedule' },
-                { id: 'race', label: language === 'ja' ? 'レース詳細' : language === "zh" ? '赛事详情' : language === "es" ? "Detalles de la carrera" : language === "fr" ? "Détails de la course" : language === "de" ? "Renndetails" : 'Race Details' },
-                { id: 'results', label: language === 'ja' ? '結果' : language === "zh" ? '结果' : language === "es" ? "Resultados" : language === "fr" ? "Résultats" : language === "de" ? "Ergebnisse" : 'Results' },
+                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : language === "zh" ? '赛程' : language === "es" ? "Calendario" : language === "fr" ? "Calendrier" : language === "de" ? "Kalender" : language === "it" ? "Calendario" : 'Schedule' },
+                { id: 'race', label: language === 'ja' ? 'レース詳細' : language === "zh" ? '赛事详情' : language === "es" ? "Detalles de la carrera" : language === "fr" ? "Détails de la course" : language === "de" ? "Renndetails" : language === "it" ? "Dettagli della gara" : 'Race Details' },
+                { id: 'results', label: language === 'ja' ? '結果' : language === "zh" ? '结果' : language === "es" ? "Resultados" : language === "fr" ? "Résultats" : language === "de" ? "Ergebnisse" : language === "it" ? "Risultati" : 'Results' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -207,7 +207,7 @@ export default function F1ErgastClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : language === "zh" ? 'F1 赛季赛程' : language === "es" ? "Calendario de la temporada de F1" : language === "fr" ? "Calendrier de la saison de F1" : language === "de" ? "F1-Saisonkalender" : 'F1 Season Schedule'}
+                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : language === "zh" ? 'F1 赛季赛程' : language === "es" ? "Calendario de la temporada de F1" : language === "fr" ? "Calendrier de la saison de F1" : language === "de" ? "F1-Saisonkalender" : language === "it" ? "Calendario della stagione di F1" : 'F1 Season Schedule'}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => (
@@ -259,23 +259,23 @@ export default function F1ErgastClient() {
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {language === 'ja' ? 'レース情報' : language === "zh" ? '赛事信息' : language === "es" ? "Información de la carrera" : language === "fr" ? "Informations sur la course" : language === "de" ? "Renninformationen" : 'Race Information'}
+                  {language === 'ja' ? 'レース情報' : language === "zh" ? '赛事信息' : language === "es" ? "Información de la carrera" : language === "fr" ? "Informations sur la course" : language === "de" ? "Renninformationen" : language === "it" ? "Informazioni sulla gara" : 'Race Information'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '開催日' : language === "zh" ? '比赛日期' : language === "es" ? "Fecha" : language === "fr" ? "Date" : language === "de" ? "Datum" : 'Date'}</p>
+                    <p className="font-medium">{language === 'ja' ? '開催日' : language === "zh" ? '比赛日期' : language === "es" ? "Fecha" : language === "fr" ? "Date" : language === "de" ? "Datum" : language === "it" ? "Data" : 'Date'}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'サーキット' : language === "zh" ? '赛道' : language === "es" ? "Circuito" : language === "fr" ? "Circuit" : language === "de" ? "Rennstrecke" : 'Circuit'}</p>
+                    <p className="font-medium">{language === 'ja' ? 'サーキット' : language === "zh" ? '赛道' : language === "es" ? "Circuito" : language === "fr" ? "Circuit" : language === "de" ? "Rennstrecke" : language === "it" ? "Circuito" : 'Circuit'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.circuitName}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '場所' : language === "zh" ? '地点' : language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : 'Location'}</p>
+                    <p className="font-medium">{language === 'ja' ? '場所' : language === "zh" ? '地点' : language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : 'Location'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.locality}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '国' : language === "zh" ? '国家' : language === "es" ? "País" : language === "fr" ? "Pays" : language === "de" ? "Land" : 'Country'}</p>
+                    <p className="font-medium">{language === 'ja' ? '国' : language === "zh" ? '国家' : language === "es" ? "País" : language === "fr" ? "Pays" : language === "de" ? "Land" : language === "it" ? "Paese" : 'Country'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.country}</p>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export default function F1ErgastClient() {
           {activeTab === 'results' && selectedRace && results.length > 0 && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? 'レース結果' : language === "zh" ? '比赛结果' : language === "es" ? "Resultados de la carrera" : language === "fr" ? "Résultats de la course" : language === "de" ? "Rennergebnisse" : 'Race Results'}
+                {language === 'ja' ? 'レース結果' : language === "zh" ? '比赛结果' : language === "es" ? "Resultados de la carrera" : language === "fr" ? "Résultats de la course" : language === "de" ? "Rennergebnisse" : language === "it" ? "Risultati della gara" : 'Race Results'}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -295,10 +295,10 @@ export default function F1ErgastClient() {
                     <tr className="border-b border-black/10">
                       <th className="text-left py-3 px-4 font-black text-sm">POS</th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'ドライバー' : language === "zh" ? '车手' : language === "es" ? "Piloto" : language === "fr" ? "Pilote" : language === "de" ? "Fahrer" : 'Driver'}
+                        {language === 'ja' ? 'ドライバー' : language === "zh" ? '车手' : language === "es" ? "Piloto" : language === "fr" ? "Pilote" : language === "de" ? "Fahrer" : language === "it" ? "Pilota" : 'Driver'}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'チーム' : language === "zh" ? '车队' : language === "es" ? "Equipo" : language === "fr" ? "Écurie" : language === "de" ? "Team" : 'Team'}
+                        {language === 'ja' ? 'チーム' : language === "zh" ? '车队' : language === "es" ? "Equipo" : language === "fr" ? "Écurie" : language === "de" ? "Team" : language === "it" ? "Team" : 'Team'}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">GRID</th>
                       <th className="text-right py-3 px-4 font-black text-sm">PTS</th>

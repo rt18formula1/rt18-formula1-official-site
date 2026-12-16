@@ -12,6 +12,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
   const es = language === "es";
   const fr = language === "fr";
   const de = language === "de";
+  const it = language === "it";
 
   // First verify the album exists
   const albums = await getAlbumsByType("portfolio");
@@ -30,7 +31,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="mb-8">
           <Link href={`${prefix}/portfolio`} className="text-gray-500 hover:underline mb-4 inline-block">
-            {ja ? "← ポートフォリオに戻る" : zh ? "← 返回作品集" : es ? "← Volver al portafolio" : fr ? "← Retour au portfolio" : de ? "← Zurück zum Portfolio" : "← Back to Portfolio"}
+            {ja ? "← ポートフォリオに戻る" : zh ? "← 返回作品集" : es ? "← Volver al portafolio" : fr ? "← Retour au portfolio" : de ? "← Zurück zum Portfolio" : it ? "← Torna al portfolio" : "← Back to Portfolio"}
           </Link>
           <h1 className="text-4xl font-bold mb-2">
             {(ja || zh) ? album.name_ja || album.name_en : album.name_en}
@@ -41,7 +42,7 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
         </div>
 
         {portfolioList.length === 0 ? (
-          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : zh ? "该相册暂无作品。" : es ? "No hay obras en este álbum." : fr ? "Aucune œuvre dans cet album." : de ? "Keine Werke in diesem Album." : "No works in this album."}</p>
+          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : zh ? "该相册暂无作品。" : es ? "No hay obras en este álbum." : fr ? "Aucune œuvre dans cet album." : de ? "Keine Werke in diesem Album." : it ? "Nessuna opera in questo album." : "No works in this album."}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {portfolioList.map((work) => (

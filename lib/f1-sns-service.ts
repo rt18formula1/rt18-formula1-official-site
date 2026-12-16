@@ -52,16 +52,17 @@ export const TEMPLATE_OPTIONS: Array<{
   labelEs: string;
   labelFr: string;
   labelDe: string;
+  labelIt: string;
   labelEn: string;
   sessionLabel: string;
   sprintOnly?: boolean;
   nonSprintOnly?: boolean;
 }> = [
-  { type: "schedule", labelJa: "#インスタ定型文スケジュール", labelEn: "#Instagram Schedule", labelZh: "#Instagram赛程", labelEs: "#Instagram Calendario", labelFr: "#Instagram Calendrier", labelDe: "#Instagram Kalender", sessionLabel: "SCHEDULE" },
-  { type: "sprint-qualifying", labelJa: "#インスタ定型文スプリント予選", labelEn: "#Instagram Sprint Qualifying", labelZh: "#Instagram冲刺排位赛", labelEs: "#Instagram Clasificación Sprint", labelFr: "#Instagram Qualifications Sprint", labelDe: "#Instagram Sprint-Qualifying", sessionLabel: "SPRINT QUALIFYING", sprintOnly: true },
-  { type: "sprint", labelJa: "#インスタ定型文スプリント", labelEn: "#Instagram Sprint", labelZh: "#Instagram冲刺赛", labelEs: "#Instagram Sprint", labelFr: "#Instagram Sprint", labelDe: "#Instagram Sprint", sessionLabel: "SPRINT", sprintOnly: true },
-  { type: "qualifying", labelJa: "#インスタ定型文予選", labelEn: "#Instagram Qualifying", labelZh: "#Instagram排位赛", labelEs: "#Instagram Clasificación", labelFr: "#Instagram Qualifications", labelDe: "#Instagram Qualifying", sessionLabel: "QUALIFYING" },
-  { type: "race", labelJa: "#インスタ定型文レース", labelEn: "#Instagram Race", labelZh: "#Instagram正赛", labelEs: "#Instagram Carrera", labelFr: "#Instagram Course", labelDe: "#Instagram Rennen", sessionLabel: "RACE" },
+  { type: "schedule", labelJa: "#インスタ定型文スケジュール", labelEn: "#Instagram Schedule", labelZh: "#Instagram赛程", labelEs: "#Instagram Calendario", labelFr: "#Instagram Calendrier", labelDe: "#Instagram Kalender", labelIt: "#Instagram Calendario", sessionLabel: "SCHEDULE" },
+  { type: "sprint-qualifying", labelJa: "#インスタ定型文スプリント予選", labelEn: "#Instagram Sprint Qualifying", labelZh: "#Instagram冲刺排位赛", labelEs: "#Instagram Clasificación Sprint", labelFr: "#Instagram Qualifications Sprint", labelDe: "#Instagram Sprint-Qualifying", labelIt: "#Instagram Qualifiche Sprint", sessionLabel: "SPRINT QUALIFYING", sprintOnly: true },
+  { type: "sprint", labelJa: "#インスタ定型文スプリント", labelEn: "#Instagram Sprint", labelZh: "#Instagram冲刺赛", labelEs: "#Instagram Sprint", labelFr: "#Instagram Sprint", labelDe: "#Instagram Sprint", labelIt: "#Instagram Sprint", sessionLabel: "SPRINT", sprintOnly: true },
+  { type: "qualifying", labelJa: "#インスタ定型文予選", labelEn: "#Instagram Qualifying", labelZh: "#Instagram排位赛", labelEs: "#Instagram Clasificación", labelFr: "#Instagram Qualifications", labelDe: "#Instagram Qualifying", labelIt: "#Instagram Qualifiche", sessionLabel: "QUALIFYING" },
+  { type: "race", labelJa: "#インスタ定型文レース", labelEn: "#Instagram Race", labelZh: "#Instagram正赛", labelEs: "#Instagram Carrera", labelFr: "#Instagram Course", labelDe: "#Instagram Rennen", labelIt: "#Instagram Gara", sessionLabel: "RACE" },
 ];
 
 const JOLPICA_RESULT_TYPES: SnsTemplateType[] = ["qualifying", "race", "sprint-qualifying", "sprint"];

@@ -24,7 +24,7 @@ export async function HomeWithLanguage({ language }: { language: Language }) {
         ? "rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar."
         : language === "zh"
           ? "rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。"
-          : language === "es" ? "rt18_formula1 comparte fan art e ilustraciones de Fórmula 1, las últimas noticias de F1 y el calendario de carreras." : language === "fr" ? "rt18_formula1 partage du fan art et des illustrations de Formule 1, les dernières actualités F1 et le calendrier des courses." : language === "de" ? "rt18_formula1 teilt Formel-1-Fanart und Illustrationen, die neuesten F1-News und den Rennkalender." : "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
+          : language === "es" ? "rt18_formula1 comparte fan art e ilustraciones de Fórmula 1, las últimas noticias de F1 y el calendario de carreras." : language === "fr" ? "rt18_formula1 partage du fan art et des illustrations de Formule 1, les dernières actualités F1 et le calendrier des courses." : language === "de" ? "rt18_formula1 teilt Formel-1-Fanart und Illustrationen, die neuesten F1-News und den Rennkalender." : language === "it" ? "rt18_formula1 condivide fan art e illustrazioni di Formula 1, le ultime notizie di F1 e il calendario delle gare." : "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
     url:
       (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1.meteora-cs.com") +
       (language === "ja" ? "" : `/${language}`),

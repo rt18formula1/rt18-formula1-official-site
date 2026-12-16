@@ -128,6 +128,26 @@ const t = {
     sending: "Wird gesendet...",
     errCredentials: "E-Mail-Adresse oder Passwort ist falsch.",
   },
+  it: {
+    back: "Torna al negozio",
+    title: "Accedi",
+    sub: "Accedi al tuo account",
+    email: "Indirizzo e-mail",
+    password: "Password",
+    forgot: "Password dimenticata?",
+    signIn: "Accedi",
+    signingIn: "Accesso in corso...",
+    noAccount: "Non hai ancora un account?",
+    createOne: "Crea un account",
+    resetTitle: "Reimposta la password",
+    resetSub: "Inserisci il tuo indirizzo e-mail per ricevere un link di reimpostazione",
+    backToLogin: "Torna all’accesso",
+    resetSent: "Link di reimpostazione inviato!",
+    checkInbox: "Controlla la tua casella di posta.",
+    send: "Invia link di reimpostazione",
+    sending: "Invio in corso...",
+    errCredentials: "Indirizzo e-mail o password errati.",
+  },
 };
 
 function LoginForm() {

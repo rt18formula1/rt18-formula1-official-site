@@ -133,6 +133,27 @@ const t = {
     backToShop: "Zurück zum Shop",
     newRequest: "Weiteren Auftrag senden",
   },
+  it: {
+    back: "Torna al negozio",
+    title: "Illustrazione su commissione",
+    subtitle: "Illustrazioni di F1 originali su misura",
+    howTitle: "Come funziona",
+    steps: ["Richiesta","Revisione","Preventivo","Approvazione","Accordo","Produzione","Revisione","Pagamento","Consegna"],
+    loginPrompt: "Accedi per inviare una richiesta di illustrazione su commissione.",
+    loginBtn: "Accedi e continua",
+    detailLabel: "Dettagli della commissione *",
+    detailPlaceholder: "Descrivi la tua commissione: pilota, gara, stile, ecc.",
+    budgetLabel: "Budget (JPY)",
+    budgetNote: "facoltativo",
+    budgetPlaceholder: "es.: 5000",
+    submit: "Invia la richiesta",
+    submitting: "Invio in corso...",
+    successTitle: "Richiesta inviata!",
+    successBody: "Grazie per la tua richiesta. La esamineremo e ti ricontatteremo entro pochi giorni.",
+    mypage: "Vedi il mio account",
+    backToShop: "Torna al negozio",
+    newRequest: "Invia un’altra richiesta",
+  },
 };
 
 export default function CommissionPage() {
@@ -161,7 +182,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

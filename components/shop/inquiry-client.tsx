@@ -19,23 +19,23 @@ export function InquiryClient() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const t = {
-    title: lang === "ja" ? "ショップに関するお問い合わせ" : lang === "zh" ? "商店咨询" : lang === "es" ? "Consulta sobre la tienda" : lang === "fr" ? "Question sur la boutique" : lang === "de" ? "Frage zum Shop" : "Shop Inquiry",
-    desc: lang === "ja" ? "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。" : lang === "zh" ? "有关商品或订单的疑问，请通过此表单咨询。" : lang === "es" ? "Utiliza este formulario para preguntas sobre productos o consultas sobre tu pedido." : lang === "fr" ? "Utilisez ce formulaire pour toute question sur les produits ou votre commande." : lang === "de" ? "Nutzen Sie dieses Formular für Fragen zu Produkten oder zu Ihrer Bestellung." : "Please use this form for questions about products or inquiries regarding your order.",
-    name: lang === "ja" ? "お名前" : lang === "zh" ? "姓名" : lang === "es" ? "Nombre" : lang === "fr" ? "Prénom" : lang === "de" ? "Vorname" : "Name",
-    namePlaceholder: lang === "ja" ? "山田 太郎" : lang === "zh" ? "王小明" : lang === "es" ? "María García" : lang === "fr" ? "Marie Dupont" : lang === "de" ? "Anna Müller" : "John Doe",
-    email: lang === "ja" ? "メールアドレス" : lang === "zh" ? "邮箱地址" : lang === "es" ? "Correo electrónico" : lang === "fr" ? "Adresse e-mail" : lang === "de" ? "E-Mail-Adresse" : "Email",
+    title: lang === "ja" ? "ショップに関するお問い合わせ" : lang === "zh" ? "商店咨询" : lang === "es" ? "Consulta sobre la tienda" : lang === "fr" ? "Question sur la boutique" : lang === "de" ? "Frage zum Shop" : lang === "it" ? "Domanda sul negozio" : "Shop Inquiry",
+    desc: lang === "ja" ? "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。" : lang === "zh" ? "有关商品或订单的疑问，请通过此表单咨询。" : lang === "es" ? "Utiliza este formulario para preguntas sobre productos o consultas sobre tu pedido." : lang === "fr" ? "Utilisez ce formulaire pour toute question sur les produits ou votre commande." : lang === "de" ? "Nutzen Sie dieses Formular für Fragen zu Produkten oder zu Ihrer Bestellung." : lang === "it" ? "Usa questo modulo per domande sui prodotti o sul tuo ordine." : "Please use this form for questions about products or inquiries regarding your order.",
+    name: lang === "ja" ? "お名前" : lang === "zh" ? "姓名" : lang === "es" ? "Nombre" : lang === "fr" ? "Prénom" : lang === "de" ? "Vorname" : lang === "it" ? "Nome" : "Name",
+    namePlaceholder: lang === "ja" ? "山田 太郎" : lang === "zh" ? "王小明" : lang === "es" ? "María García" : lang === "fr" ? "Marie Dupont" : lang === "de" ? "Anna Müller" : lang === "it" ? "Giulia Rossi" : "John Doe",
+    email: lang === "ja" ? "メールアドレス" : lang === "zh" ? "邮箱地址" : lang === "es" ? "Correo electrónico" : lang === "fr" ? "Adresse e-mail" : lang === "de" ? "E-Mail-Adresse" : lang === "it" ? "Indirizzo e-mail" : "Email",
     emailPlaceholder: lang === "ja" ? "example@example.com" : "example@example.com",
-    orderId: lang === "ja" ? "注文番号（任意）" : lang === "zh" ? "订单号（可选）" : lang === "es" ? "Número de pedido (opcional)" : lang === "fr" ? "Numéro de commande (facultatif)" : lang === "de" ? "Bestellnummer (optional)" : "Order ID (Optional)",
-    orderIdPlaceholder: lang === "ja" ? "例: ORD-12345" : lang === "zh" ? "例：ORD-12345" : lang === "es" ? "ej.: ORD-12345" : lang === "fr" ? "ex. : ORD-12345" : lang === "de" ? "z. B.: ORD-12345" : "e.g. ORD-12345",
-    subject: lang === "ja" ? "件名" : lang === "zh" ? "主题" : lang === "es" ? "Asunto" : lang === "fr" ? "Objet" : lang === "de" ? "Betreff" : "Subject",
-    subjectPlaceholder: lang === "ja" ? "商品の配送について" : lang === "zh" ? "关于商品配送" : lang === "es" ? "Sobre la entrega del producto" : lang === "fr" ? "À propos de la livraison du produit" : lang === "de" ? "Zur Lieferung des Produkts" : "Regarding product delivery",
-    message: lang === "ja" ? "お問い合わせ内容" : lang === "zh" ? "咨询内容" : lang === "es" ? "Mensaje" : lang === "fr" ? "Message" : lang === "de" ? "Nachricht" : "Message",
-    messagePlaceholder: lang === "ja" ? "お問い合わせ内容をご記入ください" : lang === "zh" ? "请填写咨询内容" : lang === "es" ? "Escribe tu mensaje aquí" : lang === "fr" ? "Écrivez votre message ici" : lang === "de" ? "Schreiben Sie Ihre Nachricht hier" : "Please enter your message here",
-    submit: lang === "ja" ? "送信する" : lang === "zh" ? "发送" : lang === "es" ? "Enviar mensaje" : lang === "fr" ? "Envoyer le message" : lang === "de" ? "Nachricht senden" : "Send Message",
-    submitting: lang === "ja" ? "送信中..." : lang === "zh" ? "发送中..." : lang === "es" ? "Enviando..." : lang === "fr" ? "Envoi en cours..." : lang === "de" ? "Wird gesendet..." : "Sending...",
-    success: lang === "ja" ? "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。" : lang === "zh" ? "您的咨询已发送。我们确认内容后会尽快与您联系。" : lang === "es" ? "Tu consulta se ha enviado. Te responderemos en breve." : lang === "fr" ? "Votre demande a été envoyée. Nous vous répondrons bientôt." : lang === "de" ? "Ihre Anfrage wurde gesendet. Wir antworten Ihnen in Kürze." : "Your inquiry has been sent. We will get back to you shortly.",
-    error: lang === "ja" ? "エラーが発生しました。時間をおいて再度お試しください。" : lang === "zh" ? "发生错误，请稍后再试。" : lang === "es" ? "Se ha producido un error. Inténtalo de nuevo más tarde." : lang === "fr" ? "Une erreur s’est produite. Veuillez réessayer plus tard." : lang === "de" ? "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut." : "An error occurred. Please try again later.",
-    backToShop: lang === "ja" ? "ショップに戻る" : lang === "zh" ? "返回商店" : lang === "es" ? "Volver a la tienda" : lang === "fr" ? "Retour à la boutique" : lang === "de" ? "Zurück zum Shop" : "Back to Shop",
+    orderId: lang === "ja" ? "注文番号（任意）" : lang === "zh" ? "订单号（可选）" : lang === "es" ? "Número de pedido (opcional)" : lang === "fr" ? "Numéro de commande (facultatif)" : lang === "de" ? "Bestellnummer (optional)" : lang === "it" ? "Numero d’ordine (facoltativo)" : "Order ID (Optional)",
+    orderIdPlaceholder: lang === "ja" ? "例: ORD-12345" : lang === "zh" ? "例：ORD-12345" : lang === "es" ? "ej.: ORD-12345" : lang === "fr" ? "ex. : ORD-12345" : lang === "de" ? "z. B.: ORD-12345" : lang === "it" ? "es.: ORD-12345" : "e.g. ORD-12345",
+    subject: lang === "ja" ? "件名" : lang === "zh" ? "主题" : lang === "es" ? "Asunto" : lang === "fr" ? "Objet" : lang === "de" ? "Betreff" : lang === "it" ? "Oggetto" : "Subject",
+    subjectPlaceholder: lang === "ja" ? "商品の配送について" : lang === "zh" ? "关于商品配送" : lang === "es" ? "Sobre la entrega del producto" : lang === "fr" ? "À propos de la livraison du produit" : lang === "de" ? "Zur Lieferung des Produkts" : lang === "it" ? "Riguardo alla consegna del prodotto" : "Regarding product delivery",
+    message: lang === "ja" ? "お問い合わせ内容" : lang === "zh" ? "咨询内容" : lang === "es" ? "Mensaje" : lang === "fr" ? "Message" : lang === "de" ? "Nachricht" : lang === "it" ? "Messaggio" : "Message",
+    messagePlaceholder: lang === "ja" ? "お問い合わせ内容をご記入ください" : lang === "zh" ? "请填写咨询内容" : lang === "es" ? "Escribe tu mensaje aquí" : lang === "fr" ? "Écrivez votre message ici" : lang === "de" ? "Schreiben Sie Ihre Nachricht hier" : lang === "it" ? "Scrivi qui il tuo messaggio" : "Please enter your message here",
+    submit: lang === "ja" ? "送信する" : lang === "zh" ? "发送" : lang === "es" ? "Enviar mensaje" : lang === "fr" ? "Envoyer le message" : lang === "de" ? "Nachricht senden" : lang === "it" ? "Invia messaggio" : "Send Message",
+    submitting: lang === "ja" ? "送信中..." : lang === "zh" ? "发送中..." : lang === "es" ? "Enviando..." : lang === "fr" ? "Envoi en cours..." : lang === "de" ? "Wird gesendet..." : lang === "it" ? "Invio in corso..." : "Sending...",
+    success: lang === "ja" ? "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。" : lang === "zh" ? "您的咨询已发送。我们确认内容后会尽快与您联系。" : lang === "es" ? "Tu consulta se ha enviado. Te responderemos en breve." : lang === "fr" ? "Votre demande a été envoyée. Nous vous répondrons bientôt." : lang === "de" ? "Ihre Anfrage wurde gesendet. Wir antworten Ihnen in Kürze." : lang === "it" ? "La tua richiesta è stata inviata. Ti risponderemo a breve." : "Your inquiry has been sent. We will get back to you shortly.",
+    error: lang === "ja" ? "エラーが発生しました。時間をおいて再度お試しください。" : lang === "zh" ? "发生错误，请稍后再试。" : lang === "es" ? "Se ha producido un error. Inténtalo de nuevo más tarde." : lang === "fr" ? "Une erreur s’est produite. Veuillez réessayer plus tard." : lang === "de" ? "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut." : lang === "it" ? "Si è verificato un errore. Riprova più tardi." : "An error occurred. Please try again later.",
+    backToShop: lang === "ja" ? "ショップに戻る" : lang === "zh" ? "返回商店" : lang === "es" ? "Volver a la tienda" : lang === "fr" ? "Retour à la boutique" : lang === "de" ? "Zurück zum Shop" : lang === "it" ? "Torna al negozio" : "Back to Shop",
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -93,7 +93,7 @@ export function InquiryClient() {
                 onClick={() => setStatus("idle")}
                 className="mt-8 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-sm rounded-full hover:bg-gray-800 transition-all"
               >
-                {lang === "ja" ? "新しく問い合わせる" : lang === "zh" ? "再次咨询" : lang === "es" ? "Enviar otra consulta" : lang === "fr" ? "Envoyer une autre demande" : lang === "de" ? "Weitere Anfrage senden" : "Send another inquiry"}
+                {lang === "ja" ? "新しく問い合わせる" : lang === "zh" ? "再次咨询" : lang === "es" ? "Enviar otra consulta" : lang === "fr" ? "Envoyer une autre demande" : lang === "de" ? "Weitere Anfrage senden" : lang === "it" ? "Invia un’altra richiesta" : "Send another inquiry"}
               </button>
             </div>
           ) : (
@@ -163,13 +163,13 @@ export function InquiryClient() {
                     onChange={handleChange as any}
                     className="w-full px-4 py-3 bg-gray-50 border border-black/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all appearance-none"
                   >
-                    <option value="">{lang === 'ja' ? '選択してください' : lang === "zh" ? '请选择主题' : lang === "es" ? "Selecciona un tema" : lang === "fr" ? "Sélectionnez un sujet" : lang === "de" ? "Thema auswählen" : 'Select a topic'}</option>
-                    <option value="Order inquiry">{lang === 'ja' ? 'ご注文について' : lang === "zh" ? '关于订单' : lang === "es" ? "Consulta sobre un pedido" : lang === "fr" ? "Question sur une commande" : lang === "de" ? "Frage zu einer Bestellung" : 'Order inquiry'}</option>
-                    <option value="Shipping inquiry">{lang === 'ja' ? '発送・配送について' : lang === "zh" ? '关于发货与配送' : lang === "es" ? "Consulta sobre el envío" : lang === "fr" ? "Question sur la livraison" : lang === "de" ? "Frage zum Versand" : 'Shipping inquiry'}</option>
-                    <option value="Product question">{lang === 'ja' ? '商品について' : lang === "zh" ? '关于商品' : lang === "es" ? "Pregunta sobre un producto" : lang === "fr" ? "Question sur un produit" : lang === "de" ? "Frage zu einem Produkt" : 'Product question'}</option>
-                    <option value="Commission request">{lang === 'ja' ? 'コミッションについて' : lang === "zh" ? '关于约稿委托' : lang === "es" ? "Encargo de ilustración" : lang === "fr" ? "Commande d’illustration" : lang === "de" ? "Illustrationsauftrag" : 'Commission request'}</option>
-                    <option value="Payment issue">{lang === 'ja' ? 'お支払いについて' : lang === "zh" ? '关于支付' : lang === "es" ? "Problema con el pago" : lang === "fr" ? "Problème de paiement" : lang === "de" ? "Zahlungsproblem" : 'Payment issue'}</option>
-                    <option value="Other">{lang === 'ja' ? 'その他' : lang === "zh" ? '其他' : lang === "es" ? "Otro" : lang === "fr" ? "Autre" : lang === "de" ? "Sonstiges" : 'Other'}</option>
+                    <option value="">{lang === 'ja' ? '選択してください' : lang === "zh" ? '请选择主题' : lang === "es" ? "Selecciona un tema" : lang === "fr" ? "Sélectionnez un sujet" : lang === "de" ? "Thema auswählen" : lang === "it" ? "Seleziona un argomento" : 'Select a topic'}</option>
+                    <option value="Order inquiry">{lang === 'ja' ? 'ご注文について' : lang === "zh" ? '关于订单' : lang === "es" ? "Consulta sobre un pedido" : lang === "fr" ? "Question sur une commande" : lang === "de" ? "Frage zu einer Bestellung" : lang === "it" ? "Domanda su un ordine" : 'Order inquiry'}</option>
+                    <option value="Shipping inquiry">{lang === 'ja' ? '発送・配送について' : lang === "zh" ? '关于发货与配送' : lang === "es" ? "Consulta sobre el envío" : lang === "fr" ? "Question sur la livraison" : lang === "de" ? "Frage zum Versand" : lang === "it" ? "Domanda sulla spedizione" : 'Shipping inquiry'}</option>
+                    <option value="Product question">{lang === 'ja' ? '商品について' : lang === "zh" ? '关于商品' : lang === "es" ? "Pregunta sobre un producto" : lang === "fr" ? "Question sur un produit" : lang === "de" ? "Frage zu einem Produkt" : lang === "it" ? "Domanda su un prodotto" : 'Product question'}</option>
+                    <option value="Commission request">{lang === 'ja' ? 'コミッションについて' : lang === "zh" ? '关于约稿委托' : lang === "es" ? "Encargo de ilustración" : lang === "fr" ? "Commande d’illustration" : lang === "de" ? "Illustrationsauftrag" : lang === "it" ? "Illustrazione su commissione" : 'Commission request'}</option>
+                    <option value="Payment issue">{lang === 'ja' ? 'お支払いについて' : lang === "zh" ? '关于支付' : lang === "es" ? "Problema con el pago" : lang === "fr" ? "Problème de paiement" : lang === "de" ? "Zahlungsproblem" : lang === "it" ? "Problema di pagamento" : 'Payment issue'}</option>
+                    <option value="Other">{lang === 'ja' ? 'その他' : lang === "zh" ? '其他' : lang === "es" ? "Otro" : lang === "fr" ? "Autre" : lang === "de" ? "Sonstiges" : lang === "it" ? "Altro" : 'Other'}</option>
                   </select>
                 </div>
               </div>

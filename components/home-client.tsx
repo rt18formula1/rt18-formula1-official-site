@@ -24,12 +24,12 @@ export default function HomeClient({
   const heroText =
     language === "ja"
       ? "このアカウントは #rt18_formula1 が制作したF1イラストとニュースを投稿しています。フォロー・いいね・リポスト・シェアしていただけると嬉しいです。" : language === "zh" ? "本账号发布 #rt18_formula1 创作的 F1 插画与新闻。欢迎关注、点赞、转发与分享！"
-      : language === "es" ? "Esta cuenta publica ilustraciones y noticias de F1 creadas por #rt18_formula1. ¡Nos encantaría que nos siguieras y dieras me gusta, republicaras y compartieras!" : language === "fr" ? "Ce compte publie des illustrations et des actualités F1 créées par #rt18_formula1. Nous serions ravis que vous nous suiviez, aimiez, repartagiez et partagiez nos publications !" : language === "de" ? "Dieser Account veröffentlicht F1-Illustrationen und News von #rt18_formula1. Wir würden uns freuen, wenn Sie uns folgen, unsere Beiträge liken, reposten und teilen!" : "This account posts F1 illustrations and news created by #rt18_formula1. We would be happy if you followed, liked, reposted, and shared!";
+      : language === "es" ? "Esta cuenta publica ilustraciones y noticias de F1 creadas por #rt18_formula1. ¡Nos encantaría que nos siguieras y dieras me gusta, republicaras y compartieras!" : language === "fr" ? "Ce compte publie des illustrations et des actualités F1 créées par #rt18_formula1. Nous serions ravis que vous nous suiviez, aimiez, repartagiez et partagiez nos publications !" : language === "de" ? "Dieser Account veröffentlicht F1-Illustrationen und News von #rt18_formula1. Wir würden uns freuen, wenn Sie uns folgen, unsere Beiträge liken, reposten und teilen!" : language === "it" ? "Questo account pubblica illustrazioni e notizie di F1 di #rt18_formula1. Saremmo felici se ci seguissi e mettessi mi piace, ripubblicassi e condividessi i nostri post!" : "This account posts F1 illustrations and news created by #rt18_formula1. We would be happy if you followed, liked, reposted, and shared!";
 
   const profileText =
     language === "ja"
       ? "F1ファンアート、イラスト、最新のF1ニュースをチェックしてください。rt18_formula1は、象徴的なF1の瞬間、ドライバー、マシンを題材にした作品で、F1の世界観に浸れるビジュアルコンテンツを制作しています。" : language === "zh" ? "欢迎欣赏 F1 同人插画与最新 F1 新闻。rt18_formula1 以 F1 的经典瞬间、车手与赛车为题材创作作品，带您沉浸于 Formula 1 的世界。"
-      : language === "es" ? "Descubre fan art e ilustraciones de F1 y las últimas noticias de la Fórmula 1. rt18_formula1 crea contenido visual para sumergirte en el mundo de la Fórmula 1, con obras de momentos, pilotos y coches icónicos de la F1. Sigue y comparte cada día las últimas noticias, los resultados de las sesiones y las ilustraciones." : language === "fr" ? "Découvrez du fan art et des illustrations F1 ainsi que les dernières actualités de la Formule 1. rt18_formula1 crée du contenu visuel pour vous plonger dans l’univers de la Formule 1, avec des œuvres représentant des moments, des pilotes et des voitures emblématiques de la F1. Suivez et partagez chaque jour les dernières actualités, les résultats des sessions et les illustrations." : language === "de" ? "Entdecken Sie F1-Fanart und Illustrationen sowie die neuesten Nachrichten aus der Formel 1. rt18_formula1 erstellt visuelle Inhalte, die Sie in die Welt der Formel 1 eintauchen lassen – mit Werken zu ikonischen Momenten, Fahrern und Autos der F1. Folgen und teilen Sie jeden Tag die neuesten Nachrichten, Session-Ergebnisse und Illustrationen." : "Check out F1 fan art, illustrations, and the latest F1 news. rt18_formula1 creates visual content to immerse you in Formula 1. Featuring exquisite artwork of iconic F1 moments, drivers, and cars. Follow and share the latest F1 news, session results, and creative illustrations every day.";
+      : language === "es" ? "Descubre fan art e ilustraciones de F1 y las últimas noticias de la Fórmula 1. rt18_formula1 crea contenido visual para sumergirte en el mundo de la Fórmula 1, con obras de momentos, pilotos y coches icónicos de la F1. Sigue y comparte cada día las últimas noticias, los resultados de las sesiones y las ilustraciones." : language === "fr" ? "Découvrez du fan art et des illustrations F1 ainsi que les dernières actualités de la Formule 1. rt18_formula1 crée du contenu visuel pour vous plonger dans l’univers de la Formule 1, avec des œuvres représentant des moments, des pilotes et des voitures emblématiques de la F1. Suivez et partagez chaque jour les dernières actualités, les résultats des sessions et les illustrations." : language === "de" ? "Entdecken Sie F1-Fanart und Illustrationen sowie die neuesten Nachrichten aus der Formel 1. rt18_formula1 erstellt visuelle Inhalte, die Sie in die Welt der Formel 1 eintauchen lassen – mit Werken zu ikonischen Momenten, Fahrern und Autos der F1. Folgen und teilen Sie jeden Tag die neuesten Nachrichten, Session-Ergebnisse und Illustrationen." : language === "it" ? "Scopri fan art e illustrazioni di F1 e le ultime notizie dal mondo della Formula 1. rt18_formula1 crea contenuti visivi che ti immergono nel mondo della Formula 1, con opere dedicate a momenti iconici, piloti e monoposto della F1. Segui e condividi ogni giorno le ultime notizie, i risultati delle sessioni e le illustrazioni." : "Check out F1 fan art, illustrations, and the latest F1 news. rt18_formula1 creates visual content to immerse you in Formula 1. Featuring exquisite artwork of iconic F1 moments, drivers, and cars. Follow and share the latest F1 news, session results, and creative illustrations every day.";
 
   const homeNews = [...news]
     .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
@@ -261,7 +261,7 @@ export default function HomeClient({
                 >
                   <div className="md:w-48 shrink-0">
                     <p className="text-xs md:text-sm font-black text-gray-400">
-                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : 'en-US', {
+                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : 'en-US', {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric'
@@ -284,13 +284,13 @@ export default function HomeClient({
                         ? 'bg-blue-50 text-blue-600'
                         : 'bg-black/5 text-gray-500'
                     }`}>
-                      {event.source === 'google' ? (language === "es" ? 'Carrera de F1' : language === "fr" ? "Course de F1" : language === "de" ? "F1-Rennen" : 'F1 Race') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : 'Event')}
+                      {event.source === 'google' ? (language === "es" ? 'Carrera de F1' : language === "fr" ? "Course de F1" : language === "de" ? "F1-Rennen" : language === "it" ? "Gare di F1" : 'F1 Race') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : 'Event')}
                     </span>
                   </div>
                 </button>
               ))}
               {events.length === 0 && (
-                <p className="text-gray-400 font-medium">{language === "es" ? "No hay eventos próximos programados." : language === "fr" ? "Aucun événement à venir n’est programmé." : language === "de" ? "Keine kommenden Veranstaltungen geplant." : "No upcoming events scheduled."}</p>
+                <p className="text-gray-400 font-medium">{language === "es" ? "No hay eventos próximos programados." : language === "fr" ? "Aucun événement à venir n’est programmé." : language === "de" ? "Keine kommenden Veranstaltungen geplant." : language === "it" ? "Nessun evento in programma." : "No upcoming events scheduled."}</p>
               )}
             </div>
           </div>
@@ -312,7 +312,7 @@ export default function HomeClient({
                 <div className="p-6 md:p-12">
                   <div className="flex justify-between items-start mb-6 md:mb-8">
                     <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${selectedEvent.source === 'google' ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
-                      {selectedEvent.source === 'google' ? (language === "es" ? 'Calendario de carreras' : language === "fr" ? "Calendrier des courses" : language === "de" ? "Rennkalender" : 'Race Schedule') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : 'Event')}
+                      {selectedEvent.source === 'google' ? (language === "es" ? 'Calendario de carreras' : language === "fr" ? "Calendrier des courses" : language === "de" ? "Rennkalender" : language === "it" ? "Calendario delle gare" : 'Race Schedule') : (language === "es" ? 'Evento' : language === "fr" ? "Événement" : language === "de" ? "Veranstaltung" : language === "it" ? "Evento" : 'Event')}
                     </span>
                     <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -mr-2 -mt-2 transition-colors">✕</button>
                   </div>
@@ -325,9 +325,9 @@ export default function HomeClient({
                     <div className="flex items-start gap-4 md:gap-5">
                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-lg md:text-xl shrink-0">📅</div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Fecha y hora" : language === "fr" ? "Date et heure" : language === "de" ? "Datum und Uhrzeit" : "Date & Time"}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Fecha y hora" : language === "fr" ? "Date et heure" : language === "de" ? "Datum und Uhrzeit" : language === "it" ? "Data e ora" : "Date & Time"}</p>
                         <p className="font-bold text-base md:text-lg">
-                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : 'en-US', {
+                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : language === "es" ? "es-ES" : language === "fr" ? "fr-FR" : language === "de" ? "de-DE" : language === "it" ? "it-IT" : 'en-US', {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',
@@ -342,7 +342,7 @@ export default function HomeClient({
                       <div className="flex items-start gap-4 md:gap-5">
                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-lg md:text-xl shrink-0">📍</div>
                         <div>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : "Location"}</p>
+                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{language === "es" ? "Lugar" : language === "fr" ? "Lieu" : language === "de" ? "Ort" : language === "it" ? "Luogo" : "Location"}</p>
                           <p className="font-bold text-base md:text-lg">{selectedEvent.location}</p>
                         </div>
                       </div>
@@ -350,7 +350,7 @@ export default function HomeClient({
 
                     {selectedEvent.description && (
                       <div className="pt-6 md:pt-8 border-t border-black/5">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{language === "es" ? "Detalles" : language === "fr" ? "Détails" : language === "de" ? "Details" : "Details"}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{language === "es" ? "Detalles" : language === "fr" ? "Détails" : language === "de" ? "Details" : language === "it" ? "Dettagli" : "Details"}</p>
                         <div className="text-sm text-gray-600 leading-relaxed font-medium whitespace-pre-wrap break-words">
                           {selectedEvent.description}
                         </div>
@@ -365,7 +365,7 @@ export default function HomeClient({
                   onClick={() => setSelectedEvent(null)}
                   className="w-full py-3 md:py-4 bg-black text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-gray-800 transition-all shadow-xl"
                 >
-                  {language === "es" ? "Cerrar" : language === "fr" ? "Fermer" : language === "de" ? "Schließen" : "Close Details"}
+                  {language === "es" ? "Cerrar" : language === "fr" ? "Fermer" : language === "de" ? "Schließen" : language === "it" ? "Chiudi" : "Close Details"}
                 </button>
               </div>
             </div>

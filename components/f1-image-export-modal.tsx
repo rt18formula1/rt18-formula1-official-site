@@ -151,14 +151,14 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
       >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
-            <h3 className="font-semibold text-gray-900 text-[15px]">{language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : language === "es" ? "Resultado" : language === "fr" ? "Résultat" : language === "de" ? "Ergebnis" : "Output"}</h3>
+            <h3 className="font-semibold text-gray-900 text-[15px]">{language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : language === "es" ? "Resultado" : language === "fr" ? "Résultat" : language === "de" ? "Ergebnis" : language === "it" ? "Risultato" : "Output"}</h3>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-medium hover:bg-gray-200 transition-colors"
               >
                 <span>{copied ? "✓" : "□"}</span>
-                <span>{copied ? (language === "ja" ? "コピー済み" : language === "zh" ? "已复制" : language === "es" ? "Copiado" : language === "fr" ? "Copié" : language === "de" ? "Kopiert" : "Copied") : language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : language === "es" ? "Copiar texto" : language === "fr" ? "Copier le texte" : language === "de" ? "Text kopieren" : "Copy text"}</span>
+                <span>{copied ? (language === "ja" ? "コピー済み" : language === "zh" ? "已复制" : language === "es" ? "Copiado" : language === "fr" ? "Copié" : language === "de" ? "Kopiert" : language === "it" ? "Copiato" : "Copied") : language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : language === "es" ? "Copiar texto" : language === "fr" ? "Copier le texte" : language === "de" ? "Text kopieren" : language === "it" ? "Copia testo" : "Copy text"}</span>
               </button>
               <button
                 onClick={handleExportJpeg}
@@ -166,7 +166,7 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition-colors disabled:opacity-50"
               >
                 <span>↓</span>
-                <span>{exporting ? (language === "ja" ? "生成中..." : language === "zh" ? "生成中..." : language === "es" ? "Generando..." : language === "fr" ? "Génération en cours..." : language === "de" ? "Wird erstellt..." : "Generating...") : language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : language === "es" ? "Guardar JPEG" : language === "fr" ? "Enregistrer en JPEG" : language === "de" ? "Als JPEG speichern" : "Save JPEG"}</span>
+                <span>{exporting ? (language === "ja" ? "生成中..." : language === "zh" ? "生成中..." : language === "es" ? "Generando..." : language === "fr" ? "Génération en cours..." : language === "de" ? "Wird erstellt..." : language === "it" ? "Creazione in corso..." : "Generating...") : language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : language === "es" ? "Guardar JPEG" : language === "fr" ? "Enregistrer en JPEG" : language === "de" ? "Als JPEG speichern" : language === "it" ? "Salva come JPEG" : "Save JPEG"}</span>
               </button>
               <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
                 <span className="text-gray-500">×</span>

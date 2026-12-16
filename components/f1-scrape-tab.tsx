@@ -36,15 +36,15 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
     return (
       <div>
         <h2 className="text-xl font-bold mb-2">{year} Season Schedule</h2>
-        <a href={language === "ja" ? "/calendar" : language === "zh" ? "/zh/calendar" : language === "es" ? "/es/calendar" : language === "fr" ? "/fr/calendar" : language === "de" ? "/de/calendar" : "/en/calendar"} className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
-          {language === "ja" ? "→ カレンダーページで見る" : language === "zh" ? "→ 在日历页面查看" : language === "es" ? "→ Ver en la página del calendario" : language === "fr" ? "→ Voir sur la page du calendrier" : language === "de" ? "→ Auf der Kalenderseite ansehen" : "→ View in Calendar page"}
+        <a href={language === "ja" ? "/calendar" : language === "zh" ? "/zh/calendar" : language === "es" ? "/es/calendar" : language === "fr" ? "/fr/calendar" : language === "de" ? "/de/calendar" : language === "it" ? "/de/calendar" : "/en/calendar"} className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
+          {language === "ja" ? "→ カレンダーページで見る" : language === "zh" ? "→ 在日历页面查看" : language === "es" ? "→ Ver en la página del calendario" : language === "fr" ? "→ Voir sur la page du calendrier" : language === "de" ? "→ Auf der Kalenderseite ansehen" : language === "it" ? "→ Vedi nella pagina del calendario" : "→ View in Calendar page"}
         </a>
 
         {/* Calendar registration panel for seasons with iCal/gcal URL */}
         {calLinks && (
           <div className="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-200 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
             <div className="flex-1">
-              <p className="text-sm font-semibold text-gray-700">{language === "ja" ? "カレンダーに登録" : language === "zh" ? "添加到日历" : language === "es" ? "Añadir al calendario" : language === "fr" ? "Ajouter au calendrier" : language === "de" ? "Zum Kalender hinzufügen" : "Add to Calendar"}</p>
+              <p className="text-sm font-semibold text-gray-700">{language === "ja" ? "カレンダーに登録" : language === "zh" ? "添加到日历" : language === "es" ? "Añadir al calendario" : language === "fr" ? "Ajouter au calendrier" : language === "de" ? "Zum Kalender hinzufügen" : language === "it" ? "Aggiungi al calendario" : "Add to Calendar"}</p>
               {calLinks.note && <p className="text-xs text-gray-500 mt-0.5">{calLinks.note}</p>}
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -55,7 +55,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors"
                 >
-                  📅 {language === "ja" ? "Google カレンダー" : language === "zh" ? "Google 日历" : language === "es" ? "Google Calendar" : language === "fr" ? "Google Calendar" : language === "de" ? "Google Kalender" : "Google Calendar"}
+                  📅 {language === "ja" ? "Google カレンダー" : language === "zh" ? "Google 日历" : language === "es" ? "Google Calendar" : language === "fr" ? "Google Calendar" : language === "de" ? "Google Kalender" : language === "it" ? "Google Calendar" : "Google Calendar"}
                 </a>
               )}
               {calLinks.ical && (
@@ -63,7 +63,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
                   href={calLinks.ical}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-800 text-white text-xs font-semibold rounded-lg hover:bg-gray-900 transition-colors"
                 >
-                  📆 {language === "ja" ? "iCal / Apple カレンダー" : language === "zh" ? "iCal / Apple 日历" : language === "es" ? "iCal / Calendario de Apple" : language === "fr" ? "iCal / Calendrier Apple" : language === "de" ? "iCal / Apple Kalender" : "iCal / Apple Calendar"}
+                  📆 {language === "ja" ? "iCal / Apple カレンダー" : language === "zh" ? "iCal / Apple 日历" : language === "es" ? "iCal / Calendario de Apple" : language === "fr" ? "iCal / Calendrier Apple" : language === "de" ? "iCal / Apple Kalender" : language === "it" ? "iCal / Calendario Apple" : "iCal / Apple Calendar"}
                 </a>
               )}
             </div>
@@ -98,8 +98,8 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
         ) : (
           <div className="text-center py-16 text-gray-400">
             <p className="text-lg mb-2">📅</p>
-            <p className="font-medium">{language === "ja" ? `${year}年のカレンダーデータは未登録です` : language === "zh" ? `${year} 年的日历数据尚未登记。` : language === "es" ? `Aún no hay datos de calendario registrados para ${year}.` : language === "fr" ? `Aucune donnée de calendrier n’est encore enregistrée pour ${year}.` : language === "de" ? `Für ${year} sind noch keine Kalenderdaten hinterlegt.` : `No calendar data registered for ${year} yet.`}</p>
-            <p className="text-sm mt-1">{language === "ja" ? "公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください" : language === "zh" ? "官方网站公布 iCal URL 后，请将其添加到 lib/f1-calendar-data.ts 的 F1_CALENDAR_LINKS 中。" : language === "es" ? "Cuando se publique la URL oficial de iCal, añádela a F1_CALENDAR_LINKS en lib/f1-calendar-data.ts." : language === "fr" ? "Lorsque l’URL iCal officielle sera publiée, ajoutez-la à F1_CALENDAR_LINKS dans lib/f1-calendar-data.ts." : language === "de" ? "Sobald die offizielle iCal-URL veröffentlicht ist, fügen Sie sie zu F1_CALENDAR_LINKS in lib/f1-calendar-data.ts hinzu." : "Once the official iCal URL is published, add it to F1_CALENDAR_LINKS in lib/f1-calendar-data.ts."}</p>
+            <p className="font-medium">{language === "ja" ? `${year}年のカレンダーデータは未登録です` : language === "zh" ? `${year} 年的日历数据尚未登记。` : language === "es" ? `Aún no hay datos de calendario registrados para ${year}.` : language === "fr" ? `Aucune donnée de calendrier n’est encore enregistrée pour ${year}.` : language === "de" ? `Für ${year} sind noch keine Kalenderdaten hinterlegt.` : language === "it" ? `Non sono ancora stati registrati dati di calendario per il ${year}.` : `No calendar data registered for ${year} yet.`}</p>
+            <p className="text-sm mt-1">{language === "ja" ? "公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください" : language === "zh" ? "官方网站公布 iCal URL 后，请将其添加到 lib/f1-calendar-data.ts 的 F1_CALENDAR_LINKS 中。" : language === "es" ? "Cuando se publique la URL oficial de iCal, añádela a F1_CALENDAR_LINKS en lib/f1-calendar-data.ts." : language === "fr" ? "Lorsque l’URL iCal officielle sera publiée, ajoutez-la à F1_CALENDAR_LINKS dans lib/f1-calendar-data.ts." : language === "de" ? "Sobald die offizielle iCal-URL veröffentlicht ist, fügen Sie sie zu F1_CALENDAR_LINKS in lib/f1-calendar-data.ts hinzu." : language === "it" ? "Quando l’URL iCal ufficiale sarà pubblicato, aggiungilo a F1_CALENDAR_LINKS in lib/f1-calendar-data.ts." : "Once the official iCal URL is published, add it to F1_CALENDAR_LINKS in lib/f1-calendar-data.ts."}</p>
           </div>
         )}
       </div>

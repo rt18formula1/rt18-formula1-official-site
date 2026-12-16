@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it alternates. */
   alternateBase?: string;
 }
 
@@ -37,7 +37,11 @@ function germanPath(path: string): string {
   return path === '/' ? '/de' : `/de${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de entries with hreflang alternates. */
+function italianPath(path: string): string {
+  return path === '/' ? '/it' : `/it${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it entries with hreflang alternates. */
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) =>
     page.alternateBase
@@ -48,6 +52,7 @@ function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
           { ...page, url: spanishPath(page.alternateBase) },
           { ...page, url: frenchPath(page.alternateBase) },
           { ...page, url: germanPath(page.alternateBase) },
+          { ...page, url: italianPath(page.alternateBase) },
         ]
       : [page]
   );
@@ -119,7 +124,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -136,6 +141,7 @@ ${allPages
     <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
@@ -177,6 +183,7 @@ ${fallbackPages
     <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
