@@ -268,6 +268,26 @@ const t = {
     sending: "Gönderiliyor...",
     errCredentials: "E-posta veya şifre hatalı.",
   },
+  pl: {
+    back: "Wróć do sklepu",
+    title: "Logowanie",
+    sub: "Zaloguj się na swoje konto",
+    email: "E-mail",
+    password: "Hasło",
+    forgot: "Nie pamiętasz hasła?",
+    signIn: "Zaloguj się",
+    signingIn: "Logowanie...",
+    noAccount: "Nie masz konta?",
+    createOne: "Utwórz konto",
+    resetTitle: "Resetowanie hasła",
+    resetSub: "Podaj adres e-mail, aby otrzymać link do resetowania hasła",
+    backToLogin: "Wróć do logowania",
+    resetSent: "Link do resetowania hasła został wysłany!",
+    checkInbox: "Sprawdź swoją skrzynkę e-mail.",
+    send: "Wyślij link do resetowania",
+    sending: "Wysyłanie...",
+    errCredentials: "Nieprawidłowy adres e-mail lub hasło.",
+  },
 };
 
 function LoginForm() {

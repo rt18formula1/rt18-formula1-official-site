@@ -107,6 +107,14 @@ const SITE_COPY = {
       "Фан-арт и иллюстрации Формулы-1, последние новости Формулы-1 и календарь гонок от rt18_formula1.",
     locale: "ru_RU",
   },
+  pl: {
+    title: "rt18_formula1 | Fan arty F1, ilustracje i najnowsze aktualności",
+    description:
+      "rt18_formula1 publikuje fan arty i ilustracje Formuły 1, najnowsze wiadomości o F1 oraz kalendarz wyścigów.",
+    twitterDescription:
+      "Fan arty i ilustracje F1, najnowsze wiadomości o Formule 1 oraz kalendarz wyścigów od rt18_formula1.",
+    locale: "pl_PL",
+  },
   tr: {
     title: "rt18_formula1 | Formula 1 Hayran Çizimleri, İllüstrasyonlar ve Son Haberler",
     description:
@@ -145,6 +153,7 @@ export async function generateMetadata(): Promise<Metadata> {
           ar: pathInLanguage(basePath, "ar"),
           ru: pathInLanguage(basePath, "ru"),
           tr: pathInLanguage(basePath, "tr"),
+          pl: pathInLanguage(basePath, "pl"),
           "x-default": basePath,
         },
       }
@@ -201,6 +210,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "Formula 1 hayran çizimi",
       "F1 illüstrasyonları",
       "F1 haberleri",
+      "fan art F1",
+      "ilustracje F1",
+      "aktualności F1",
     ],
     openGraph: {
       title: copy.title,
@@ -208,7 +220,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR", "ru_RU", "tr_TR"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR", "ru_RU", "tr_TR", "pl_PL"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },

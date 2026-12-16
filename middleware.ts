@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 export async function middleware(request: NextRequest) {
   // Expose the pathname to the root layout so it can render the correct
-  // <html lang> and default metadata for /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru and /tr pages.
+  // <html lang> and default metadata for /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr and /pl pages.
   request.headers.set('x-pathname', request.nextUrl.pathname);
   let supabaseResponse = NextResponse.next({ request });
 
