@@ -1,4 +1,4 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar";
+export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru";
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -13,6 +13,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   nl: "/nl",
   ko: "/ko",
   ar: "/ar",
+  ru: "/ru",
 };
 
 /** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
@@ -28,6 +29,7 @@ export const LANGUAGE_TAG: Record<Language, string> = {
   nl: "nl",
   ko: "ko",
   ar: "ar",
+  ru: "ru",
 };
 
 /** Open Graph locale per language. */
@@ -43,6 +45,7 @@ export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
   nl: "nl_NL",
   ko: "ko_KR",
   ar: "ar_AR",
+  ru: "ru_RU",
 };
 
 export const translations = {
@@ -321,11 +324,36 @@ export const translations = {
     calendarSection: "التقويم",
 
   },
+  ru: {
+    navHome: "Главная",
+    navProfile: "Профиль",
+    navNews: "Новости",
+    navPortfolio: "Портфолио",
+    navRequest: "Заказ",
+    navContact: "Контакты",
+    navCalendar: "Календарь",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ Ещё",
+    portfolioMore: "→ Ещё",
+    newsSection: "Новости",
+    portfolioSection: "Портфолио",
+    profileHeading: "Профиль",
+    requestHeading: "Заказ",
+    requestText: "Отправляйте заказы и запросы на иллюстрации здесь.",
+    requestBtn: "Заказ",
+    contactHeading: "Контакты",
+    contactText: "Отправляйте свои вопросы и обращения здесь.",
+    contactBtn: "Контакты",
+    readMore: "Читать далее →",
+    calendarSection: "Календарь",
+
+  },
 } as const;
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko and /ar. */
+/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar and /ru. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
@@ -359,10 +387,11 @@ export function languageFromPathname(pathname: string): Language | null {
   if (pathname === "/nl" || pathname.startsWith("/nl/")) return "nl";
   if (pathname === "/ko" || pathname.startsWith("/ko/")) return "ko";
   if (pathname === "/ar" || pathname.startsWith("/ar/")) return "ar";
+  if (pathname === "/ru" || pathname.startsWith("/ru/")) return "ru";
   return null;
 }
 
-/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko or /ar prefix, returning the Japanese (default) path. */
+/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar or /ru prefix, returning the Japanese (default) path. */
 export function stripLanguagePrefix(pathname: string): string {
   const language = languageFromPathname(pathname);
   if (!language) return pathname;
@@ -408,6 +437,10 @@ export function isKoreanPath(pathname: string): boolean {
 
 export function isArabicPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "ar";
+}
+
+export function isRussianPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "ru";
 }
 
 /** @deprecated Use stripLanguagePrefix. */

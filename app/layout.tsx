@@ -99,6 +99,14 @@ const SITE_COPY = {
       "رسومات معجبي F1 والرسومات وأحدث أخبار الفورمولا 1 وتقويم السباقات من rt18_formula1.",
     locale: "ar_AR",
   },
+  ru: {
+    title: "rt18_formula1 | Фан-арт Формулы-1, иллюстрации и последние новости",
+    description:
+      "rt18_formula1 публикует фан-арт и иллюстрации Формулы-1, последние новости F1 и календарь гонок.",
+    twitterDescription:
+      "Фан-арт и иллюстрации Формулы-1, последние новости Формулы-1 и календарь гонок от rt18_formula1.",
+    locale: "ru_RU",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -127,6 +135,7 @@ export async function generateMetadata(): Promise<Metadata> {
           nl: pathInLanguage(basePath, "nl"),
           ko: pathInLanguage(basePath, "ko"),
           ar: pathInLanguage(basePath, "ar"),
+          ru: pathInLanguage(basePath, "ru"),
           "x-default": basePath,
         },
       }
@@ -177,6 +186,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "رسومات معجبي F1",
       "رسومات F1",
       "أخبار F1",
+      "фан-арт Формулы-1",
+      "иллюстрации F1",
+      "новости F1",
     ],
     openGraph: {
       title: copy.title,
@@ -184,7 +196,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR", "de_DE", "it_IT", "pt_BR", "nl_NL", "ko_KR", "ar_AR", "ru_RU"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },

@@ -26,7 +26,7 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
             className="text-xs font-black uppercase tracking-widest rtl:tracking-normal text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
           >
             <span className="inline-block group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:-scale-x-100 transition-transform">←</span>
-            {language === "zh" ? "返回作品集" : language === "es" ? "Volver al portafolio" : language === "fr" ? "Retour au portfolio" : language === "de" ? "Zurück zum Portfolio" : language === "it" ? "Torna al portfolio" : language === "pt" ? "Voltar ao portfólio" : language === "nl" ? "Terug naar portfolio" : language === "ko" ? "포트폴리오로 돌아가기" : language === "ar" ? "العودة إلى معرض الأعمال" : "Back to Portfolio"}
+            {language === "zh" ? "返回作品集" : language === "es" ? "Volver al portafolio" : language === "fr" ? "Retour au portfolio" : language === "de" ? "Zurück zum Portfolio" : language === "it" ? "Torna al portfolio" : language === "pt" ? "Voltar ao portfólio" : language === "nl" ? "Terug naar portfolio" : language === "ko" ? "포트폴리오로 돌아가기" : language === "ar" ? "العودة إلى معرض الأعمال" : language === "ru" ? "Назад к портфолио" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -43,13 +43,13 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <span className="bg-white px-6 py-3 rounded-full text-sm font-black uppercase tracking-widest rtl:tracking-normal opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-                {language === "zh" ? "查看详情" : language === "es" ? "Ver detalles" : language === "fr" ? "Voir les détails" : language === "de" ? "Details ansehen" : language === "it" ? "Vedi i dettagli" : language === "pt" ? "Ver detalhes" : language === "nl" ? "Details bekijken" : language === "ko" ? "자세히 보기" : language === "ar" ? "عرض التفاصيل" : "View Details"}
+                {language === "zh" ? "查看详情" : language === "es" ? "Ver detalles" : language === "fr" ? "Voir les détails" : language === "de" ? "Details ansehen" : language === "it" ? "Vedi i dettagli" : language === "pt" ? "Ver detalhes" : language === "nl" ? "Details bekijken" : language === "ko" ? "자세히 보기" : language === "ar" ? "عرض التفاصيل" : language === "ru" ? "Подробнее" : "View Details"}
               </span>
             </div>
           </div>
           <div className="p-8 md:p-12">
             <p className="text-[10px] font-black uppercase tracking-[0.25em] rtl:tracking-normal text-gray-400 mb-3">
-              {language === "zh" ? "开发项目" : language === "es" ? "Proyecto de desarrollo" : language === "fr" ? "Projet de développement" : language === "de" ? "Entwicklungsprojekt" : language === "it" ? "Progetto di sviluppo" : language === "pt" ? "Projeto de desenvolvimento" : language === "nl" ? "Ontwikkelproject" : language === "ko" ? "개발 프로젝트" : language === "ar" ? "مشروع تطويري" : "Developer Project"}
+              {language === "zh" ? "开发项目" : language === "es" ? "Proyecto de desarrollo" : language === "fr" ? "Projet de développement" : language === "de" ? "Entwicklungsprojekt" : language === "it" ? "Progetto di sviluppo" : language === "pt" ? "Projeto de desenvolvimento" : language === "nl" ? "Ontwikkelproject" : language === "ko" ? "개발 프로젝트" : language === "ar" ? "مشروع تطويري" : language === "ru" ? "Проект разработки" : "Developer Project"}
             </p>
             <h1 className="text-4xl md:text-5xl font-black tracking-tight rtl:tracking-normaler mb-4">
               {project.projectName}

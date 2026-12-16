@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru alternates. */
   alternateBase?: string;
 }
 
@@ -57,7 +57,11 @@ function arabicPath(path: string): string {
   return path === '/' ? '/ar' : `/ar${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar entries with hreflang alternates. */
+function russianPath(path: string): string {
+  return path === '/' ? '/ru' : `/ru${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru entries with hreflang alternates. */
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) =>
     page.alternateBase
@@ -73,6 +77,7 @@ function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
           { ...page, url: dutchPath(page.alternateBase) },
           { ...page, url: koreanPath(page.alternateBase) },
           { ...page, url: arabicPath(page.alternateBase) },
+          { ...page, url: russianPath(page.alternateBase) },
         ]
       : [page]
   );
@@ -144,7 +149,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -166,6 +171,7 @@ ${allPages
     <xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
@@ -212,6 +218,7 @@ ${fallbackPages
     <xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
