@@ -7,7 +7,7 @@ export function generateImageAlt(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' = 'ja'
 ): string {
   if (!title) {
     // タイトルがない場合はデフォルトaltを返す
@@ -40,7 +40,7 @@ export function generateImageAlt(
 }
 
 // デフォルトalt属性
-function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'ja'): string {
+function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' = 'ja'): string {
   if (language === 'zh') {
     const defaultsZh = {
       news: 'F1新闻文章 - rt18_formula1',
@@ -60,6 +60,16 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'ja')
       sns: 'Enlace de redes sociales - rt18_formula1'
     };
     return defaultsEs[type as keyof typeof defaultsEs] || 'rt18_formula1';
+  }
+  if (language === 'fr') {
+    const defaultsFr = {
+      news: 'Article d’actualité F1 - rt18_formula1',
+      portfolio: 'Fan art F1 - rt18_formula1',
+      album: 'Galerie d’albums F1 - rt18_formula1',
+      profile: 'Profil de rt18_formula1',
+      sns: 'Lien vers les réseaux sociaux - rt18_formula1'
+    };
+    return defaultsFr[type as keyof typeof defaultsFr] || 'rt18_formula1';
   }
   if (language === 'en') {
     const defaultsEn = {
@@ -82,7 +92,7 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'ja')
 }
 
 // コンテキスト接頭辞
-function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'ja'): string {
+function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' = 'ja'): string {
   if (language === 'zh') {
     const prefixesZh = {
       news: 'F1新闻：',
@@ -102,6 +112,16 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'j
       sns: ''
     };
     return prefixesEs[type as keyof typeof prefixesEs] || '';
+  }
+  if (language === 'fr') {
+    const prefixesFr = {
+      news: 'Actualités F1 : ',
+      portfolio: 'Fan art F1 : ',
+      album: 'Album F1 : ',
+      profile: '',
+      sns: ''
+    };
+    return prefixesFr[type as keyof typeof prefixesFr] || '';
   }
   if (language === 'en') {
     const prefixesEn = {
@@ -124,7 +144,7 @@ function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'j
 }
 
 // コンテキスト接尾辞
-function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'ja'): string {
+function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' | 'fr' = 'ja'): string {
   if (language === 'zh') {
     const suffixesZh = {
       news: ' - Formula 1最新新闻',
@@ -144,6 +164,16 @@ function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' | 'es' = 'j
       sns: ' - rt18_formula1'
     };
     return suffixesEs[type as keyof typeof suffixesEs] || '';
+  }
+  if (language === 'fr') {
+    const suffixesFr = {
+      news: ' - Dernières actualités de Formule 1',
+      portfolio: ' - Illustration de Formule 1',
+      album: ' - Galerie de Formule 1',
+      profile: ' - rt18_formula1',
+      sns: ' - rt18_formula1'
+    };
+    return suffixesFr[type as keyof typeof suffixesFr] || '';
   }
   if (language === 'en') {
     const suffixesEn = {
@@ -189,7 +219,7 @@ export function generateImageProps(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' | 'zh' | 'es' = 'ja'
+  language: 'ja' | 'en' | 'zh' | 'es' | 'fr' = 'ja'
 ) {
   const alt = generateImageAlt(title, type, additionalContext, language);
   

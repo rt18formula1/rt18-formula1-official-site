@@ -88,6 +88,26 @@ const t = {
     sending: "Enviando...",
     errCredentials: "Correo electrónico o contraseña incorrectos.",
   },
+  fr: {
+    back: "Retour à la boutique",
+    title: "Se connecter",
+    sub: "Connectez-vous à votre compte",
+    email: "Adresse e-mail",
+    password: "Mot de passe",
+    forgot: "Mot de passe oublié ?",
+    signIn: "Se connecter",
+    signingIn: "Connexion en cours...",
+    noAccount: "Vous n’avez pas de compte ?",
+    createOne: "En créer un",
+    resetTitle: "Réinitialiser le mot de passe",
+    resetSub: "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation",
+    backToLogin: "Retour à la connexion",
+    resetSent: "Lien de réinitialisation envoyé !",
+    checkInbox: "Vérifiez votre boîte de réception.",
+    send: "Envoyer le lien de réinitialisation",
+    sending: "Envoi en cours...",
+    errCredentials: "Adresse e-mail ou mot de passe incorrect.",
+  },
 };
 
 function LoginForm() {

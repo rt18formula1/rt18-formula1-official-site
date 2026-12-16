@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr alternates. */
   alternateBase?: string;
 }
 
@@ -29,7 +29,11 @@ function spanishPath(path: string): string {
   return path === '/' ? '/es' : `/es${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es entries with hreflang alternates. */
+function frenchPath(path: string): string {
+  return path === '/' ? '/fr' : `/fr${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr entries with hreflang alternates. */
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) =>
     page.alternateBase
@@ -38,6 +42,7 @@ function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
           { ...page, url: englishPath(page.alternateBase) },
           { ...page, url: chinesePath(page.alternateBase) },
           { ...page, url: spanishPath(page.alternateBase) },
+          { ...page, url: frenchPath(page.alternateBase) },
         ]
       : [page]
   );
@@ -109,7 +114,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -124,6 +129,7 @@ ${allPages
     <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
@@ -163,6 +169,7 @@ ${fallbackPages
     <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>

@@ -43,6 +43,14 @@ const SITE_COPY = {
       "Fan art e ilustraciones de F1, las últimas noticias de Fórmula 1 y el calendario de carreras de rt18_formula1.",
     locale: "es_ES",
   },
+  fr: {
+    title: "rt18_formula1 | Fan art F1, illustrations et dernières actualités",
+    description:
+      "rt18_formula1 partage du fan art et des illustrations de Formule 1, les dernières actualités F1 et le calendrier des courses.",
+    twitterDescription:
+      "Fan art et illustrations F1, dernières actualités de Formule 1 et calendrier des courses de rt18_formula1.",
+    locale: "fr_FR",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -64,6 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
           en: pathInLanguage(basePath, "en"),
           "zh-CN": pathInLanguage(basePath, "zh"),
           es: pathInLanguage(basePath, "es"),
+          fr: pathInLanguage(basePath, "fr"),
           "x-default": basePath,
         },
       }
@@ -94,6 +103,8 @@ export async function generateMetadata(): Promise<Metadata> {
       "fan art F1",
       "ilustraciones F1",
       "noticias F1",
+      "illustrations F1",
+      "actualités F1",
     ],
     openGraph: {
       title: copy.title,
@@ -101,7 +112,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES"].filter((l) => l !== copy.locale),
+      alternateLocale: ["ja_JP", "en_US", "zh_CN", "es_ES", "fr_FR"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },
