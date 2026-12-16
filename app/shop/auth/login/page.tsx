@@ -168,6 +168,26 @@ const t = {
     sending: "Enviando...",
     errCredentials: "Endereço de e-mail ou senha incorretos.",
   },
+  nl: {
+    back: "Terug naar winkel",
+    title: "Inloggen",
+    sub: "Log in op je account",
+    email: "E-mailadres",
+    password: "Wachtwoord",
+    forgot: "Wachtwoord vergeten?",
+    signIn: "Inloggen",
+    signingIn: "Inloggen...",
+    noAccount: "Nog geen account?",
+    createOne: "Account aanmaken",
+    resetTitle: "Wachtwoord opnieuw instellen",
+    resetSub: "Voer je e-mailadres in om een herstellink te ontvangen",
+    backToLogin: "Terug naar inloggen",
+    resetSent: "Herstellink verzonden!",
+    checkInbox: "Controleer je inbox.",
+    send: "Herstellink verzenden",
+    sending: "Verzenden...",
+    errCredentials: "Onjuist e-mailadres of wachtwoord.",
+  },
 };
 
 function LoginForm() {

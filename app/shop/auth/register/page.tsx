@@ -409,6 +409,56 @@ const t = {
     errDuplicate: "Este endereço de e-mail já está registrado. Entre com sua conta.",
     prefixAt: "@",
   },
+  nl: {
+    alreadyHave: "Heb je al een account? Inloggen",
+    title: "Account aanmaken",
+    steps: {
+      account: "Accountgegevens",
+      profile: "Profiel",
+      address: "Adres",
+      agree: "Privacybeleid",
+    },
+    email: "E-mailadres",
+    password: "Wachtwoord",
+    passwordNote: "Minimaal 8 tekens",
+    passwordConfirm: "Wachtwoord bevestigen",
+    passwordConfirmNote: "Wachtwoord bevestigen",
+    next: "Volgende",
+    back: "Terug",
+    lastName: "Achternaam",
+    firstName: "Voornaam",
+    userId: "Gebruikers-ID",
+    userIdNote: "Optioneel. Als je dit veld leeg laat, krijg je een anonieme ID. Je kunt deze later wijzigen.",
+    postalCode: "Postcode",
+    prefecture: "Provincie",
+    city: "Stad / gemeente",
+    address1: "Adres (regel 1)",
+    address2: "Adres (regel 2)",
+    address2Note: "optioneel",
+    country: "Land",
+    search: "Zoeken",
+    skip: "Overslaan (alleen digitaal)",
+    privacyTitle: "Privacybeleid / Gebruiksvoorwaarden",
+    privacyBody: [
+      "Deze winkel verzamelt je persoonsgegevens (naam, e-mailadres en adres) om bestellingen te verwerken en producten te leveren.",
+      "Je gegevens worden niet aan derden verstrekt, behalve wanneer nodig om je bestelling te verwerken.",
+      "Je gegevens worden veilig opgeslagen en je kunt op elk moment om verwijdering vragen door contact met ons op te nemen.",
+      "Door een account aan te maken ga je akkoord met het ontvangen van e-mails met bestelbevestigingen en verzendmeldingen.",
+      "Alle aankopen zijn definitief, tenzij het product defect is of niet overeenkomt met de beschrijving.",
+      "Voor digitale producten is er geen terugbetaling na levering van de inhoud.",
+      "Neem bij problemen met fysieke producten binnen 7 dagen na ontvangst contact op.",
+    ],
+    agreeCheck: "Ik heb het privacybeleid en de gebruiksvoorwaarden gelezen en ga ermee akkoord.",
+    createAccount: "Account aanmaken",
+    creating: "Account aanmaken...",
+    doneTitle: "Controleer je e-mail",
+    doneBody1: "We hebben een bevestigingslink gestuurd naar",
+    backToShop: "Terug naar winkel",
+    errMismatch: "Wachtwoorden komen niet overeen",
+    errShort: "Wachtwoord moet minimaal 8 tekens bevatten",
+    errDuplicate: "Dit e-mailadres is al geregistreerd. Log in met je account.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -484,7 +534,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : lang === "zh" ? <>{c.doneBody1} <strong>{email}</strong></> : lang === "es" ? <>{c.doneBody1} <strong>{email}</strong>. Haz clic en el enlace para verificar tu cuenta.</> : lang === "fr" ? <>{c.doneBody1} <strong>{email}</strong>. Cliquez sur le lien pour vérifier votre compte.</> : lang === "de" ? <>{c.doneBody1} <strong>{email}</strong>. Klicken Sie auf den Link, um Ihr Konto zu bestätigen.</> : lang === "it" ? <>{c.doneBody1} <strong>{email}</strong>. Fai clic sul link per verificare il tuo account.</> : lang === "pt" ? <>{c.doneBody1} <strong>{email}</strong>. Clique no link para verificar sua conta.</> : lang === "nl" ? <>{c.doneBody1} <strong>{email}</strong>. Klik op de link om je account te verifiëren.</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -545,16 +595,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : lang === "zh" ? "王" : lang === "es" ? "García" : lang === "fr" ? "Dupont" : lang === "de" ? "Müller" : lang === "it" ? "Rossi" : lang === "pt" ? "Silva" : lang === "nl" ? "De Vries" : "Yamada"} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : lang === "zh" ? "小明" : lang === "es" ? "María" : lang === "fr" ? "Marie" : lang === "de" ? "Anna" : lang === "it" ? "Giulia" : lang === "pt" ? "Maria" : lang === "nl" ? "Emma" : "Taro"} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : lang === "zh" ? "可选" : lang === "es" ? "opcional" : lang === "fr" ? "facultatif" : lang === "de" ? "optional" : lang === "it" ? "facoltativo" : lang === "pt" ? "opcional" : lang === "nl" ? "optioneel" : "optional"})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

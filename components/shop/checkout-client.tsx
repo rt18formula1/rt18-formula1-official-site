@@ -15,6 +15,7 @@ export function CheckoutClient() {
   const de = lang === "de";
   const it = lang === "it";
   const pt = lang === "pt";
+  const nl = lang === "nl";
   const { items, totalPrice } = useCart();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<any>(null);
@@ -135,7 +136,7 @@ export function CheckoutClient() {
   if (!supabase) return (
     <div className="max-w-3xl mx-auto px-4 py-24">
       <div className="rounded-3xl border border-black/10 bg-gray-50 p-8 text-center">
-        <h1 className="text-2xl font-black tracking-tight mb-3">{ja ? "チェックアウトを利用できません" : zh ? "结账暂不可用" : es ? "Compra no disponible" : fr ? "Achat indisponible" : de ? "Kauf nicht verfügbar" : it ? "Acquisto non disponibile" : pt ? "Compra indisponível" : "Checkout unavailable"}</h1>
+        <h1 className="text-2xl font-black tracking-tight mb-3">{ja ? "チェックアウトを利用できません" : zh ? "结账暂不可用" : es ? "Compra no disponible" : fr ? "Achat indisponible" : de ? "Kauf nicht verfügbar" : it ? "Acquisto non disponibile" : pt ? "Compra indisponível" : nl ? "Afrekenen niet beschikbaar" : "Checkout unavailable"}</h1>
         <p className="text-sm font-bold text-gray-500">{checkoutError}</p>
       </div>
     </div>
@@ -147,14 +148,14 @@ export function CheckoutClient() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-        <a href={localize("/shop")} className="hover:text-black transition-colors">{ja ? "ショップ" : zh ? "商店" : es ? "Tienda" : fr ? "Boutique" : de ? "Shop" : it ? "Negozio" : pt ? "Loja" : "Shop"}</a>
+        <a href={localize("/shop")} className="hover:text-black transition-colors">{ja ? "ショップ" : zh ? "商店" : es ? "Tienda" : fr ? "Boutique" : de ? "Shop" : it ? "Negozio" : pt ? "Loja" : nl ? "Winkel" : "Shop"}</a>
         <span>/</span>
-        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{ja ? "カート" : zh ? "购物车" : es ? "Carrito" : fr ? "Panier" : de ? "Warenkorb" : it ? "Carrello" : pt ? "Carrinho" : "Cart"}</a>
+        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{ja ? "カート" : zh ? "购物车" : es ? "Carrito" : fr ? "Panier" : de ? "Warenkorb" : it ? "Carrello" : pt ? "Carrinho" : nl ? "Winkelwagen" : "Cart"}</a>
         <span>/</span>
-        <span className="text-black font-medium">{ja ? "チェックアウト" : zh ? "结账" : es ? "Finalizar compra" : fr ? "Finaliser la commande" : de ? "Zur Kasse" : it ? "Vai alla cassa" : pt ? "Ir para o checkout" : "Checkout"}</span>
+        <span className="text-black font-medium">{ja ? "チェックアウト" : zh ? "结账" : es ? "Finalizar compra" : fr ? "Finaliser la commande" : de ? "Zur Kasse" : it ? "Vai alla cassa" : pt ? "Ir para o checkout" : nl ? "Afrekenen" : "Checkout"}</span>
       </div>
 
-      <h1 className="text-4xl font-black tracking-tighter mb-10">{ja ? "チェックアウト" : zh ? "结账" : es ? "Finalizar compra" : fr ? "Finaliser la commande" : de ? "Zur Kasse" : it ? "Vai alla cassa" : pt ? "Ir para o checkout" : "Checkout"}</h1>
+      <h1 className="text-4xl font-black tracking-tighter mb-10">{ja ? "チェックアウト" : zh ? "结账" : es ? "Finalizar compra" : fr ? "Finaliser la commande" : de ? "Zur Kasse" : it ? "Vai alla cassa" : pt ? "Ir para o checkout" : nl ? "Afrekenen" : "Checkout"}</h1>
 
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Left: Forms */}
@@ -165,8 +166,8 @@ export function CheckoutClient() {
             <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
               <span className="text-xl">⚡</span>
               <div>
-                <p className="font-black text-sm text-blue-800">{ja ? "デジタル納品" : zh ? "数字交付" : es ? "Entrega digital" : fr ? "Livraison numérique" : de ? "Digitale Lieferung" : it ? "Consegna digitale" : pt ? "Entrega digital" : "Digital Delivery"}</p>
-                <p className="text-xs text-blue-600 mt-0.5">{ja ? "配送先住所は不要です。決済後、コンテンツをメールでお届けします。" : zh ? "无需填写配送地址。付款后，内容将通过邮件发送。" : es ? "No se necesita dirección de envío. El contenido se enviará a tu correo electrónico tras el pago." : fr ? "Aucune adresse de livraison n’est nécessaire. Le contenu sera envoyé à votre adresse e-mail après le paiement." : de ? "Keine Lieferadresse erforderlich. Die Inhalte werden nach der Zahlung an Ihre E-Mail-Adresse gesendet." : it ? "Non è richiesto alcun indirizzo di consegna. I contenuti saranno inviati al tuo indirizzo e-mail dopo il pagamento." : pt ? "Nenhum endereço de entrega é necessário. O conteúdo será enviado para seu e-mail após o pagamento." : "No shipping address required. Content will be delivered to your email after payment."}</p>
+                <p className="font-black text-sm text-blue-800">{ja ? "デジタル納品" : zh ? "数字交付" : es ? "Entrega digital" : fr ? "Livraison numérique" : de ? "Digitale Lieferung" : it ? "Consegna digitale" : pt ? "Entrega digital" : nl ? "Digitale levering" : "Digital Delivery"}</p>
+                <p className="text-xs text-blue-600 mt-0.5">{ja ? "配送先住所は不要です。決済後、コンテンツをメールでお届けします。" : zh ? "无需填写配送地址。付款后，内容将通过邮件发送。" : es ? "No se necesita dirección de envío. El contenido se enviará a tu correo electrónico tras el pago." : fr ? "Aucune adresse de livraison n’est nécessaire. Le contenu sera envoyé à votre adresse e-mail après le paiement." : de ? "Keine Lieferadresse erforderlich. Die Inhalte werden nach der Zahlung an Ihre E-Mail-Adresse gesendet." : it ? "Non è richiesto alcun indirizzo di consegna. I contenuti saranno inviati al tuo indirizzo e-mail dopo il pagamento." : pt ? "Nenhum endereço de entrega é necessário. O conteúdo será enviado para seu e-mail após o pagamento." : nl ? "Geen verzendadres nodig. De inhoud wordt na betaling naar je e-mail gestuurd." : "No shipping address required. Content will be delivered to your email after payment."}</p>
               </div>
             </div>
           )}
@@ -176,18 +177,18 @@ export function CheckoutClient() {
             <section className="space-y-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">1</div>
-                <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "配送先情報" : zh ? "配送信息" : es ? "Información de envío" : fr ? "Informations de livraison" : de ? "Versandinformationen" : it ? "Informazioni di spedizione" : pt ? "Informações de envio" : "Shipping Information"}</h2>
+                <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "配送先情報" : zh ? "配送信息" : es ? "Información de envío" : fr ? "Informations de livraison" : de ? "Versandinformationen" : it ? "Informazioni di spedizione" : pt ? "Informações de envio" : nl ? "Verzendinformatie" : "Shipping Information"}</h2>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "姓" : zh ? "姓" : es ? "Apellidos" : fr ? "Nom de famille" : de ? "Nachname" : it ? "Cognome" : pt ? "Sobrenome" : "Last Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "姓" : zh ? "姓" : es ? "Apellidos" : fr ? "Nom de famille" : de ? "Nachname" : it ? "Cognome" : pt ? "Sobrenome" : nl ? "Achternaam" : "Last Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.lastName}
                     onChange={e => setShipping({ ...shipping, lastName: e.target.value })}
                     className={inputClass} placeholder="Yamada" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "名" : zh ? "名" : es ? "Nombre" : fr ? "Prénom" : de ? "Vorname" : it ? "Nome" : pt ? "Nome" : "First Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "名" : zh ? "名" : es ? "Nombre" : fr ? "Prénom" : de ? "Vorname" : it ? "Nome" : pt ? "Nome" : nl ? "Voornaam" : "First Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.firstName}
                     onChange={e => setShipping({ ...shipping, firstName: e.target.value })}
                     className={inputClass} placeholder="Taro" />
@@ -195,7 +196,7 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "郵便番号" : zh ? "邮政编码" : es ? "Código postal" : fr ? "Code postal" : de ? "Postleitzahl" : it ? "Codice postale" : pt ? "Código postal" : "Postal Code"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "郵便番号" : zh ? "邮政编码" : es ? "Código postal" : fr ? "Code postal" : de ? "Postleitzahl" : it ? "Codice postale" : pt ? "Código postal" : nl ? "Postcode" : "Postal Code"} <span className="text-red-400">*</span></label>
                 <div className="flex gap-2">
                   <input type="text" value={shipping.postalCode}
                     onChange={e => setShipping({ ...shipping, postalCode: e.target.value.replace(/[^0-9-]/g, "").slice(0, 8) })}
@@ -203,20 +204,20 @@ export function CheckoutClient() {
                     className={inputClass + " flex-1"} placeholder="1234567" maxLength={8} />
                   <button onClick={fetchAddress} disabled={shipping.postalCode.replace(/-/g, "").length < 7 || postalLoading}
                     className="px-4 py-3 bg-black text-white rounded-2xl text-xs font-bold hover:bg-gray-900 disabled:opacity-40 whitespace-nowrap">
-                    {postalLoading ? "..." : ja ? "自動入力" : zh ? "自动填写" : es ? "Autocompletar" : fr ? "Remplissage automatique" : de ? "Automatisch ausfüllen" : it ? "Compila automaticamente" : pt ? "Preencher automaticamente" : "Auto-fill"}
+                    {postalLoading ? "..." : ja ? "自動入力" : zh ? "自动填写" : es ? "Autocompletar" : fr ? "Remplissage automatique" : de ? "Automatisch ausfüllen" : it ? "Compila automaticamente" : pt ? "Preencher automaticamente" : nl ? "Automatisch invullen" : "Auto-fill"}
                   </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "都道府県" : zh ? "都道府县" : es ? "Prefectura" : fr ? "Préfecture" : de ? "Präfektur" : it ? "Prefettura" : pt ? "Província" : "Prefecture"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "都道府県" : zh ? "都道府县" : es ? "Prefectura" : fr ? "Préfecture" : de ? "Präfektur" : it ? "Prefettura" : pt ? "Província" : nl ? "Provincie" : "Prefecture"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.prefecture}
                     onChange={e => setShipping({ ...shipping, prefecture: e.target.value })}
                     className={inputClass} placeholder="Tokyo" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "市区町村" : zh ? "市／区" : es ? "Ciudad" : fr ? "Ville" : de ? "Stadt" : it ? "Città" : pt ? "Cidade" : "City"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "市区町村" : zh ? "市／区" : es ? "Ciudad" : fr ? "Ville" : de ? "Stadt" : it ? "Città" : pt ? "Cidade" : nl ? "Stad" : "City"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.city}
                     onChange={e => setShipping({ ...shipping, city: e.target.value })}
                     className={inputClass} placeholder="Shibuya-ku" />
@@ -224,21 +225,21 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "住所1" : zh ? "地址 1" : es ? "Dirección (línea 1)" : fr ? "Adresse (ligne 1)" : de ? "Adresse (Zeile 1)" : it ? "Indirizzo (riga 1)" : pt ? "Endereço (linha 1)" : "Address Line 1"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "住所1" : zh ? "地址 1" : es ? "Dirección (línea 1)" : fr ? "Adresse (ligne 1)" : de ? "Adresse (Zeile 1)" : it ? "Indirizzo (riga 1)" : pt ? "Endereço (linha 1)" : nl ? "Adres (regel 1)" : "Address Line 1"} <span className="text-red-400">*</span></label>
                 <input type="text" value={shipping.address1}
                   onChange={e => setShipping({ ...shipping, address1: e.target.value })}
                   className={inputClass} placeholder="1-2-3 Shinjuku" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "住所2" : zh ? "地址 2" : es ? "Dirección (línea 2)" : fr ? "Adresse (ligne 2)" : de ? "Adresse (Zeile 2)" : it ? "Indirizzo (riga 2)" : pt ? "Endereço (linha 2)" : "Address Line 2"} <span className="text-gray-300">{ja ? "(任意)" : zh ? "（可选）" : es ? "(opcional)" : fr ? "(facultatif)" : de ? "(optional)" : it ? "(facoltativo)" : pt ? "(opcional)" : "(Optional)"}</span></label>
+                <label className={labelClass}>{ja ? "住所2" : zh ? "地址 2" : es ? "Dirección (línea 2)" : fr ? "Adresse (ligne 2)" : de ? "Adresse (Zeile 2)" : it ? "Indirizzo (riga 2)" : pt ? "Endereço (linha 2)" : nl ? "Adres (regel 2)" : "Address Line 2"} <span className="text-gray-300">{ja ? "(任意)" : zh ? "（可选）" : es ? "(opcional)" : fr ? "(facultatif)" : de ? "(optional)" : it ? "(facoltativo)" : pt ? "(opcional)" : nl ? "(optioneel)" : "(Optional)"}</span></label>
                 <input type="text" value={shipping.address2}
                   onChange={e => setShipping({ ...shipping, address2: e.target.value })}
                   className={inputClass} placeholder="Room 101" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "国" : zh ? "国家" : es ? "País" : fr ? "Pays" : de ? "Land" : it ? "Paese" : pt ? "País" : "Country"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "国" : zh ? "国家" : es ? "País" : fr ? "Pays" : de ? "Land" : it ? "Paese" : pt ? "País" : nl ? "Land" : "Country"} <span className="text-red-400">*</span></label>
                 <select value={shipping.country}
                   onChange={e => setShipping({ ...shipping, country: e.target.value })}
                   className={inputClass + " bg-gray-50 appearance-none"}>
@@ -254,13 +255,13 @@ export function CheckoutClient() {
           <section className="space-y-4">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">{isAllDigital ? "1" : "2"}</div>
-              <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "お支払い" : zh ? "支付" : es ? "Pago" : fr ? "Paiement" : de ? "Zahlung" : it ? "Pagamento" : pt ? "Pagamento" : "Payment"}</h2>
+              <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "お支払い" : zh ? "支付" : es ? "Pago" : fr ? "Paiement" : de ? "Zahlung" : it ? "Pagamento" : pt ? "Pagamento" : nl ? "Betaling" : "Payment"}</h2>
             </div>
             <div className="p-6 border border-black/10 rounded-2xl bg-gray-50 flex items-center gap-4">
               <span className="text-3xl">💳</span>
               <div>
-                <p className="font-bold text-sm">{ja ? "Stripe セキュアチェックアウト" : zh ? "Stripe 安全结账" : es ? "Compra segura con Stripe" : fr ? "Paiement sécurisé avec Stripe" : de ? "Sichere Zahlung mit Stripe" : it ? "Pagamento sicuro con Stripe" : pt ? "Pagamento seguro com Stripe" : "Stripe Secure Checkout"}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{ja ? "クレジットカード、Apple Pay、Google Pay など" : zh ? "信用卡、Apple Pay、Google Pay 等" : es ? "Tarjeta de crédito, Apple Pay, Google Pay y más" : fr ? "Carte bancaire, Apple Pay, Google Pay et plus" : de ? "Kreditkarte, Apple Pay, Google Pay und mehr" : it ? "Carta di credito, Apple Pay, Google Pay e altro" : pt ? "Cartão de crédito, Apple Pay, Google Pay e mais" : "Credit card, Apple Pay, Google Pay and more"}</p>
+                <p className="font-bold text-sm">{ja ? "Stripe セキュアチェックアウト" : zh ? "Stripe 安全结账" : es ? "Compra segura con Stripe" : fr ? "Paiement sécurisé avec Stripe" : de ? "Sichere Zahlung mit Stripe" : it ? "Pagamento sicuro con Stripe" : pt ? "Pagamento seguro com Stripe" : nl ? "Veilig betalen met Stripe" : "Stripe Secure Checkout"}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{ja ? "クレジットカード、Apple Pay、Google Pay など" : zh ? "信用卡、Apple Pay、Google Pay 等" : es ? "Tarjeta de crédito, Apple Pay, Google Pay y más" : fr ? "Carte bancaire, Apple Pay, Google Pay et plus" : de ? "Kreditkarte, Apple Pay, Google Pay und mehr" : it ? "Carta di credito, Apple Pay, Google Pay e altro" : pt ? "Cartão de crédito, Apple Pay, Google Pay e mais" : nl ? "Creditcard, Apple Pay, Google Pay en meer" : "Credit card, Apple Pay, Google Pay and more"}</p>
               </div>
             </div>
             {checkoutError && (
@@ -274,7 +275,7 @@ export function CheckoutClient() {
         {/* Right: Order Summary */}
         <div className="w-full lg:w-[380px]">
           <div className="bg-black text-white rounded-3xl p-8 shadow-2xl sticky top-8">
-            <h2 className="text-base font-black uppercase tracking-widest mb-6">{ja ? "注文内容" : zh ? "订单内容" : es ? "Resumen del pedido" : fr ? "Récapitulatif de la commande" : de ? "Bestellübersicht" : it ? "Riepilogo dell’ordine" : pt ? "Resumo do pedido" : "Order Summary"}</h2>
+            <h2 className="text-base font-black uppercase tracking-widest mb-6">{ja ? "注文内容" : zh ? "订单内容" : es ? "Resumen del pedido" : fr ? "Récapitulatif de la commande" : de ? "Bestellübersicht" : it ? "Riepilogo dell’ordine" : pt ? "Resumo do pedido" : nl ? "Besteloverzicht" : "Order Summary"}</h2>
 
             <div className="space-y-4 mb-8 max-h-[280px] overflow-y-auto">
               {items.map(item => (
@@ -288,7 +289,7 @@ export function CheckoutClient() {
                     <div className="min-w-0">
                       <p className="font-bold text-sm leading-tight truncate">{(ja || zh) ? item.name_ja || item.name_en : item.name_en}</p>
                       <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">
-                        {item.type} · {ja ? "数量" : zh ? "数量" : es ? "Cant." : fr ? "Qté" : de ? "Anz." : it ? "Qtà" : pt ? "Qtd." : "Qty"} {item.quantity}
+                        {item.type} · {ja ? "数量" : zh ? "数量" : es ? "Cant." : fr ? "Qté" : de ? "Anz." : it ? "Qtà" : pt ? "Qtd." : nl ? "Aantal" : "Qty"} {item.quantity}
                       </p>
                     </div>
                   </div>
@@ -299,26 +300,26 @@ export function CheckoutClient() {
 
             <div className="space-y-3 pt-6 border-t border-white/10 mb-8">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "小計" : zh ? "小计" : es ? "Subtotal" : fr ? "Sous-total" : de ? "Zwischensumme" : it ? "Subtotale" : pt ? "Subtotal" : "Subtotal"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "小計" : zh ? "小计" : es ? "Subtotal" : fr ? "Sous-total" : de ? "Zwischensumme" : it ? "Subtotale" : pt ? "Subtotal" : nl ? "Subtotaal" : "Subtotal"}</span>
                 <span className="font-bold text-gray-200">&yen;{totalPrice.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "送料" : zh ? "运费" : es ? "Envío" : fr ? "Livraison" : de ? "Versand" : it ? "Spedizione" : pt ? "Envio" : "Shipping"}</span>
-                <span className="font-bold text-green-400">{isAllDigital ? "N/A" : ja ? "無料" : zh ? "免费" : es ? "GRATIS" : fr ? "GRATUIT" : de ? "KOSTENLOS" : it ? "GRATUITO" : pt ? "GRÁTIS" : "FREE"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "送料" : zh ? "运费" : es ? "Envío" : fr ? "Livraison" : de ? "Versand" : it ? "Spedizione" : pt ? "Envio" : nl ? "Verzending" : "Shipping"}</span>
+                <span className="font-bold text-green-400">{isAllDigital ? "N/A" : ja ? "無料" : zh ? "免费" : es ? "GRATIS" : fr ? "GRATUIT" : de ? "KOSTENLOS" : it ? "GRATUITO" : pt ? "GRÁTIS" : nl ? "GRATIS" : "FREE"}</span>
               </div>
               <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                <span className="font-black text-lg uppercase tracking-tight">{ja ? "合計" : zh ? "总计" : es ? "Total" : fr ? "Total" : de ? "Gesamt" : it ? "Totale" : pt ? "Total" : "Total"}</span>
+                <span className="font-black text-lg uppercase tracking-tight">{ja ? "合計" : zh ? "总计" : es ? "Total" : fr ? "Total" : de ? "Gesamt" : it ? "Totale" : pt ? "Total" : nl ? "Totaal" : "Total"}</span>
                 <span className="font-black text-3xl">&yen;{totalPrice.toLocaleString()}</span>
               </div>
             </div>
 
             <button onClick={handleCheckout} disabled={!isAllDigital && !canCheckout}
               className="w-full py-5 bg-white text-black rounded-2xl font-black text-sm hover:bg-gray-100 transition-all shadow-lg active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
-              {loading ? (ja ? "移動中..." : zh ? "正在跳转..." : es ? "Redirigiendo..." : fr ? "Redirection..." : de ? "Weiterleitung..." : it ? "Reindirizzamento..." : pt ? "Redirecionando..." : "Redirecting...") : ja ? `¥${totalPrice.toLocaleString()} を支払う` : zh ? `支付 ¥${totalPrice.toLocaleString()}` : es ? `Pagar ¥${totalPrice.toLocaleString()}` : fr ? `Payer ¥${totalPrice.toLocaleString()}` : de ? `¥${totalPrice.toLocaleString()} zahlen` : it ? `Paga ¥${totalPrice.toLocaleString()}` : pt ? `Pagar ¥${totalPrice.toLocaleString()}` : `Pay ¥${totalPrice.toLocaleString()}`}
+              {loading ? (ja ? "移動中..." : zh ? "正在跳转..." : es ? "Redirigiendo..." : fr ? "Redirection..." : de ? "Weiterleitung..." : it ? "Reindirizzamento..." : pt ? "Redirecionando..." : nl ? "Doorverwijzen..." : "Redirecting...") : ja ? `¥${totalPrice.toLocaleString()} を支払う` : zh ? `支付 ¥${totalPrice.toLocaleString()}` : es ? `Pagar ¥${totalPrice.toLocaleString()}` : fr ? `Payer ¥${totalPrice.toLocaleString()}` : de ? `¥${totalPrice.toLocaleString()} zahlen` : it ? `Paga ¥${totalPrice.toLocaleString()}` : pt ? `Pagar ¥${totalPrice.toLocaleString()}` : nl ? `Betalen ¥${totalPrice.toLocaleString()}`: `Pay ¥${totalPrice.toLocaleString()}`}
             </button>
 
             <p className="text-[10px] text-center text-gray-500 font-bold mt-5 uppercase tracking-widest">
-              {ja ? "Stripe による安全な決済" : zh ? "由 Stripe 提供安全支付" : es ? "Protegido por Stripe" : fr ? "Protégé par Stripe" : de ? "Gesichert durch Stripe" : it ? "Protetto da Stripe" : pt ? "Protegido pela Stripe" : "Secured by Stripe"}
+              {ja ? "Stripe による安全な決済" : zh ? "由 Stripe 提供安全支付" : es ? "Protegido por Stripe" : fr ? "Protégé par Stripe" : de ? "Gesichert durch Stripe" : it ? "Protetto da Stripe" : pt ? "Protegido pela Stripe" : nl ? "Beveiligd door Stripe" : "Secured by Stripe"}
             </p>
           </div>
         </div>

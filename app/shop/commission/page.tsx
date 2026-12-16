@@ -175,6 +175,27 @@ const t = {
     backToShop: "Voltar à loja",
     newRequest: "Enviar outra solicitação",
   },
+  nl: {
+    back: "Terug naar winkel",
+    title: "Illustratie op bestelling",
+    subtitle: "Originele F1-illustraties op maat",
+    howTitle: "Hoe het werkt",
+    steps: ["Aanvraag","Beoordeling","Budget","Goedkeuring","Overeenkomst","Productie","Beoordeling","Betaling","Levering"],
+    loginPrompt: "Log in om een aanvraag voor een illustratie op bestelling te verzenden.",
+    loginBtn: "Inloggen en doorgaan",
+    detailLabel: "Details van de bestelling *",
+    detailPlaceholder: "Beschrijf je bestelling: coureur, race, stijl, enz.",
+    budgetLabel: "Budget (JPY)",
+    budgetNote: "optioneel",
+    budgetPlaceholder: "bijv. 5000",
+    submit: "Aanvraag verzenden",
+    submitting: "Verzenden...",
+    successTitle: "Aanvraag verzonden!",
+    successBody: "Bedankt voor je aanvraag. We beoordelen deze en nemen binnen enkele dagen contact op.",
+    mypage: "Mijn account bekijken",
+    backToShop: "Terug naar winkel",
+    newRequest: "Nog een aanvraag verzenden",
+  },
 };
 
 export default function CommissionPage() {
@@ -203,7 +224,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : lang === "zh" ? "请填写委托内容" : lang === "es" ? "Describe tu encargo" : lang === "fr" ? "Décrivez votre commande" : lang === "de" ? "Beschreiben Sie Ihren Auftrag" : lang === "it" ? "Descrivi la tua commissione" : lang === "pt" ? "Descreva sua encomenda" : lang === "nl" ? "Beschrijf je bestelling" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({
