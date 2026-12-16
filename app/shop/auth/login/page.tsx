@@ -348,6 +348,26 @@ const t = {
     sending: "Lähetetään...",
     errCredentials: "Virheellinen sähköpostiosoite tai salasana.",
   },
+  no: {
+    back: "Tilbake til butikken",
+    title: "Logg inn",
+    sub: "Logg inn på kontoen din",
+    email: "E-post",
+    password: "Passord",
+    forgot: "Glemt passordet?",
+    signIn: "Logg inn",
+    signingIn: "Logger inn...",
+    noAccount: "Har du ikke en konto ennå?",
+    createOne: "Opprett konto",
+    resetTitle: "Tilbakestill passord",
+    resetSub: "Skriv inn e-postadressen din for å få en lenke for tilbakestilling",
+    backToLogin: "Tilbake til innlogging",
+    resetSent: "Lenken for tilbakestilling er sendt!",
+    checkInbox: "Sjekk innboksen din.",
+    send: "Send lenke for tilbakestilling",
+    sending: "Sender...",
+    errCredentials: "Feil e-postadresse eller passord.",
+  },
 };
 
 function LoginForm() {

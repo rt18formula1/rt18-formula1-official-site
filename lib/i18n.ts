@@ -1,4 +1,4 @@
-export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi";
+export type Language = "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no";
 
 /** URL prefix per language (Japanese is the default, unprefixed). */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -19,6 +19,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   sv: "/sv",
   da: "/da",
   fi: "/fi",
+  no: "/no",
 };
 
 /** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
@@ -40,6 +41,7 @@ export const LANGUAGE_TAG: Record<Language, string> = {
   sv: "sv",
   da: "da",
   fi: "fi",
+  no: "no",
 };
 
 /** Open Graph locale per language. */
@@ -61,6 +63,7 @@ export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
   sv: "sv_SE",
   da: "da_DK",
   fi: "fi_FI",
+  no: "nb_NO",
 };
 
 export const translations = {
@@ -464,6 +467,31 @@ export const translations = {
     calendarSection: "Kalenteri",
 
   },
+  no: {
+    navHome: "Forside",
+    navProfile: "Profil",
+    navNews: "Nyheter",
+    navPortfolio: "Portfolio",
+    navRequest: "Bestilling",
+    navContact: "Kontakt",
+    navCalendar: "Kalender",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ Vis mer",
+    portfolioMore: "→ Vis mer",
+    newsSection: "Nyheter",
+    portfolioSection: "Portfolio",
+    profileHeading: "Profil",
+    requestHeading: "Illustrasjoner på bestilling",
+    requestText: "Send dine illustrasjonsbestillinger og forespørsler her.",
+    requestBtn: "Bestill",
+    contactHeading: "Kontakt",
+    contactText: "Send dine spørsmål og forespørsler her.",
+    contactBtn: "Kontakt oss",
+    readMore: "Les mer →",
+    calendarSection: "Kalender",
+
+  },
   tr: {
     navHome: "Ana Sayfa",
     navProfile: "Profil",
@@ -493,7 +521,7 @@ export const translations = {
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da and /fi. */
+/** Paths that have dedicated localized versions under /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi and /no. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
@@ -533,10 +561,11 @@ export function languageFromPathname(pathname: string): Language | null {
   if (pathname === "/sv" || pathname.startsWith("/sv/")) return "sv";
   if (pathname === "/da" || pathname.startsWith("/da/")) return "da";
   if (pathname === "/fi" || pathname.startsWith("/fi/")) return "fi";
+  if (pathname === "/no" || pathname.startsWith("/no/")) return "no";
   return null;
 }
 
-/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da or /fi prefix, returning the Japanese (default) path. */
+/** Strip a leading /en, /zh, /es, /fr, /de, /it, /pt, /nl, /ko, /ar, /ru, /tr, /pl, /sv, /da, /fi or /no prefix, returning the Japanese (default) path. */
 export function stripLanguagePrefix(pathname: string): string {
   const language = languageFromPathname(pathname);
   if (!language) return pathname;
@@ -606,6 +635,10 @@ export function isDanishPath(pathname: string): boolean {
 
 export function isFinnishPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "fi";
+}
+
+export function isNorwegianPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "no";
 }
 
 /** @deprecated Use stripLanguagePrefix. */

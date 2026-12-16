@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi alternates. */
+  /** Japanese path when this page has ja/en/zh-CN/es/fr/de/it/pt/nl/ko/ar/ru/tr/pl/sv/da/fi/no alternates. */
   alternateBase?: string;
 }
 
@@ -81,31 +81,49 @@ function finnishPath(path: string): string {
   return path === '/' ? '/fi' : `/fi${path}`;
 }
 
-/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi entries with hreflang alternates. */
+function norwegianPath(path: string): string {
+  return path === '/' ? '/no' : `/no${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh + es + fr + de + it + pt + nl + ko + ar + ru + tr + pl + sv + da + fi + no entries with hreflang alternates. */
+const LOCALIZED_PATH_FNS = [
+  englishPath,
+  chinesePath,
+  spanishPath,
+  frenchPath,
+  germanPath,
+  italianPath,
+  portuguesePath,
+  dutchPath,
+  koreanPath,
+  arabicPath,
+  russianPath,
+  turkishPath,
+  polishPath,
+  swedishPath,
+  danishPath,
+  finnishPath,
+  norwegianPath,
+];
+
 function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
-  return pages.flatMap((page) =>
-    page.alternateBase
-      ? [
-          page,
-          { ...page, url: englishPath(page.alternateBase) },
-          { ...page, url: chinesePath(page.alternateBase) },
-          { ...page, url: spanishPath(page.alternateBase) },
-          { ...page, url: frenchPath(page.alternateBase) },
-          { ...page, url: germanPath(page.alternateBase) },
-          { ...page, url: italianPath(page.alternateBase) },
-          { ...page, url: portuguesePath(page.alternateBase) },
-          { ...page, url: dutchPath(page.alternateBase) },
-          { ...page, url: koreanPath(page.alternateBase) },
-          { ...page, url: arabicPath(page.alternateBase) },
-          { ...page, url: russianPath(page.alternateBase) },
-          { ...page, url: turkishPath(page.alternateBase) },
-          { ...page, url: polishPath(page.alternateBase) },
-          { ...page, url: swedishPath(page.alternateBase) },
-          { ...page, url: danishPath(page.alternateBase) },
-          { ...page, url: finnishPath(page.alternateBase) },
-        ]
-      : [page]
-  );
+  return pages.flatMap((page) => {
+    if (!page.alternateBase) return [page];
+    // News articles are the bulk of the sitemap: to stay under the ISR 20MB
+    // limit, only the Japanese entry carries the full hreflang alternate set
+    // and each localized entry is listed without alternates. Reciprocity is
+    // still provided by the hreflang tags in each page's HTML head.
+    // Static pages (and portfolio/album pages) keep alternates on every entry.
+    const isNewsArticle = page.alternateBase.startsWith('/news/');
+    return [
+      page,
+      ...LOCALIZED_PATH_FNS.map((pathFn) => ({
+        ...page,
+        url: pathFn(page.alternateBase as string),
+        alternateBase: isNewsArticle ? undefined : page.alternateBase,
+      })),
+    ];
+  });
 }
 
 export async function GET() {
@@ -174,7 +192,7 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi エントリも追加
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh・/es・/fr・/de・/it・/pt・/nl・/ko・/ar・/ru・/tr・/pl・/sv・/da・/fi・/no エントリも追加
     const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
@@ -184,7 +202,29 @@ export async function GET() {
 ${allPages
   .map(page => {
     const alternates = page.alternateBase
-      ? `<xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/><xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      ? [
+          ['ja', page.alternateBase],
+          ['en', englishPath(page.alternateBase)],
+          ['zh-CN', chinesePath(page.alternateBase)],
+          ['es', spanishPath(page.alternateBase)],
+          ['fr', frenchPath(page.alternateBase)],
+          ['de', germanPath(page.alternateBase)],
+          ['it', italianPath(page.alternateBase)],
+          ['pt', portuguesePath(page.alternateBase)],
+          ['nl', dutchPath(page.alternateBase)],
+          ['ko', koreanPath(page.alternateBase)],
+          ['ar', arabicPath(page.alternateBase)],
+          ['ru', russianPath(page.alternateBase)],
+          ['tr', turkishPath(page.alternateBase)],
+          ['pl', polishPath(page.alternateBase)],
+          ['sv', swedishPath(page.alternateBase)],
+          ['da', danishPath(page.alternateBase)],
+          ['fi', finnishPath(page.alternateBase)],
+          ['no', norwegianPath(page.alternateBase)],
+          ['x-default', page.alternateBase],
+        ]
+          .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
+          .join('')
       : '';
     return `<url><loc>${baseUrl}${page.url}</loc>${alternates}<lastmod>${page.lastmod || now}</lastmod></url>`;
   })
@@ -213,7 +253,29 @@ ${allPages
 ${fallbackPages
   .map(page => {
     const alternates = page.alternateBase
-      ? `<xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/><xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="es" href="${baseUrl}${spanishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${frenchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="de" href="${baseUrl}${germanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="it" href="${baseUrl}${italianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${portuguesePath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${dutchPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ko" href="${baseUrl}${koreanPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arabicPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${russianPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="tr" href="${baseUrl}${turkishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="pl" href="${baseUrl}${polishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="sv" href="${baseUrl}${swedishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="da" href="${baseUrl}${danishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="fi" href="${baseUrl}${finnishPath(page.alternateBase)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
+      ? [
+          ['ja', page.alternateBase],
+          ['en', englishPath(page.alternateBase)],
+          ['zh-CN', chinesePath(page.alternateBase)],
+          ['es', spanishPath(page.alternateBase)],
+          ['fr', frenchPath(page.alternateBase)],
+          ['de', germanPath(page.alternateBase)],
+          ['it', italianPath(page.alternateBase)],
+          ['pt', portuguesePath(page.alternateBase)],
+          ['nl', dutchPath(page.alternateBase)],
+          ['ko', koreanPath(page.alternateBase)],
+          ['ar', arabicPath(page.alternateBase)],
+          ['ru', russianPath(page.alternateBase)],
+          ['tr', turkishPath(page.alternateBase)],
+          ['pl', polishPath(page.alternateBase)],
+          ['sv', swedishPath(page.alternateBase)],
+          ['da', danishPath(page.alternateBase)],
+          ['fi', finnishPath(page.alternateBase)],
+          ['no', norwegianPath(page.alternateBase)],
+          ['x-default', page.alternateBase],
+        ]
+          .map(([hreflang, path]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${baseUrl}${path}"/>`)
+          .join('')
       : '';
     return `<url><loc>${baseUrl}${page.url}</loc>${alternates}<lastmod>${now}</lastmod></url>`;
   })

@@ -1342,6 +1342,84 @@ const fi = {
   ],
 };
 
+const no = {
+  lang: "no" as const,
+  title: "Personvern- og cookie-erklæring",
+  updated: "Sist oppdatert: 17. juli 2026",
+  intro: 'rt18_formula1 ("nettstedet") er opptatt av å beskytte personvernet ditt. Denne erklæringen forklarer hvordan vi samler inn, bruker og håndterer informasjon når du bruker nettstedet.',
+  tocTitle: "Innholdsfortegnelse",
+  switchLabel: "Norsk",
+  backHome: "← Tilbake til forsiden",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Informasjon vi samler inn", body: [
+      "Vi kan samle inn følgende informasjon:",
+      "● Tilgangslogger (IP-adresse, nettlesertype, besøkte sider, henvisende URL, enhetsinformasjon): samles inn anonymt via Google Analytics.",
+      "● Kontakt-/bestillingsskjemaer: navn, e-postadresse og innholdet du sender inn.",
+      "● Kjøp i butikken: mottakerens navn, adresse, e-postadresse og bestillingsdetaljer. Betalingsinformasjon behandles av Stripe og lagres aldri på serverne våre.",
+      "● Cookies og lokal lagring: brukes til å lagre språkinnstillinger, innholdet i handlevognen og status for cookiesamtykke.",
+    ]},
+    { id: "s2", title: "2. Hvordan vi bruker informasjonen din", body: [
+      "Innsamlet informasjon brukes kun til å:",
+      "● Levere, vedlikeholde og forbedre tjenestene",
+      "● Svare på henvendelser og forespørsler",
+      "● Behandle bestillinger og ordne levering",
+      "● Analysere nettstedstrafikk og forbedre innholdet",
+      "● Oppfylle juridiske forpliktelser",
+    ]},
+    { id: "s3", title: "3. Cookies", body: [
+      "Vi bruker cookies og lokal lagring til å:",
+      "● Bruke Google Analytics til tilgangsanalyse (se avsnitt 4)",
+      "● Lagre språkinnstillinger (japansk / engelsk / forenklet kinesisk / spansk / fransk / tysk / italiensk / portugisisk / nederlandsk / koreansk / arabisk / russisk / tyrkisk / polsk / svensk / dansk / finsk / norsk)",
+      "● Midlertidig lagre innholdet i handlevognen",
+      "● Håndtere banneret for cookiesamtykke",
+      'Hvis du avviser cookies i samtykkebanneret, settes det ingen analysecookies. Du kan også deaktivere cookies i nettleserinnstillingene, men noen funksjoner fungerer muligens ikke som de skal.',
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Dette nettstedet bruker Google Analytics fra Google LLC. Det samler inn data anonymt via cookies og identifiserer ikke enkeltpersoner.",
+      "Data sendes til Googles servere og håndteres i samsvar med Googles personvernerklæring.",
+      "For å melde deg av: https://tools.google.com/dlpage/gaoptout",
+      "Googles personvernerklæring: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Deling med tredjeparter", body: [
+      "Vi deler ikke personopplysningene dine, unntatt:",
+      "● Med ditt uttrykkelige samtykke",
+      "● Når det kreves i henhold til loven",
+      "● Til tjenesteleverandører som er nødvendige for driften av nettstedet (transportører, Stripe med flere).",
+      "Viktigste eksterne tjenester: Supabase (database og autentisering) / Vercel (hosting) / Stripe (betalinger) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sikkerhet", body: [
+      "Vi iverksetter passende sikkerhetstiltak for å beskytte personopplysninger.",
+      "· All kommunikasjon skjer via HTTPS (TLS-kryptering).",
+      "· Autentisering håndteres av Supabase Auth.",
+      "· Betalingsinformasjon behandles av Stripe og lagres aldri i databasen vår.",
+      "Vi kan imidlertid ikke garantere fullstendig sikkerhet på internett.",
+    ]},
+    { id: "s7", title: "7. Eksterne lenker", body: [
+      "Dette nettstedet inneholder lenker til Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub og Suzuri.",
+      "Vi er ikke ansvarlige for personvernpraksisen deres. Se personvernerklæringen for den aktuelle tjenesten.",
+    ]},
+    { id: "s8", title: "8. Barns personvern", body: [
+      "Vi samler ikke bevisst inn personopplysninger fra barn under 13 år. Hvis vi får vite at et barn under 13 år har sendt inn informasjon via skjemaene våre, sletter vi den umiddelbart.",
+    ]},
+    { id: "s9", title: "9. Rettighetene dine", body: [
+      "Du kan be om:",
+      "● Innsyn og bekreftelse",
+      "● Rettelse, supplering eller sletting",
+      "● Opphør av bruk eller sletting",
+      "Kontakt oss via kontaktskjemaet. Vi svarer etter at vi har bekreftet identiteten din.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "Ved spørsmål eller forespørsler om personopplysningene dine, bruk kontaktskjemaet på nettstedet.",
+      "Vi svarer etter at vi har bekreftet identiteten din, unntatt når loven krever noe annet.",
+    ]},
+    { id: "s11", title: "11. Endringer i denne erklæringen", body: [
+      "Denne erklæringen kan endres etter behov. Vesentlige endringer kunngjøres på denne siden.",
+      "Den gjeldende versjonen er alltid tilgjengelig på denne siden.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1380,17 +1458,19 @@ function PrivacyContent() {
                                   ? "da"
                                   : pathname === "/fi" || pathname.startsWith("/fi/")
                                     ? "fi"
-                                    : "ja";
-  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi">(
-    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" ? paramLang : paramLang === "pl" ? paramLang : pathLang
+                                    : pathname === "/no" || pathname.startsWith("/no/")
+                                      ? "no"
+                                      : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no">(
+    paramLang === "en" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no" ? paramLang : paramLang === "pl" ? paramLang : pathLang
   );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh" || paramLang === "es" || paramLang === "fr" || paramLang === "de" || paramLang === "it" || paramLang === "pt" || paramLang === "nl" || paramLang === "ko" || paramLang === "ar" || paramLang === "ru" || paramLang === "tr" || paramLang === "pl" || paramLang === "sv" || paramLang === "da" || paramLang === "fi" || paramLang === "no") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi") => {
+  const switchLang = (next: "ja" | "en" | "zh" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "ko" | "ar" | "ru" | "tr" | "pl" | "sv" | "da" | "fi" | "no") => {
     setLang(next);
     router.replace(
       next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
@@ -1398,7 +1478,7 @@ function PrivacyContent() {
     );
   };
 
-  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : lang === "es" ? es : lang === "fr" ? fr : lang === "de" ? de : lang === "it" ? it : lang === "pt" ? pt : lang === "nl" ? nl : lang === "ko" ? ko : lang === "ar" ? ar : lang === "ru" ? ru : lang === "no" ? no : lang === "fi" ? fi : lang === "da" ? da : lang === "sv" ? sv : lang === "pl" ? pl : lang === "tr" ? tr : en;
   const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
@@ -1411,7 +1491,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tight rtl:tracking-normaler leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi">
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / 한국어 / العربية / Русский / Türkçe / Polski / Svenska / Dansk / Suomi / Norsk">
           {([
             { value: "ja", label: "JA" },
             { value: "en", label: "EN" },
@@ -1430,6 +1510,7 @@ function PrivacyContent() {
             { value: "sv", label: "SV" },
             { value: "da", label: "DA" },
             { value: "fi", label: "FI" },
+            { value: "no", label: "NO" },
           ] as const).map((option) => (
             <button
               key={option.value}
