@@ -2,9 +2,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function SiteHeader() {
-  const { language, setLanguage, t, localize} = useLanguage();
+  const { language, t, localize} = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function SiteHeader() {
     { href: localize("/portfolio"),   label: t("navPortfolio") },
     { href: localize("/calendar"),    label: t("navCalendar") },
     { href: localize("/f1-database"), label: "F1 DB" },
-    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : "Shop" },
+    { href: localize("/shop"),        label: language === "ja" ? "ショップ" : language === "zh" ? "商店" : "Shop" },
     { href: localize("/#profile"),    label: t("navProfile") },
     { href: localize("/#request"),    label: t("navRequest") },
     { href: localize("/#contact"),    label: t("navContact") },
@@ -36,13 +37,7 @@ export function SiteHeader() {
 
         {/* Right: lang toggle + hamburger */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-            className="text-xs font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
-          >
-            {language === "ja" ? "EN" : "JA"}
-          </button>
+          <LanguageSwitcher />
           <button
             type="button"
             className="flex flex-col justify-center items-center w-10 h-10 gap-[5px]"

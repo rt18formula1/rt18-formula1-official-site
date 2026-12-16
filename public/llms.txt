@@ -61,4 +61,32 @@ F1 fan art and illustrations, the latest Formula 1 news, the race calendar, and 
 ### How can I get in touch?
 Please contact contact@meteora-cs.com.
 
+## 简体中文
+
+> rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。本站提供日语（默认）、英语（/en）与简体中文（/zh）版本。新闻文章原文为日语，中文版暂以日语原文显示。
+
+- 站点名称: rt18_formula1
+- 中文版 URL: https://rt18-formula1.meteora-cs.com/zh
+- 联系方式: contact@meteora-cs.com
+
+### 主要页面（简体中文）
+
+- [首页](https://rt18-formula1.meteora-cs.com/zh): 最新插画、新闻与日程
+- [新闻](https://rt18-formula1.meteora-cs.com/zh/news): Formula 1 最新新闻、比赛与排位赛结果
+- [日历](https://rt18-formula1.meteora-cs.com/zh/calendar): F1 赛事日程，含练习赛、排位赛与正赛时间
+- [作品集](https://rt18-formula1.meteora-cs.com/zh/portfolio): F1 同人插画作品
+- [F1数据库](https://rt18-formula1.meteora-cs.com/zh/f1-database): Formula 1 数据、赛程、结果、车手与车队
+- [商店](https://rt18-formula1.meteora-cs.com/zh/shop): 数字内容、周边商品与插画约稿
+
+### 常见问题（简体中文）
+
+### rt18_formula1 是什么？
+rt18_formula1 是创作 Formula 1 同人插画、发布 F1 新闻与赛事日历的活动名，本站是其官方网站。
+
+### 在本站可以看到什么？
+可以欣赏 F1 同人插画，查看最新 F1 新闻、赛事日历与 F1 数据库。
+
+### 如何联系？
+请发送邮件至 contact@meteora-cs.com。
+
 Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml

@@ -6,7 +6,7 @@ interface SitemapPage {
   priority: string;
   changefreq: string;
   lastmod?: string;
-  /** Japanese path when this page has ja/en alternates. */
+  /** Japanese path when this page has ja/en/zh-CN alternates. */
   alternateBase?: string;
 }
 
@@ -21,13 +21,18 @@ function englishPath(path: string): string {
   return path === '/' ? '/en' : `/en${path}`;
 }
 
-/** Expand ja pages that have an English version into ja + en entries with hreflang alternates. */
-function withEnglishAlternates(pages: SitemapPage[]): SitemapPage[] {
+function chinesePath(path: string): string {
+  return path === '/' ? '/zh' : `/zh${path}`;
+}
+
+/** Expand ja pages that have localized versions into ja + en + zh entries with hreflang alternates. */
+function withLocalizedAlternates(pages: SitemapPage[]): SitemapPage[] {
   return pages.flatMap((page) =>
     page.alternateBase
       ? [
           page,
           { ...page, url: englishPath(page.alternateBase) },
+          { ...page, url: chinesePath(page.alternateBase) },
         ]
       : [page]
   );
@@ -99,8 +104,8 @@ export async function GET() {
       })),
     ];
 
-    // 全ページを結合し、英語版のあるページは /en エントリも追加
-    const allPages = withEnglishAlternates([...staticPages, ...dynamicPages]);
+    // 全ページを結合し、ローカライズ版のあるページは /en・/zh エントリも追加
+    const allPages = withLocalizedAlternates([...staticPages, ...dynamicPages]);
     const now = new Date().toISOString();
 
     // XMLサイトマップを生成（hreflang alternate 付き、lastmod は Z 付き ISO 形式）
@@ -112,6 +117,7 @@ ${allPages
       ? `
     <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>
@@ -136,7 +142,7 @@ ${allPages
 
     // エラー時は最小限のサイトマップを返す
     const now = new Date().toISOString();
-    const fallbackPages = withEnglishAlternates([
+    const fallbackPages = withLocalizedAlternates([
       { url: '/', priority: '1.0', changefreq: 'daily', alternateBase: '/' },
       { url: '/news', priority: '0.8', changefreq: 'daily', alternateBase: '/news' },
       { url: '/portfolio', priority: '0.8', changefreq: 'weekly', alternateBase: '/portfolio' },
@@ -149,6 +155,7 @@ ${fallbackPages
       ? `
     <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${page.alternateBase}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${englishPath(page.alternateBase)}"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${chinesePath(page.alternateBase)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.alternateBase}"/>`
       : '';
     return `  <url>

@@ -1,4 +1,25 @@
-export type Language = "ja" | "en";
+export type Language = "ja" | "en" | "zh";
+
+/** URL prefix per language (Japanese is the default, unprefixed). */
+export const LANGUAGE_PREFIX: Record<Language, string> = {
+  ja: "",
+  en: "/en",
+  zh: "/zh",
+};
+
+/** BCP 47 tag used for <html lang>, hreflang and Intl locales. */
+export const LANGUAGE_TAG: Record<Language, string> = {
+  ja: "ja",
+  en: "en",
+  zh: "zh-CN",
+};
+
+/** Open Graph locale per language. */
+export const LANGUAGE_OG_LOCALE: Record<Language, string> = {
+  ja: "ja_JP",
+  en: "en_US",
+  zh: "zh_CN",
+};
 
 export const translations = {
   ja: {
@@ -51,12 +72,37 @@ export const translations = {
     calendarSection: "Calendar",
 
   },
+  zh: {
+    navHome: "首页",
+    navProfile: "个人简介",
+    navNews: "新闻",
+    navPortfolio: "作品集",
+    navRequest: "约稿",
+    navContact: "联系",
+    navCalendar: "日历",
+    languageToggle: "日本語",
+    admin: "Admin",
+    newsMore: "→ 查看更多",
+    portfolioMore: "→ 查看更多",
+    newsSection: "新闻",
+    portfolioSection: "作品集",
+    profileHeading: "个人简介",
+    requestHeading: "约稿",
+    requestText: "插画约稿与委托请从这里提交。",
+    requestBtn: "约稿",
+    contactHeading: "联系我们",
+    contactText: "如有疑问或咨询，请从这里与我们联系。",
+    contactBtn: "联系我们",
+    readMore: "继续阅读 →",
+    calendarSection: "日历",
+
+  },
 } as const;
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have a dedicated English version under /en. */
-const ENGLISH_EXACT_PATHS = new Set([
+/** Paths that have dedicated localized versions under /en and /zh. */
+const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/news",
   "/portfolio",
@@ -74,31 +120,61 @@ const ENGLISH_EXACT_PATHS = new Set([
   "/cookie-privacy-policy",
 ]);
 
-const ENGLISH_DYNAMIC_PATH = /^\/(news|portfolio|albums|backnumber)\/[^/]+$|^\/portfolio\/dev\/[^/]+$/;
-const ENGLISH_SHOP_PRODUCT_PATH = /^\/(shop)\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
+const LOCALIZED_DYNAMIC_PATH = /^\/(news|portfolio|albums|backnumber)\/[^/]+$|^\/portfolio\/dev\/[^/]+$/;
+const LOCALIZED_SHOP_PRODUCT_PATH = /^\/(shop)\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
 
-export function stripEnglishPrefix(pathname: string): string {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice(3);
-  return pathname;
+/** Language implied by a pathname prefix, or null for unprefixed paths. */
+export function languageFromPathname(pathname: string): Language | null {
+  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
+  if (pathname === "/zh" || pathname.startsWith("/zh/")) return "zh";
+  return null;
+}
+
+/** Strip a leading /en or /zh prefix, returning the Japanese (default) path. */
+export function stripLanguagePrefix(pathname: string): string {
+  const language = languageFromPathname(pathname);
+  if (!language) return pathname;
+  const prefix = LANGUAGE_PREFIX[language];
+  return pathname === prefix ? "/" : pathname.slice(prefix.length);
 }
 
 export function isEnglishPath(pathname: string): boolean {
-  return pathname === "/en" || pathname.startsWith("/en/");
+  return languageFromPathname(pathname) === "en";
 }
 
-export function hasEnglishVersion(pathname: string): boolean {
-  const path = stripEnglishPrefix(pathname);
+export function isChinesePath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "zh";
+}
+
+/** @deprecated Use stripLanguagePrefix. */
+export function stripEnglishPrefix(pathname: string): string {
+  return stripLanguagePrefix(pathname);
+}
+
+export function hasLocalizedVersion(pathname: string): boolean {
+  const path = stripLanguagePrefix(pathname);
   return (
-    ENGLISH_EXACT_PATHS.has(path) ||
-    ENGLISH_DYNAMIC_PATH.test(path) ||
-    ENGLISH_SHOP_PRODUCT_PATH.test(path)
+    LOCALIZED_EXACT_PATHS.has(path) ||
+    LOCALIZED_DYNAMIC_PATH.test(path) ||
+    LOCALIZED_SHOP_PRODUCT_PATH.test(path)
   );
+}
+
+/** @deprecated Use hasLocalizedVersion. */
+export function hasEnglishVersion(pathname: string): boolean {
+  return hasLocalizedVersion(pathname);
+}
+
+/** Path of a Japanese (default) path in the given language. */
+export function pathInLanguage(basePath: string, language: Language): string {
+  const prefix = LANGUAGE_PREFIX[language];
+  if (!prefix) return basePath;
+  return basePath === "/" ? prefix : `${prefix}${basePath}`;
 }
 
 /**
  * Localize an internal href for the given language.
- * Hrefs without an English version, external URLs, mailto: and pure
+ * Hrefs without a localized version, external URLs, mailto: and pure
  * fragment links are returned unchanged.
  */
 export function localizedPath(href: string, language: Language): string {
@@ -108,15 +184,14 @@ export function localizedPath(href: string, language: Language): string {
   if (!match) return href;
   const path = match[1] || "/";
   const suffix = match[2] ?? "";
-  if (isEnglishPath(path)) return href;
-  if (!hasEnglishVersion(path)) return href;
-  return (path === "/" ? "/en" : `/en${path}`) + suffix;
+  if (languageFromPathname(path)) return href;
+  if (!hasLocalizedVersion(path)) return href;
+  return pathInLanguage(path, language) + suffix;
 }
 
 /** Counterpart URL of the current pathname in the target language, if any. */
 export function counterpartPath(pathname: string, target: Language): string | null {
-  const base = stripEnglishPrefix(pathname);
-  if (!hasEnglishVersion(base)) return null;
-  if (target === "ja") return base;
-  return base === "/" ? "/en" : `/en${base}`;
+  const base = stripLanguagePrefix(pathname);
+  if (!hasLocalizedVersion(base)) return null;
+  return pathInLanguage(base, target);
 }

@@ -90,7 +90,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || (language === "ja" ? "データを取得できません" : "Failed to fetch"));
+        setError(data.error || (language === "ja" ? "データを取得できません" : language === "zh" ? "无法获取数据" : "Failed to fetch"));
         return;
       }
       const result: SnsTemplateResult = {
@@ -214,12 +214,12 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
       <div className="mb-6">
         <h2 className="text-xl font-bold text-gray-900">
           {language === "ja"
-            ? "rt18_formula1 インスタ投稿定型文出力"
+            ? "rt18_formula1 インスタ投稿定型文出力" : language === "zh" ? "rt18_formula1 Instagram 帖文模板生成"
             : "rt18_formula1 Instagram Post Templates"}
         </h2>
         <p className="text-sm text-gray-500 mt-1">
           {language === "ja"
-            ? "スケジュール: F1 Calendar → OpenRouter。結果: スプリント系=OpenF1、予選・レース=Jolpica→OpenF1、失敗時=OpenRouter無料API。"
+            ? "スケジュール: F1 Calendar → OpenRouter。結果: スプリント系=OpenF1、予選・レース=Jolpica→OpenF1、失敗時=OpenRouter無料API。" : language === "zh" ? "赛程：F1 Calendar → OpenRouter。结果：冲刺赛相关＝OpenF1，排位赛／正赛＝Jolpica→OpenF1，失败时使用 OpenRouter 免费 API。"
             : "Schedule: F1 Calendar → OpenRouter. Results: Sprint=OpenF1, Qualifying/Race=Jolpica→OpenF1, fallback=OpenRouter free."}
         </p>
       </div>
@@ -255,7 +255,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                   {getRaceLabel(race)}
                   {cancelled && (
                     <span className="ml-2 text-sm no-underline">
-                      {language === "ja" ? "中止" : "Cancelled"}
+                      {language === "ja" ? "中止" : language === "zh" ? "已取消" : "Cancelled"}
                     </span>
                   )}
                 </span>
@@ -277,7 +277,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     const enabled = isOptionEnabled(race, option.type);
                     const cached = getCached(race.round, option.type);
                     const isLoading = loadingType === `${race.round}-${option.type}`;
-                    const label = language === "ja" ? option.labelJa : option.labelEn;
+                    const label = language === "ja" ? option.labelJa : language === "zh" ? option.labelZh : option.labelEn;
 
                     return (
                       <button
@@ -295,7 +295,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                           <span className={enabled ? "" : "opacity-50"}>{label}</span>
                           {cached && (
                             <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">
-                              {language === "ja" ? "取得済" : "Ready"}
+                              {language === "ja" ? "取得済" : language === "zh" ? "已获取" : "Ready"}
                             </span>
                           )}
                         </span>
@@ -340,7 +340,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
               <span className="text-sm font-medium text-gray-700">
-                {language === "ja" ? "出力結果" : "Output"}
+                {language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : "Output"}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -351,7 +351,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
                   </svg>
-                  {language === "ja" ? "テキストコピー" : "Copy"}
+                  {language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : "Copy"}
                 </button>
                 <button
                   onClick={saveJpeg}
@@ -362,7 +362,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  {language === "ja" ? "JPEG保存" : "Save JPEG"}
+                  {language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : "Save JPEG"}
                 </button>
                 <button
                   onClick={() => setModalResult(null)}

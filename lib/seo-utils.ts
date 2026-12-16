@@ -7,7 +7,7 @@ export function generateImageAlt(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' = 'ja'
+  language: 'ja' | 'en' | 'zh' = 'ja'
 ): string {
   if (!title) {
     // タイトルがない場合はデフォルトaltを返す
@@ -40,7 +40,17 @@ export function generateImageAlt(
 }
 
 // デフォルトalt属性
-function getDefaultAlt(type: string, language: 'ja' | 'en' = 'ja'): string {
+function getDefaultAlt(type: string, language: 'ja' | 'en' | 'zh' = 'ja'): string {
+  if (language === 'zh') {
+    const defaultsZh = {
+      news: 'F1新闻文章 - rt18_formula1',
+      portfolio: 'F1同人插画 - rt18_formula1',
+      album: 'F1相册画廊 - rt18_formula1',
+      profile: 'rt18_formula1 个人简介',
+      sns: 'SNS链接 - rt18_formula1'
+    };
+    return defaultsZh[type as keyof typeof defaultsZh] || 'rt18_formula1';
+  }
   if (language === 'en') {
     const defaultsEn = {
       news: 'F1 news article - rt18_formula1',
@@ -62,7 +72,17 @@ function getDefaultAlt(type: string, language: 'ja' | 'en' = 'ja'): string {
 }
 
 // コンテキスト接頭辞
-function getContextPrefix(type: string, language: 'ja' | 'en' = 'ja'): string {
+function getContextPrefix(type: string, language: 'ja' | 'en' | 'zh' = 'ja'): string {
+  if (language === 'zh') {
+    const prefixesZh = {
+      news: 'F1新闻：',
+      portfolio: 'F1同人插画：',
+      album: 'F1相册：',
+      profile: '',
+      sns: ''
+    };
+    return prefixesZh[type as keyof typeof prefixesZh] || '';
+  }
   if (language === 'en') {
     const prefixesEn = {
       news: 'F1 News: ',
@@ -84,7 +104,17 @@ function getContextPrefix(type: string, language: 'ja' | 'en' = 'ja'): string {
 }
 
 // コンテキスト接尾辞
-function getContextSuffix(type: string, language: 'ja' | 'en' = 'ja'): string {
+function getContextSuffix(type: string, language: 'ja' | 'en' | 'zh' = 'ja'): string {
+  if (language === 'zh') {
+    const suffixesZh = {
+      news: ' - Formula 1最新新闻',
+      portfolio: ' - Formula 1插画作品',
+      album: ' - Formula 1画廊',
+      profile: ' - rt18_formula1',
+      sns: ' - rt18_formula1'
+    };
+    return suffixesZh[type as keyof typeof suffixesZh] || '';
+  }
   if (language === 'en') {
     const suffixesEn = {
       news: ' - Latest Formula 1 News',
@@ -129,7 +159,7 @@ export function generateImageProps(
   title: string | null | undefined,
   type: 'news' | 'portfolio' | 'album' | 'profile' | 'sns' = 'news',
   additionalContext?: string,
-  language: 'ja' | 'en' = 'ja'
+  language: 'ja' | 'en' | 'zh' = 'ja'
 ) {
   const alt = generateImageAlt(title, type, additionalContext, language);
   

@@ -162,40 +162,142 @@ const en = {
   ],
 };
 
+const zh = {
+  lang: "zh" as const,
+  title: "隐私政策 / Cookie 政策",
+  updated: "最后更新：2026年7月17日",
+  intro: "rt18_formula1（以下简称“本站”）尊重用户隐私，致力于妥善处理个人信息。本政策说明本站收集、使用与管理信息的方式。",
+  tocTitle: "目录",
+  switchLabel: "中文",
+  backHome: "← 返回首页",
+  contact: "联系我们 →",
+  sections: [
+    { id: "s1", title: "1. 收集的信息", body: [
+      "本站可能会收集以下信息：",
+      "● 访问日志（IP 地址、浏览器类型、浏览页面、来源 URL、设备信息）：通过 Google Analytics 以匿名方式收集，不包含可识别个人身份的信息。",
+      "● 咨询／委托表单：姓名、邮箱地址及表单中填写的内容。",
+      "● 使用商店时：收货人姓名、地址、邮箱地址与订单内容。支付信息（信用卡号等）由 Stripe 安全处理，不会保存在本站服务器上。",
+      "● Cookie 与本地存储：用于保存语言设置、购物车内容与 Cookie 同意状态等。",
+    ]},
+    { id: "s2", title: "2. 信息的使用目的", body: [
+      "收集的信息仅用于以下目的：",
+      "● 提供、改进与个性化服务",
+      "● 回复咨询与委托",
+      "● 处理商品订单与安排配送",
+      "● 分析网站访问情况并改进内容",
+      "● 履行法律法规规定的义务",
+    ]},
+    { id: "s3", title: "3. 关于 Cookie", body: [
+      "本站出于以下目的使用 Cookie 与本地存储：",
+      "● 通过 Google Analytics 进行访问分析（详见第 4 条）",
+      "● 保存语言设置（日语／英语／简体中文）",
+      "● 临时保存购物车信息",
+      "● 管理 Cookie 同意横幅的显示",
+      "如在首次访问时出现的 Cookie 同意横幅中选择“拒绝”，将不会设置分析类 Cookie。您也可以在浏览器设置中禁用 Cookie，但部分功能可能无法正常使用。",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "本站使用 Google LLC 提供的 Google Analytics。Google Analytics 使用 Cookie 收集访问数据，但不会收集可识别个人身份的信息。",
+      "收集的数据将发送至 Google 服务器并保存，按照 Google 的隐私政策处理。",
+      "如需拒绝数据收集，请使用 Google Analytics 停用浏览器插件（https://tools.google.com/dlpage/gaoptout）。",
+      "Google 隐私政策：https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. 向第三方提供信息", body: [
+      "除以下情形外，本站不会向第三方提供用户的个人信息：",
+      "● 已取得用户本人同意时",
+      "● 法律法规要求披露时",
+      "● 向提供服务所必需的业务受托方（配送公司、Stripe 等支付服务）提供。这些企业不得将本站的个人信息用于约定目的之外。",
+      "本站目前使用的主要第三方服务：",
+      "  ・Supabase（数据库与认证）／Vercel（托管）／Stripe（支付）／Google Analytics／Google Forms",
+    ]},
+    { id: "s6", title: "6. 安全措施", body: [
+      "本站采取适当的技术与组织安全措施，防止个人信息被未经授权访问、丢失、破坏、篡改或泄漏。",
+      "・所有通信均通过 HTTPS（TLS 加密）保护。",
+      "・认证功能由 Supabase Auth 管理。",
+      "・支付信息由 Stripe 处理，绝不会保存在本站数据库中。",
+      "但我们无法保证通过互联网传输信息的绝对安全。",
+    ]},
+    { id: "s7", title: "7. 外部链接", body: [
+      "本站包含指向 Instagram、X（Twitter）、YouTube、TikTok、Tumblr、Bluesky、note、Threads、LINE、GitHub、Suzuri 等外部服务的链接。",
+      "本站不对这些服务处理个人信息的方式负责，请查阅各服务的隐私政策。",
+    ]},
+    { id: "s8", title: "8. 未成年人隐私", body: [
+      "本站不会有意收集 13 岁以下儿童的个人信息。如发现 13 岁以下儿童通过咨询表单提交了个人信息，将在确认后立即删除。",
+    ]},
+    { id: "s9", title: "9. 用户权利", body: [
+      "对于提供给本站的个人信息，您可行使以下权利：",
+      "● 请求披露与确认",
+      "● 请求更正、补充或删除",
+      "● 请求停止使用或清除",
+      "请通过站内咨询表单与我们联系。我们将在核实本人身份后，在法律法规范围内处理。",
+    ]},
+    { id: "s10", title: "10. 联系我们", body: [
+      "有关本政策的问题，或个人信息的披露、更正、删除请求，请通过站内咨询表单联系我们。",
+      "除法律法规规定的义务外，我们将在核实本人身份后处理。",
+    ]},
+    { id: "s11", title: "11. 政策变更", body: [
+      "本政策可能会根据需要修订。如有重要变更，将在本页面公布。",
+      "最新版隐私政策始终发布于本页面。",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname() ?? "/";
   const paramLang = searchParams.get("lang");
-  const pathLang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ja";
-  const [lang, setLang] = useState<"ja" | "en">(paramLang === "en" || pathLang === "en" ? "en" : "ja");
+  const pathLang =
+    pathname === "/en" || pathname.startsWith("/en/")
+      ? "en"
+      : pathname === "/zh" || pathname.startsWith("/zh/")
+        ? "zh"
+        : "ja";
+  const [lang, setLang] = useState<"ja" | "en" | "zh">(
+    paramLang === "en" || paramLang === "zh" ? paramLang : pathLang
+  );
 
   useEffect(() => {
-    if (paramLang === "en" || paramLang === "ja") setLang(paramLang);
+    if (paramLang === "en" || paramLang === "ja" || paramLang === "zh") setLang(paramLang);
     else setLang(pathLang);
   }, [paramLang, pathLang]);
 
-  const switchLang = () => {
-    const next = lang === "ja" ? "en" : "ja";
+  const switchLang = (next: "ja" | "en" | "zh") => {
     setLang(next);
-    router.replace(next === "en" ? "/en/cookie-privacy-policy" : "/cookie-privacy-policy", { scroll: false });
+    router.replace(
+      next === "ja" ? "/cookie-privacy-policy" : `/${next}/cookie-privacy-policy`,
+      { scroll: false }
+    );
   };
 
-  const c = lang === "ja" ? ja : en;
+  const c = lang === "ja" ? ja : lang === "zh" ? zh : en;
+  const homeHref = lang === "ja" ? "/" : `/${lang}`;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">
       <div className="flex items-start justify-between mb-8">
         <div className="flex-1 min-w-0 pr-4">
-          <Link href={lang === "en" ? "/en" : "/"} className="text-xs font-bold text-gray-400 hover:text-black transition-colors mb-3 inline-block">
+          <Link href={homeHref} className="text-xs font-bold text-gray-400 hover:text-black transition-colors mb-3 inline-block">
             ← Home
           </Link>
           <h1 className="text-2xl md:text-4xl font-black tracking-tighter leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <button onClick={switchLang} className="shrink-0 text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1.5 hover:bg-black hover:text-white hover:border-black transition-all mt-1">
-          {c.switchLabel}
-        </button>
+        <div className="shrink-0 inline-flex items-center border border-black/20 rounded-full p-0.5 mt-1" role="group" aria-label="Language / 言語 / 语言">
+          {([
+            { value: "ja", label: "JA" },
+            { value: "en", label: "EN" },
+            { value: "zh", label: "中文" },
+          ] as const).map((option) => (
+            <button
+              key={option.value}
+              onClick={() => switchLang(option.value)}
+              aria-pressed={lang === option.value}
+              className={`text-[10px] font-black uppercase tracking-widest rounded-full px-2.5 py-1 transition-all ${lang === option.value ? "bg-black text-white" : "text-gray-500 hover:text-black"}`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
       <p className="text-sm text-gray-600 leading-relaxed mb-10 p-5 bg-gray-50 rounded-2xl border border-black/5 font-medium">{c.intro}</p>
       <div className="mb-12 p-5 bg-black text-white rounded-2xl">
@@ -219,8 +321,8 @@ function PrivacyContent() {
         ))}
       </div>
       <div className="mt-16 pt-8 border-t border-black/10 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <Link href={lang === "en" ? "/en" : "/"} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.backHome}</Link>
-        <Link href={lang === "en" ? "/en/shop/inquiry" : "/shop/inquiry"} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.contact}</Link>
+        <Link href={homeHref} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.backHome}</Link>
+        <Link href={lang === "ja" ? "/shop/inquiry" : `/${lang}/shop/inquiry`} className="text-sm font-bold text-gray-400 hover:text-black transition-colors">{c.contact}</Link>
       </div>
     </div>
   );

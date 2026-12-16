@@ -27,9 +27,9 @@ export default function NewsDetailClient({
         <SiteHeader />
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">{language === "ja" ? "ニュースが見つかりません" : "News not found"}</h1>
+            <h1 className="text-2xl font-bold mb-4">{language === "ja" ? "ニュースが見つかりません" : language === "zh" ? "未找到该新闻" : "News not found"}</h1>
             <Link href={localize("/news")} className="underline">
-              {language === "ja" ? "ニュース一覧に戻る" : "Back to News"}
+              {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : "Back to News"}
             </Link>
           </div>
         </div>
@@ -38,8 +38,8 @@ export default function NewsDetailClient({
     );
   }
 
-  const title = language === "ja" ? newsItem.title_ja || newsItem.title_en : newsItem.title_en;
-  const body = (language === "ja" ? newsItem.body_ja || newsItem.body_en : newsItem.body_en) || "";
+  const title = language !== "en" ? newsItem.title_ja || newsItem.title_en : newsItem.title_en;
+  const body = (language !== "en" ? newsItem.body_ja || newsItem.body_en : newsItem.body_en) || "";
 
   // Helper to render body with embedded cards
   const renderBody = (text: string) => {
@@ -65,7 +65,7 @@ export default function NewsDetailClient({
                 </div>
                 <div className="p-4">
                   <h4 className="font-bold text-sm">{item.title_en}</h4>
-                  <p className="text-xs text-blue-500 mt-2 font-bold">{language === "ja" ? "作品を見る →" : "View Artwork →"}</p>
+                  <p className="text-xs text-blue-500 mt-2 font-bold">{language === "ja" ? "作品を見る →" : language === "zh" ? "查看作品 →" : "View Artwork →"}</p>
                 </div>
               </Link>
             </div>
@@ -83,9 +83,9 @@ export default function NewsDetailClient({
         <article className="max-w-3xl mx-auto px-4 py-6 md:py-12">
           <header className="mb-12 border-b border-black/10 pb-8">
             <Link href={localize("/news")} className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
-              <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === "ja" ? "ニュース一覧に戻る" : "Back to News"}
+              <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === "ja" ? "ニュース一覧に戻る" : language === "zh" ? "返回新闻列表" : "Back to News"}
             </Link>
-            <p className="text-sm font-bold text-gray-400 mb-4">{new Date(newsItem.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+            <p className="text-sm font-bold text-gray-400 mb-4">{new Date(newsItem.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
             <h1 className="text-2xl md:text-5xl font-black mb-6 md:mb-8 tracking-tighter leading-tight">{title}</h1>
             {newsItem.image_url && (
               <div className="aspect-video relative rounded-2xl md:rounded-3xl overflow-hidden bg-black/5 border border-black/10 shadow-xl">
@@ -104,6 +104,11 @@ export default function NewsDetailClient({
               Note: News articles are originally published in Japanese. An English version is shown where available; some articles may remain in Japanese.
             </p>
           )}
+          {language === "zh" && (
+            <p className="mb-8 rounded-2xl border border-black/10 bg-gray-50 px-5 py-4 text-sm font-medium text-gray-600">
+              注：新闻文章原文为日语，中文版暂以日语原文显示。
+            </p>
+          )}
           <div className="prose prose-xl max-w-none text-black leading-relaxed font-medium mb-12">
             {renderBody(body)}
           </div>
@@ -117,8 +122,8 @@ export default function NewsDetailClient({
               <Link href={localize(`/news/${prev.id}`)} className="group flex-1 flex items-center gap-4 text-left w-full">
                 <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">←</div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "前の記事" : "Previous Story"}</p>
-                  <p className="font-bold line-clamp-1">{language === "ja" ? prev.title_ja || prev.title_en : prev.title_en}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "前の記事" : language === "zh" ? "上一篇" : "Previous Story"}</p>
+                  <p className="font-bold line-clamp-1">{language !== "en" ? prev.title_ja || prev.title_en : prev.title_en}</p>
                 </div>
               </Link>
             ) : <div className="flex-1" />}
@@ -126,8 +131,8 @@ export default function NewsDetailClient({
             {next ? (
               <Link href={localize(`/news/${next.id}`)} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "次の記事" : "Next Story"}</p>
-                  <p className="font-bold line-clamp-1">{language === "ja" ? next.title_ja || next.title_en : next.title_en}</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{language === "ja" ? "次の記事" : language === "zh" ? "下一篇" : "Next Story"}</p>
+                  <p className="font-bold line-clamp-1">{language !== "en" ? next.title_ja || next.title_en : next.title_en}</p>
                 </div>
                 <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">→</div>
               </Link>

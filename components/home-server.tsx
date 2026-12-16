@@ -22,11 +22,13 @@ export async function HomeWithLanguage({ language }: { language: Language }) {
     description:
       language === "en"
         ? "rt18_formula1 shares Formula 1 fan art and illustrations, the latest F1 news, and the race calendar."
-        : "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
+        : language === "zh"
+          ? "rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。"
+          : "rt18_formula1は、F1のファンアート・イラストと、最新のF1ニュースやレースカレンダーを発信するサイトです。",
     url:
       (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rt18-formula1.meteora-cs.com") +
-      (language === "en" ? "/en" : ""),
-    inLanguage: language === "en" ? "en" : "ja",
+      (language === "ja" ? "" : `/${language}`),
+    inLanguage: language === "zh" ? "zh-CN" : language,
     author: {
       "@type": "Person",
       name: "rt18_formula1",

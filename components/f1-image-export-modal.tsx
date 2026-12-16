@@ -151,14 +151,14 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
       >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
-            <h3 className="font-semibold text-gray-900 text-[15px]">{language === "ja" ? "出力結果" : "Output"}</h3>
+            <h3 className="font-semibold text-gray-900 text-[15px]">{language === "ja" ? "出力結果" : language === "zh" ? "输出结果" : "Output"}</h3>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-medium hover:bg-gray-200 transition-colors"
               >
                 <span>{copied ? "✓" : "□"}</span>
-                <span>{copied ? (language === "ja" ? "コピー済み" : "Copied") : language === "ja" ? "テキストコピー" : "Copy text"}</span>
+                <span>{copied ? (language === "ja" ? "コピー済み" : language === "zh" ? "已复制" : "Copied") : language === "ja" ? "テキストコピー" : language === "zh" ? "复制文本" : "Copy text"}</span>
               </button>
               <button
                 onClick={handleExportJpeg}
@@ -166,7 +166,7 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition-colors disabled:opacity-50"
               >
                 <span>↓</span>
-                <span>{exporting ? (language === "ja" ? "生成中..." : "Generating...") : language === "ja" ? "JPEG保存" : "Save JPEG"}</span>
+                <span>{exporting ? (language === "ja" ? "生成中..." : language === "zh" ? "生成中..." : "Generating...") : language === "ja" ? "JPEG保存" : language === "zh" ? "保存 JPEG" : "Save JPEG"}</span>
               </button>
               <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
                 <span className="text-gray-500">×</span>

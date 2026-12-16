@@ -8,7 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "@/components/shop/cart-context";
 import { CookieBanner } from "@/components/cookie-banner";
 import { DomainMovedBanner } from "@/components/domain-moved-banner";
-import { isEnglishPath, stripEnglishPrefix, hasEnglishVersion } from "@/lib/i18n";
+import { LANGUAGE_TAG, hasLocalizedVersion, languageFromPathname, pathInLanguage, stripLanguagePrefix } from "@/lib/i18n";
 
 const SITE_COPY = {
   ja: {
@@ -27,6 +27,14 @@ const SITE_COPY = {
       "F1 fan art and illustrations, the latest Formula 1 news, and the race calendar from rt18_formula1.",
     locale: "en_US",
   },
+  zh: {
+    title: "rt18_formula1｜F1同人插画与最新新闻",
+    description:
+      "rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。",
+    twitterDescription:
+      "rt18_formula1 的 F1 同人插画、最新 Formula 1 新闻与赛事日历。",
+    locale: "zh_CN",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -36,16 +44,17 @@ async function currentPathname(): Promise<string> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = await currentPathname();
-  const language = isEnglishPath(pathname) ? "en" : "ja";
+  const language = languageFromPathname(pathname) ?? "ja";
   const copy = SITE_COPY[language];
-  const basePath = stripEnglishPrefix(pathname);
+  const basePath = stripLanguagePrefix(pathname);
   const canonical = pathname;
-  const alternates: Metadata["alternates"] = hasEnglishVersion(basePath)
+  const alternates: Metadata["alternates"] = hasLocalizedVersion(basePath)
     ? {
         canonical,
         languages: {
           ja: basePath,
-          en: basePath === "/" ? "/en" : `/en${basePath}`,
+          en: pathInLanguage(basePath, "en"),
+          "zh-CN": pathInLanguage(basePath, "zh"),
           "x-default": basePath,
         },
       }
@@ -70,6 +79,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "F1 artwork",
       "racing illustrations",
       "rt18_formula1",
+      "F1插画",
+      "F1同人图",
+      "F1新闻",
     ],
     openGraph: {
       title: copy.title,
@@ -77,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: "rt18_formula1",
       locale: copy.locale,
-      alternateLocale: [language === "en" ? "ja_JP" : "en_US"],
+      alternateLocale: ["ja_JP", "en_US", "zh_CN"].filter((l) => l !== copy.locale),
       type: "website",
       images: ["/favicon.png"],
     },
@@ -116,7 +128,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = await currentPathname();
-  const lang = isEnglishPath(pathname) ? "en" : "ja";
+  const lang = LANGUAGE_TAG[languageFromPathname(pathname) ?? "ja"];
   return (
     <html lang={lang} className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-black">

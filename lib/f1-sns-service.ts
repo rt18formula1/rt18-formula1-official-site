@@ -48,16 +48,17 @@ export const CANCELLED_ROUNDS: Record<number, number[]> = {
 export const TEMPLATE_OPTIONS: Array<{
   type: SnsTemplateType;
   labelJa: string;
+  labelZh: string;
   labelEn: string;
   sessionLabel: string;
   sprintOnly?: boolean;
   nonSprintOnly?: boolean;
 }> = [
-  { type: "schedule", labelJa: "#インスタ定型文スケジュール", labelEn: "#Instagram Schedule", sessionLabel: "SCHEDULE" },
-  { type: "sprint-qualifying", labelJa: "#インスタ定型文スプリント予選", labelEn: "#Instagram Sprint Qualifying", sessionLabel: "SPRINT QUALIFYING", sprintOnly: true },
-  { type: "sprint", labelJa: "#インスタ定型文スプリント", labelEn: "#Instagram Sprint", sessionLabel: "SPRINT", sprintOnly: true },
-  { type: "qualifying", labelJa: "#インスタ定型文予選", labelEn: "#Instagram Qualifying", sessionLabel: "QUALIFYING" },
-  { type: "race", labelJa: "#インスタ定型文レース", labelEn: "#Instagram Race", sessionLabel: "RACE" },
+  { type: "schedule", labelJa: "#インスタ定型文スケジュール", labelEn: "#Instagram Schedule", labelZh: "#Instagram赛程", sessionLabel: "SCHEDULE" },
+  { type: "sprint-qualifying", labelJa: "#インスタ定型文スプリント予選", labelEn: "#Instagram Sprint Qualifying", labelZh: "#Instagram冲刺排位赛", sessionLabel: "SPRINT QUALIFYING", sprintOnly: true },
+  { type: "sprint", labelJa: "#インスタ定型文スプリント", labelEn: "#Instagram Sprint", labelZh: "#Instagram冲刺赛", sessionLabel: "SPRINT", sprintOnly: true },
+  { type: "qualifying", labelJa: "#インスタ定型文予選", labelEn: "#Instagram Qualifying", labelZh: "#Instagram排位赛", sessionLabel: "QUALIFYING" },
+  { type: "race", labelJa: "#インスタ定型文レース", labelEn: "#Instagram Race", labelZh: "#Instagram正赛", sessionLabel: "RACE" },
 ];
 
 const JOLPICA_RESULT_TYPES: SnsTemplateType[] = ["qualifying", "race", "sprint-qualifying", "sprint"];

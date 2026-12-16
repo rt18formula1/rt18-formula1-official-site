@@ -6,12 +6,14 @@ import { DevProjectModal } from "@/components/dev-project/dev-project-modal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 interface DevProjectDetailClientProps {
   project: DeveloperProject;
 }
 
 export function DevProjectDetailClient({ project }: DevProjectDetailClientProps) {
+  const { language, localize } = useLanguage();
   const [modalOpen, setModalOpen] = useState(true);
 
   return (
@@ -20,11 +22,11 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl">
         <div className="mb-12">
           <Link
-            href="/portfolio"
+            href={localize("/portfolio")}
             className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
-            Back to Portfolio
+            {language === "zh" ? "返回作品集" : "Back to Portfolio"}
           </Link>
         </div>
 
@@ -41,13 +43,13 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <span className="bg-white px-6 py-3 rounded-full text-sm font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
-                View Details
+                {language === "zh" ? "查看详情" : "View Details"}
               </span>
             </div>
           </div>
           <div className="p-8 md:p-12">
             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gray-400 mb-3">
-              Developer Project
+              {language === "zh" ? "开发项目" : "Developer Project"}
             </p>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
               {project.projectName}

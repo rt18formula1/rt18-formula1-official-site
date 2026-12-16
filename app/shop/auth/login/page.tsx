@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { supabase } from "@/lib/supabaseClient";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -47,13 +48,33 @@ const t = {
     sending: "Sending...",
     errCredentials: "Incorrect email or password.",
   },
+  zh: {
+    back: "返回商店",
+    title: "登录",
+    sub: "登录您的账户",
+    email: "邮箱地址",
+    password: "密码",
+    forgot: "忘记密码？",
+    signIn: "登录",
+    signingIn: "登录中...",
+    noAccount: "还没有账户？",
+    createOne: "立即注册",
+    resetTitle: "重置密码",
+    resetSub: "输入邮箱，我们将发送重置链接",
+    backToLogin: "返回登录",
+    resetSent: "重置链接已发送！",
+    checkInbox: "请查收您的邮箱。",
+    send: "发送重置链接",
+    sending: "发送中...",
+    errCredentials: "邮箱地址或密码不正确。",
+  },
 };
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/shop";
-  const { language: lang, setLanguage: setLang, localize} = useLanguage();
+  const { language: lang, localize} = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -88,12 +109,7 @@ function LoginForm() {
     setResetLoading(false);
   };
 
-  const LangToggle = () => (
-    <button onClick={() => setLang(lang === "ja" ? "en" : "ja")}
-      className="text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1 hover:bg-black hover:text-white transition-all">
-      {lang === "ja" ? "English" : "日本語"}
-    </button>
-  );
+  const LangToggle = () => <LanguageSwitcher />;
 
   if (showReset) return (
     <div className="w-full max-w-md">

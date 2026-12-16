@@ -37,7 +37,7 @@ export default function NewsPageClient({
             <h1 className="text-4xl md:text-8xl font-black tracking-tighter mb-4 uppercase">News</h1>
             <div className="h-2 w-16 md:w-24 bg-black mb-4 md:mb-8" />
             <p className="text-base md:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed">
-              {language === "ja" ? "F1のセッション結果、レース分析、パドックの最新情報をお届けします。" : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
+              {language === "ja" ? "F1のセッション結果、レース分析、パドックの最新情報をお届けします。" : language === "zh" ? "为您带来 F1 各环节赛果、赛事分析与围场最新动态。" : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
             </p>
             
             {/* Tab Navigation */}
@@ -50,7 +50,7 @@ export default function NewsPageClient({
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{language === "ja" ? "最新ニュース" : "Latest News"}</span>{recentNews.length > 0 && <span className="ml-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
+                <span>{language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : "Latest News"}</span>{recentNews.length > 0 && <span className="ml-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
               </button>
               <button
                 onClick={() => setActiveTab("backnumbers")}
@@ -60,7 +60,7 @@ export default function NewsPageClient({
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{language === "ja" ? "バックナンバー" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
+                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
               </button>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function NewsPageClient({
           {activeTab === "news" && (
             <section>
               <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                {language === "ja" ? "最新ニュース" : "Latest Updates"} <div className="h-px flex-1 bg-black/5" />
+                {language === "ja" ? "最新ニュース" : language === "zh" ? "最新新闻" : "Latest Updates"} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 gap-8">
                 {recentNews.length > 0 ? (
@@ -90,20 +90,20 @@ export default function NewsPageClient({
                       </div>
                       <div className="flex flex-col justify-center">
                         <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
-                          {new Date(item.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : "en-US", { year: "numeric", month: "short", day: "numeric" })}
+                          {new Date(item.published_at).toLocaleDateString(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : "en-US", { year: "numeric", month: "short", day: "numeric" })}
                         </p>
                         <h3 className="text-xl md:text-4xl font-black mb-3 md:mb-6 group-hover:text-blue-600 transition-colors leading-tight tracking-tight">
-                          {language === "ja" ? item.title_ja || item.title_en : item.title_en}
+                          {language !== "en" ? item.title_ja || item.title_en : item.title_en}
                         </h3>
                         <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest group-hover:translate-x-2 transition-transform">
-                          {language === "ja" ? "記事を読む" : "Read Article"} <span>→</span>
+                          {language === "ja" ? "記事を読む" : language === "zh" ? "阅读文章" : "Read Article"} <span>→</span>
                         </div>
                       </div>
                     </Link>
                   ))
                 ) : (
                   <p className="text-center py-20 text-gray-400 font-bold italic">
-                    {language === "ja" ? "最新ニュースが見つかりません" : "No recent news found"}
+                    {language === "ja" ? "最新ニュースが見つかりません" : language === "zh" ? "未找到最新新闻" : "No recent news found"}
                   </p>
                 )}
               </div>
@@ -114,7 +114,7 @@ export default function NewsPageClient({
           {activeTab === "backnumbers" && (
             <section>
               <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                <span>{language === "ja" ? "バックナンバー" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
+                <span>{language === "ja" ? "バックナンバー" : language === "zh" ? "往期合集" : "Backnumbers"}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
                 {rootAlbums.map((album) => (
@@ -136,10 +136,10 @@ export default function NewsPageClient({
                     </div>
                     <div className="p-4 md:p-8">
                       <h3 className="text-lg md:text-2xl font-black mb-2 md:mb-3">
-                        {language === "ja" ? album.name_ja || album.name_en : album.name_en}
+                        {language !== "en" ? album.name_ja || album.name_en : album.name_en}
                       </h3>
                       <p className="text-sm text-gray-500 font-medium leading-relaxed line-clamp-2">
-                        {language === "ja" ? album.description_ja || album.description_en : album.description_en}
+                        {language !== "en" ? album.description_ja || album.description_en : album.description_en}
                       </p>
                     </div>
                   </Link>
@@ -147,7 +147,7 @@ export default function NewsPageClient({
               </div>
               {rootAlbums.length === 0 && (
                 <p className="text-center py-20 text-gray-400 font-bold italic">
-                  {language === "ja" ? "バックナンバーが見つかりません" : "No backnumbers found"}
+                  {language === "ja" ? "バックナンバーが見つかりません" : language === "zh" ? "未找到往期合集" : "No backnumbers found"}
                 </p>
               )}
             </section>

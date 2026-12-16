@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Language } from "@/lib/i18n";
+import { LANGUAGE_OG_LOCALE, LANGUAGE_TAG, pathInLanguage } from "@/lib/i18n";
 
 export const SITE_URL = "https://rt18-formula1.meteora-cs.com";
 
@@ -14,7 +15,7 @@ type LocalizedMetadataOptions = {
 };
 
 /**
- * Metadata with canonical + hreflang (ja / en / x-default) alternates,
+ * Metadata with canonical + hreflang (ja / en / zh-CN / x-default) alternates,
  * localized Open Graph and Twitter cards.
  */
 export function localizedMetadata({
@@ -26,8 +27,12 @@ export function localizedMetadata({
   noIndex = false,
 }: LocalizedMetadataOptions): Metadata {
   const jaPath = path;
-  const enPath = path === "/" ? "/en" : `/en${path}`;
-  const canonical = language === "en" ? enPath : jaPath;
+  const enPath = pathInLanguage(path, "en");
+  const zhPath = pathInLanguage(path, "zh");
+  const canonical = pathInLanguage(path, language);
+  const alternateLocales = (Object.keys(LANGUAGE_OG_LOCALE) as Language[])
+    .filter((l) => l !== language)
+    .map((l) => LANGUAGE_OG_LOCALE[l]);
   return {
     title,
     description,
@@ -36,6 +41,7 @@ export function localizedMetadata({
       languages: {
         ja: jaPath,
         en: enPath,
+        [LANGUAGE_TAG.zh]: zhPath,
         "x-default": jaPath,
       },
     },
@@ -44,8 +50,8 @@ export function localizedMetadata({
       description,
       url: canonical,
       siteName: "rt18_formula1",
-      locale: language === "en" ? "en_US" : "ja_JP",
-      alternateLocale: language === "en" ? ["ja_JP"] : ["en_US"],
+      locale: LANGUAGE_OG_LOCALE[language],
+      alternateLocale: alternateLocales,
       type: "website",
       images: [image],
     },

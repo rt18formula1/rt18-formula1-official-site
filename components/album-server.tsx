@@ -6,8 +6,9 @@ import { SiteFooter } from "@/components/site-footer";
 import type { Language } from "@/lib/i18n";
 
 export async function AlbumWithLanguage({ album_id, language }: { album_id: string; language: Language }) {
-  const prefix = language === "en" ? "/en" : "";
+  const prefix = language === "ja" ? "" : `/${language}`;
   const ja = language === "ja";
+  const zh = language === "zh";
 
   // First verify the album exists
   const albums = await getAlbumsByType("portfolio");
@@ -26,18 +27,18 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="mb-8">
           <Link href={`${prefix}/portfolio`} className="text-gray-500 hover:underline mb-4 inline-block">
-            {ja ? "← ポートフォリオに戻る" : "← Back to Portfolio"}
+            {ja ? "← ポートフォリオに戻る" : zh ? "← 返回作品集" : "← Back to Portfolio"}
           </Link>
           <h1 className="text-4xl font-bold mb-2">
-            {ja ? album.name_ja || album.name_en : album.name_en}
+            {(ja || zh) ? album.name_ja || album.name_en : album.name_en}
           </h1>
-          {(ja ? album.description_ja || album.description_en : album.description_en) && (
-            <p className="text-gray-600">{ja ? album.description_ja || album.description_en : album.description_en}</p>
+          {((ja || zh) ? album.description_ja || album.description_en : album.description_en) && (
+            <p className="text-gray-600">{(ja || zh) ? album.description_ja || album.description_en : album.description_en}</p>
           )}
         </div>
 
         {portfolioList.length === 0 ? (
-          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : "No works in this album."}</p>
+          <p className="text-gray-500">{ja ? "このアルバムに作品はありません。" : zh ? "该相册暂无作品。" : "No works in this album."}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {portfolioList.map((work) => (
@@ -48,13 +49,13 @@ export async function AlbumWithLanguage({ album_id, language }: { album_id: stri
               >
                 <div className="aspect-square bg-black/5 border-b border-black/10 overflow-hidden flex items-center justify-center text-5xl relative">
                   {work.image_url ? (
-                    <img src={work.image_url} alt={ja ? work.title_ja || work.title_en : work.title_en} className="w-full h-full object-cover" />
+                    <img src={work.image_url} alt={(ja || zh) ? work.title_ja || work.title_en : work.title_en} className="w-full h-full object-cover" />
                   ) : (
                     <span>🎨</span>
                   )}
                 </div>
                 <div className="p-4">
-                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{ja ? work.title_ja || work.title_en : work.title_en}</h3>
+                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{(ja || zh) ? work.title_ja || work.title_en : work.title_en}</h3>
                 </div>
               </Link>
             ))}

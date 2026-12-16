@@ -23,12 +23,12 @@ export default function HomeClient({
 
   const heroText =
     language === "ja"
-      ? "このアカウントは #rt18_formula1 が制作したF1イラストとニュースを投稿しています。フォロー・いいね・リポスト・シェアしていただけると嬉しいです。"
+      ? "このアカウントは #rt18_formula1 が制作したF1イラストとニュースを投稿しています。フォロー・いいね・リポスト・シェアしていただけると嬉しいです。" : language === "zh" ? "本账号发布 #rt18_formula1 创作的 F1 插画与新闻。欢迎关注、点赞、转发与分享！"
       : "This account posts F1 illustrations and news created by #rt18_formula1. We would be happy if you followed, liked, reposted, and shared!";
 
   const profileText =
     language === "ja"
-      ? "F1ファンアート、イラスト、最新のF1ニュースをチェックしてください。rt18_formula1は、象徴的なF1の瞬間、ドライバー、マシンを題材にした作品で、F1の世界観に浸れるビジュアルコンテンツを制作しています。"
+      ? "F1ファンアート、イラスト、最新のF1ニュースをチェックしてください。rt18_formula1は、象徴的なF1の瞬間、ドライバー、マシンを題材にした作品で、F1の世界観に浸れるビジュアルコンテンツを制作しています。" : language === "zh" ? "欢迎欣赏 F1 同人插画与最新 F1 新闻。rt18_formula1 以 F1 的经典瞬间、车手与赛车为题材创作作品，带您沉浸于 Formula 1 的世界。"
       : "Check out F1 fan art, illustrations, and the latest F1 news. rt18_formula1 creates visual content to immerse you in Formula 1. Featuring exquisite artwork of iconic F1 moments, drivers, and cars. Follow and share the latest F1 news, session results, and creative illustrations every day.";
 
   const homeNews = [...news]
@@ -43,7 +43,7 @@ export default function HomeClient({
     id: w.id, 
     href: localize(`/portfolio/${w.id}`), 
     imageUrl: w.image_url, 
-    title: language === "ja" ? w.title_ja || w.title_en : w.title_en, 
+    title: language !== "en" ? w.title_ja || w.title_en : w.title_en, 
     sub: "" 
   }));
 
@@ -100,7 +100,7 @@ export default function HomeClient({
                 >
                   <div className="w-full bg-black/5 border-b border-black/10 aspect-video relative overflow-hidden">
                     {item.image_url ? (() => {
-                        const imageProps = generateImageProps(item.image_url, language === "ja" ? item.title_ja || item.title_en : item.title_en, "news", undefined, language);
+                        const imageProps = generateImageProps(item.image_url, language !== "en" ? item.title_ja || item.title_en : item.title_en, "news", undefined, language);
                         return imageProps ? (
                           <img 
                             {...imageProps}
@@ -114,7 +114,7 @@ export default function HomeClient({
                   <div className="p-4 md:p-6">
                     <p className="text-xs font-bold mb-2 md:mb-3 text-gray-400 uppercase tracking-widest">{item.published_at.split('T')[0]}</p>
                     <h3 className="text-base md:text-xl font-black line-clamp-2 group-hover:text-blue-600 transition-colors">
-                      {language === "ja" ? item.title_ja || item.title_en : item.title_en}
+                      {language !== "en" ? item.title_ja || item.title_en : item.title_en}
                     </h3>
                   </div>
                 </Link>
@@ -261,7 +261,7 @@ export default function HomeClient({
                 >
                   <div className="md:w-48 shrink-0">
                     <p className="text-xs md:text-sm font-black text-gray-400">
-                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : 'en-US', {
+                      {new Date(event.start_time).toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : 'en-US', {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric'
@@ -327,7 +327,7 @@ export default function HomeClient({
                       <div>
                         <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Date & Time</p>
                         <p className="font-bold text-base md:text-lg">
-                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : 'en-US', {
+                          {new Date(selectedEvent.start_time).toLocaleString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : 'en-US', {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',

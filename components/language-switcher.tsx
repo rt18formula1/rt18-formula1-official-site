@@ -1,0 +1,38 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
+import type { Language } from "@/lib/i18n";
+
+const OPTIONS: { language: Language; label: string }[] = [
+  { language: "ja", label: "JA" },
+  { language: "en", label: "EN" },
+  { language: "zh", label: "中文" },
+];
+
+/** Segmented Japanese / English / Simplified Chinese language switcher. */
+export function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const { language, setLanguage } = useLanguage();
+  return (
+    <div
+      className={`inline-flex items-center border border-black/15 rounded-full p-0.5 ${className}`}
+      role="group"
+      aria-label="Language / 言語 / 语言"
+    >
+      {OPTIONS.map((option) => (
+        <button
+          key={option.language}
+          type="button"
+          onClick={() => setLanguage(option.language)}
+          aria-pressed={language === option.language}
+          className={`text-[10px] font-black uppercase tracking-widest rounded-full px-2.5 py-1 transition-all ${
+            language === option.language
+              ? "bg-black text-white"
+              : "text-gray-500 hover:text-black"
+          }`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}

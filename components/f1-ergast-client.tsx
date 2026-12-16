@@ -49,7 +49,7 @@ export default function F1ErgastClient() {
       } catch (err) {
         console.error('Error fetching race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : 'Failed to fetch data: '}${errorMessage}`);
+        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : language === "zh" ? '获取数据失败：' : 'Failed to fetch data: '}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -74,7 +74,7 @@ export default function F1ErgastClient() {
         } catch (err) {
           console.error('Error fetching race results:', err);
           const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-          setError(`${language === 'ja' ? 'レース結果の取得に失敗しました: ' : 'Failed to fetch race results: '}${errorMessage}`);
+          setError(`${language === 'ja' ? 'レース結果の取得に失敗しました: ' : language === "zh" ? '获取比赛结果失败：' : 'Failed to fetch race results: '}${errorMessage}`);
         } finally {
           setLoading(false);
         }
@@ -91,7 +91,7 @@ export default function F1ErgastClient() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : 'en-US', {
+    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : language === "zh" ? 'zh-CN' : 'en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -113,7 +113,7 @@ export default function F1ErgastClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {language === 'ja' ? 'F1データを読み込み中...' : 'Loading F1 data...'}
+              {language === 'ja' ? 'F1データを読み込み中...' : language === "zh" ? '正在加载 F1 数据...' : 'Loading F1 data...'}
             </p>
           </div>
         </main>
@@ -131,7 +131,7 @@ export default function F1ErgastClient() {
             <p className="text-red-500 mb-4">{error}</p>
             <p className="text-sm text-gray-600 mb-4">
               {language === 'ja' 
-                ? 'フォールバックデータを表示しています。Ergast APIに接続できませんでした。'
+                ? 'フォールバックデータを表示しています。Ergast APIに接続できませんでした。' : language === "zh" ? '正在显示备用数据，无法连接 Ergast API。'
                 : 'Displaying fallback data. Could not connect to Ergast API.'
               }
             </p>
@@ -139,7 +139,7 @@ export default function F1ErgastClient() {
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {language === 'ja' ? '再読み込み' : 'Reload'}
+              {language === 'ja' ? '再読み込み' : language === "zh" ? '重新加载' : 'Reload'}
             </button>
           </div>
         </main>
@@ -160,7 +160,7 @@ export default function F1ErgastClient() {
             </h1>
             <p className="text-gray-600 text-base md:text-lg">
               {language === 'ja' 
-                ? 'Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）'
+                ? 'Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）' : language === "zh" ? 'Formula 1 历史数据、车手信息与比赛结果（Ergast API）'
                 : 'Historical Formula 1 data, driver information, and race results (Ergast API)'
               }
             </p>
@@ -183,9 +183,9 @@ export default function F1ErgastClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : 'Schedule' },
-                { id: 'race', label: language === 'ja' ? 'レース詳細' : 'Race Details' },
-                { id: 'results', label: language === 'ja' ? '結果' : 'Results' },
+                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : language === "zh" ? '赛程' : 'Schedule' },
+                { id: 'race', label: language === 'ja' ? 'レース詳細' : language === "zh" ? '赛事详情' : 'Race Details' },
+                { id: 'results', label: language === 'ja' ? '結果' : language === "zh" ? '结果' : 'Results' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -207,7 +207,7 @@ export default function F1ErgastClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : 'F1 Season Schedule'}
+                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : language === "zh" ? 'F1 赛季赛程' : 'F1 Season Schedule'}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => (
@@ -259,23 +259,23 @@ export default function F1ErgastClient() {
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {language === 'ja' ? 'レース情報' : 'Race Information'}
+                  {language === 'ja' ? 'レース情報' : language === "zh" ? '赛事信息' : 'Race Information'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '開催日' : 'Date'}</p>
+                    <p className="font-medium">{language === 'ja' ? '開催日' : language === "zh" ? '比赛日期' : 'Date'}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'サーキット' : 'Circuit'}</p>
+                    <p className="font-medium">{language === 'ja' ? 'サーキット' : language === "zh" ? '赛道' : 'Circuit'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.circuitName}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '場所' : 'Location'}</p>
+                    <p className="font-medium">{language === 'ja' ? '場所' : language === "zh" ? '地点' : 'Location'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.locality}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '国' : 'Country'}</p>
+                    <p className="font-medium">{language === 'ja' ? '国' : language === "zh" ? '国家' : 'Country'}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.country}</p>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ export default function F1ErgastClient() {
           {activeTab === 'results' && selectedRace && results.length > 0 && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? 'レース結果' : 'Race Results'}
+                {language === 'ja' ? 'レース結果' : language === "zh" ? '比赛结果' : 'Race Results'}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -295,10 +295,10 @@ export default function F1ErgastClient() {
                     <tr className="border-b border-black/10">
                       <th className="text-left py-3 px-4 font-black text-sm">POS</th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'ドライバー' : 'Driver'}
+                        {language === 'ja' ? 'ドライバー' : language === "zh" ? '车手' : 'Driver'}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'チーム' : 'Team'}
+                        {language === 'ja' ? 'チーム' : language === "zh" ? '车队' : 'Team'}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">GRID</th>
                       <th className="text-right py-3 px-4 font-black text-sm">PTS</th>

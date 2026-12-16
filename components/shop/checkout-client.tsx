@@ -9,6 +9,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 export function CheckoutClient() {
   const { language: lang, localize } = useLanguage();
   const ja = lang === "ja";
+  const zh = lang === "zh";
   const { items, totalPrice } = useCart();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<any>(null);
@@ -129,7 +130,7 @@ export function CheckoutClient() {
   if (!supabase) return (
     <div className="max-w-3xl mx-auto px-4 py-24">
       <div className="rounded-3xl border border-black/10 bg-gray-50 p-8 text-center">
-        <h1 className="text-2xl font-black tracking-tight mb-3">{ja ? "チェックアウトを利用できません" : "Checkout unavailable"}</h1>
+        <h1 className="text-2xl font-black tracking-tight mb-3">{ja ? "チェックアウトを利用できません" : zh ? "结账暂不可用" : "Checkout unavailable"}</h1>
         <p className="text-sm font-bold text-gray-500">{checkoutError}</p>
       </div>
     </div>
@@ -141,14 +142,14 @@ export function CheckoutClient() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-        <a href={localize("/shop")} className="hover:text-black transition-colors">{ja ? "ショップ" : "Shop"}</a>
+        <a href={localize("/shop")} className="hover:text-black transition-colors">{ja ? "ショップ" : zh ? "商店" : "Shop"}</a>
         <span>/</span>
-        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{ja ? "カート" : "Cart"}</a>
+        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{ja ? "カート" : zh ? "购物车" : "Cart"}</a>
         <span>/</span>
-        <span className="text-black font-medium">{ja ? "チェックアウト" : "Checkout"}</span>
+        <span className="text-black font-medium">{ja ? "チェックアウト" : zh ? "结账" : "Checkout"}</span>
       </div>
 
-      <h1 className="text-4xl font-black tracking-tighter mb-10">{ja ? "チェックアウト" : "Checkout"}</h1>
+      <h1 className="text-4xl font-black tracking-tighter mb-10">{ja ? "チェックアウト" : zh ? "结账" : "Checkout"}</h1>
 
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Left: Forms */}
@@ -159,8 +160,8 @@ export function CheckoutClient() {
             <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
               <span className="text-xl">⚡</span>
               <div>
-                <p className="font-black text-sm text-blue-800">{ja ? "デジタル納品" : "Digital Delivery"}</p>
-                <p className="text-xs text-blue-600 mt-0.5">{ja ? "配送先住所は不要です。決済後、コンテンツをメールでお届けします。" : "No shipping address required. Content will be delivered to your email after payment."}</p>
+                <p className="font-black text-sm text-blue-800">{ja ? "デジタル納品" : zh ? "数字交付" : "Digital Delivery"}</p>
+                <p className="text-xs text-blue-600 mt-0.5">{ja ? "配送先住所は不要です。決済後、コンテンツをメールでお届けします。" : zh ? "无需填写配送地址。付款后，内容将通过邮件发送。" : "No shipping address required. Content will be delivered to your email after payment."}</p>
               </div>
             </div>
           )}
@@ -170,18 +171,18 @@ export function CheckoutClient() {
             <section className="space-y-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">1</div>
-                <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "配送先情報" : "Shipping Information"}</h2>
+                <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "配送先情報" : zh ? "配送信息" : "Shipping Information"}</h2>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "姓" : "Last Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "姓" : zh ? "姓" : "Last Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.lastName}
                     onChange={e => setShipping({ ...shipping, lastName: e.target.value })}
                     className={inputClass} placeholder="Yamada" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "名" : "First Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "名" : zh ? "名" : "First Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.firstName}
                     onChange={e => setShipping({ ...shipping, firstName: e.target.value })}
                     className={inputClass} placeholder="Taro" />
@@ -189,7 +190,7 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "郵便番号" : "Postal Code"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "郵便番号" : zh ? "邮政编码" : "Postal Code"} <span className="text-red-400">*</span></label>
                 <div className="flex gap-2">
                   <input type="text" value={shipping.postalCode}
                     onChange={e => setShipping({ ...shipping, postalCode: e.target.value.replace(/[^0-9-]/g, "").slice(0, 8) })}
@@ -197,20 +198,20 @@ export function CheckoutClient() {
                     className={inputClass + " flex-1"} placeholder="1234567" maxLength={8} />
                   <button onClick={fetchAddress} disabled={shipping.postalCode.replace(/-/g, "").length < 7 || postalLoading}
                     className="px-4 py-3 bg-black text-white rounded-2xl text-xs font-bold hover:bg-gray-900 disabled:opacity-40 whitespace-nowrap">
-                    {postalLoading ? "..." : ja ? "自動入力" : "Auto-fill"}
+                    {postalLoading ? "..." : ja ? "自動入力" : zh ? "自动填写" : "Auto-fill"}
                   </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "都道府県" : "Prefecture"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "都道府県" : zh ? "都道府县" : "Prefecture"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.prefecture}
                     onChange={e => setShipping({ ...shipping, prefecture: e.target.value })}
                     className={inputClass} placeholder="Tokyo" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{ja ? "市区町村" : "City"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{ja ? "市区町村" : zh ? "市／区" : "City"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.city}
                     onChange={e => setShipping({ ...shipping, city: e.target.value })}
                     className={inputClass} placeholder="Shibuya-ku" />
@@ -218,21 +219,21 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "住所1" : "Address Line 1"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "住所1" : zh ? "地址 1" : "Address Line 1"} <span className="text-red-400">*</span></label>
                 <input type="text" value={shipping.address1}
                   onChange={e => setShipping({ ...shipping, address1: e.target.value })}
                   className={inputClass} placeholder="1-2-3 Shinjuku" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "住所2" : "Address Line 2"} <span className="text-gray-300">{ja ? "(任意)" : "(Optional)"}</span></label>
+                <label className={labelClass}>{ja ? "住所2" : zh ? "地址 2" : "Address Line 2"} <span className="text-gray-300">{ja ? "(任意)" : zh ? "（可选）" : "(Optional)"}</span></label>
                 <input type="text" value={shipping.address2}
                   onChange={e => setShipping({ ...shipping, address2: e.target.value })}
                   className={inputClass} placeholder="Room 101" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{ja ? "国" : "Country"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{ja ? "国" : zh ? "国家" : "Country"} <span className="text-red-400">*</span></label>
                 <select value={shipping.country}
                   onChange={e => setShipping({ ...shipping, country: e.target.value })}
                   className={inputClass + " bg-gray-50 appearance-none"}>
@@ -248,13 +249,13 @@ export function CheckoutClient() {
           <section className="space-y-4">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">{isAllDigital ? "1" : "2"}</div>
-              <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "お支払い" : "Payment"}</h2>
+              <h2 className="text-lg font-black uppercase tracking-tight">{ja ? "お支払い" : zh ? "支付" : "Payment"}</h2>
             </div>
             <div className="p-6 border border-black/10 rounded-2xl bg-gray-50 flex items-center gap-4">
               <span className="text-3xl">💳</span>
               <div>
-                <p className="font-bold text-sm">{ja ? "Stripe セキュアチェックアウト" : "Stripe Secure Checkout"}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{ja ? "クレジットカード、Apple Pay、Google Pay など" : "Credit card, Apple Pay, Google Pay and more"}</p>
+                <p className="font-bold text-sm">{ja ? "Stripe セキュアチェックアウト" : zh ? "Stripe 安全结账" : "Stripe Secure Checkout"}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{ja ? "クレジットカード、Apple Pay、Google Pay など" : zh ? "信用卡、Apple Pay、Google Pay 等" : "Credit card, Apple Pay, Google Pay and more"}</p>
               </div>
             </div>
             {checkoutError && (
@@ -268,21 +269,21 @@ export function CheckoutClient() {
         {/* Right: Order Summary */}
         <div className="w-full lg:w-[380px]">
           <div className="bg-black text-white rounded-3xl p-8 shadow-2xl sticky top-8">
-            <h2 className="text-base font-black uppercase tracking-widest mb-6">{ja ? "注文内容" : "Order Summary"}</h2>
+            <h2 className="text-base font-black uppercase tracking-widest mb-6">{ja ? "注文内容" : zh ? "订单内容" : "Order Summary"}</h2>
 
             <div className="space-y-4 mb-8 max-h-[280px] overflow-y-auto">
               {items.map(item => (
                 <div key={item.id} className="flex justify-between items-start gap-4">
                   <div className="flex items-start gap-3 flex-1 min-w-0">
                     {item.image_url ? (
-                      <img src={item.image_url} alt={ja ? item.name_ja || item.name_en : item.name_en} className="w-10 h-10 rounded-lg object-cover shrink-0" />
+                      <img src={item.image_url} alt={(ja || zh) ? item.name_ja || item.name_en : item.name_en} className="w-10 h-10 rounded-lg object-cover shrink-0" />
                     ) : (
                       <div className="w-10 h-10 rounded-lg bg-white/10 shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <p className="font-bold text-sm leading-tight truncate">{ja ? item.name_ja || item.name_en : item.name_en}</p>
+                      <p className="font-bold text-sm leading-tight truncate">{(ja || zh) ? item.name_ja || item.name_en : item.name_en}</p>
                       <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">
-                        {item.type} · {ja ? "数量" : "Qty"} {item.quantity}
+                        {item.type} · {ja ? "数量" : zh ? "数量" : "Qty"} {item.quantity}
                       </p>
                     </div>
                   </div>
@@ -293,26 +294,26 @@ export function CheckoutClient() {
 
             <div className="space-y-3 pt-6 border-t border-white/10 mb-8">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "小計" : "Subtotal"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "小計" : zh ? "小计" : "Subtotal"}</span>
                 <span className="font-bold text-gray-200">&yen;{totalPrice.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "送料" : "Shipping"}</span>
-                <span className="font-bold text-green-400">{isAllDigital ? "N/A" : ja ? "無料" : "FREE"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{ja ? "送料" : zh ? "运费" : "Shipping"}</span>
+                <span className="font-bold text-green-400">{isAllDigital ? "N/A" : ja ? "無料" : zh ? "免费" : "FREE"}</span>
               </div>
               <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                <span className="font-black text-lg uppercase tracking-tight">{ja ? "合計" : "Total"}</span>
+                <span className="font-black text-lg uppercase tracking-tight">{ja ? "合計" : zh ? "总计" : "Total"}</span>
                 <span className="font-black text-3xl">&yen;{totalPrice.toLocaleString()}</span>
               </div>
             </div>
 
             <button onClick={handleCheckout} disabled={!isAllDigital && !canCheckout}
               className="w-full py-5 bg-white text-black rounded-2xl font-black text-sm hover:bg-gray-100 transition-all shadow-lg active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
-              {loading ? (ja ? "移動中..." : "Redirecting...") : ja ? `¥${totalPrice.toLocaleString()} を支払う` : `Pay ¥${totalPrice.toLocaleString()}`}
+              {loading ? (ja ? "移動中..." : zh ? "正在跳转..." : "Redirecting...") : ja ? `¥${totalPrice.toLocaleString()} を支払う` : zh ? `支付 ¥${totalPrice.toLocaleString()}` : `Pay ¥${totalPrice.toLocaleString()}`}
             </button>
 
             <p className="text-[10px] text-center text-gray-500 font-bold mt-5 uppercase tracking-widest">
-              {ja ? "Stripe による安全な決済" : "Secured by Stripe"}
+              {ja ? "Stripe による安全な決済" : zh ? "由 Stripe 提供安全支付" : "Secured by Stripe"}
             </p>
           </div>
         </div>

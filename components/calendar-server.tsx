@@ -18,8 +18,8 @@ export async function CalendarWithLanguage({ language }: { language: Language })
     <div>
       <CalendarPageClient initialEvents={allEvents} />
       <div className="max-w-6xl mx-auto px-4 pb-8 text-right">
-        <Link href={language === "en" ? "/en/f1-database?tab=schedule" : "/f1-database?tab=schedule"} className="text-xs font-bold text-blue-500 hover:underline">
-          {language === "ja" ? "→ F1 DB で詳細スケジュールを見る" : "→ View detailed schedule in F1 DB"}
+        <Link href={`${language === "ja" ? "" : `/${language}`}/f1-database?tab=schedule`} className="text-xs font-bold text-blue-500 hover:underline">
+          {language === "ja" ? "→ F1 DB で詳細スケジュールを見る" : language === "zh" ? "→ 在 F1 DB 查看详细赛程" : "→ View detailed schedule in F1 DB"}
         </Link>
       </div>
     </div>

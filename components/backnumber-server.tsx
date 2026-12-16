@@ -6,8 +6,9 @@ import { notFound } from "next/navigation";
 import type { Language } from "@/lib/i18n";
 
 export async function BacknumberWithLanguage({ album_id, language }: { album_id: string; language: Language }) {
-  const prefix = language === "en" ? "/en" : "";
+  const prefix = language === "ja" ? "" : `/${language}`;
   const ja = language === "ja";
+  const zh = language === "zh";
   const albums = await getAlbumsByType("backnumber");
   const album = albums.find((a) => a.id === album_id);
 
@@ -32,9 +33,9 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
       <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <header className="mb-12 border-b border-black/10 pb-12">
           <nav className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-gray-400 mb-8">
-            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "ニュース" : "News"}</Link>
+            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "ニュース" : zh ? "新闻" : "News"}</Link>
             <span className="opacity-30">/</span>
-            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "バックナンバー" : "Backnumbers"}</Link>
+            <Link href={`${prefix}/news`} className="hover:text-black transition-colors">{ja ? "バックナンバー" : zh ? "往期合集" : "Backnumbers"}</Link>
             {breadcrumbs.map((crumb) => (
               <div key={crumb.id} className="flex items-center gap-3">
                 <span className="opacity-30">/</span>
@@ -42,22 +43,22 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
                   href={`${prefix}/backnumber/${crumb.id}`} 
                   className={crumb.id === album.id ? "text-black border-b-2 border-black" : "hover:text-black transition-colors"}
                 >
-                  {ja ? crumb.name_ja || crumb.name_en : crumb.name_en}
+                  {(ja || zh) ? crumb.name_ja || crumb.name_en : crumb.name_en}
                 </Link>
               </div>
             ))}
           </nav>
           
-          <h1 className="text-5xl font-black mb-4 tracking-tighter">{ja ? album.name_ja || album.name_en : album.name_en}</h1>
-          {(ja ? album.description_ja || album.description_en : album.description_en) && (
-            <p className="text-xl text-gray-500 font-medium max-w-3xl leading-relaxed">{ja ? album.description_ja || album.description_en : album.description_en}</p>
+          <h1 className="text-5xl font-black mb-4 tracking-tighter">{(ja || zh) ? album.name_ja || album.name_en : album.name_en}</h1>
+          {((ja || zh) ? album.description_ja || album.description_en : album.description_en) && (
+            <p className="text-xl text-gray-500 font-medium max-w-3xl leading-relaxed">{(ja || zh) ? album.description_ja || album.description_en : album.description_en}</p>
           )}
         </header>
 
         <div className="space-y-20 mb-20">
           {childAlbums.length > 0 && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "サブコレクション" : "Subcollections"}</h2>
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "サブコレクション" : zh ? "子合集" : "Subcollections"}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {childAlbums.map((child) => (
                   <Link
@@ -77,8 +78,8 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
                       )}
                     </div>
                     <div className="p-8">
-                      <h3 className="text-2xl font-black mb-2">{ja ? child.name_ja || child.name_en : child.name_en}</h3>
-                      <p className="text-sm text-gray-500 font-medium line-clamp-2">{ja ? child.description_ja || child.description_en : child.description_en}</p>
+                      <h3 className="text-2xl font-black mb-2">{(ja || zh) ? child.name_ja || child.name_en : child.name_en}</h3>
+                      <p className="text-sm text-gray-500 font-medium line-clamp-2">{(ja || zh) ? child.description_ja || child.description_en : child.description_en}</p>
                     </div>
                   </Link>
                 ))}
@@ -87,10 +88,10 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
           )}
 
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "記事一覧" : "Articles"}</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{ja ? "記事一覧" : zh ? "文章列表" : "Articles"}</h2>
             <div className="grid grid-cols-1 gap-8">
               {newsList.length === 0 ? (
-                <p className="text-gray-400 font-bold italic">{ja ? "このコレクションに記事はありません。" : "No articles found in this collection."}</p>
+                <p className="text-gray-400 font-bold italic">{ja ? "このコレクションに記事はありません。" : zh ? "该合集中暂无文章。" : "No articles found in this collection."}</p>
               ) : (
                 newsList.map((newsItem) => (
                   <Link
@@ -107,8 +108,8 @@ export async function BacknumberWithLanguage({ album_id, language }: { album_id:
                     </div>
                     <div className="flex flex-col justify-center">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">{newsItem.published_at.split("T")[0]}</p>
-                      <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{ja ? newsItem.title_ja || newsItem.title_en : newsItem.title_en}</h3>
-                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{ja ? "記事を読む →" : "Read full article →"}</p>
+                      <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{(ja || zh) ? newsItem.title_ja || newsItem.title_en : newsItem.title_en}</h3>
+                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{ja ? "記事を読む →" : zh ? "阅读文章 →" : "Read full article →"}</p>
                     </div>
                   </Link>
                 ))

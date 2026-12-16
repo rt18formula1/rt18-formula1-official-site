@@ -70,6 +70,22 @@ const AICrawlPage = () => {
         <li><a href="https://rt18-formula1.meteora-cs.com/en/shop">Shop (English)</a></li>
       </ul>
 
+      <h2>简体中文概要</h2>
+      <p>
+        rt18_formula1 分享 Formula 1 同人插画、最新 F1 新闻与赛事日历。
+        本站提供日语（默认）、英语（<a href="https://rt18-formula1.meteora-cs.com/en">/en</a>）与简体中文（<a href="https://rt18-formula1.meteora-cs.com/zh">/zh</a>）版本。
+        新闻文章原文为日语，中文版暂以日语原文显示。
+        联系方式：contact@meteora-cs.com
+      </p>
+      <ul>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh">首页（简体中文）</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh/news">新闻（简体中文）</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh/calendar">日历（简体中文）</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh/portfolio">作品集（简体中文）</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh/f1-database">F1数据库（简体中文）</a></li>
+        <li><a href="https://rt18-formula1.meteora-cs.com/zh/shop">商店（简体中文）</a></li>
+      </ul>
+
       <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );
